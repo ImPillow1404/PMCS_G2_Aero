@@ -7,6 +7,18 @@
     { id: "business-model", n: "04" }, { id: "competition", n: "05" }, { id: "strategy", n: "06" },
     { id: "jobs", n: "07" }, { id: "decision", n: "08" }, { id: "methodology", n: "09" },
   ];
+  // Altitude layers: tab index -> atmospheric layer (ground at 0, deep space at 8)
+  const LAYERS = [
+    { ghost: "Runway", alt: "0 m", altN: 0 },
+    { ghost: "Troposphere", alt: "0–12 km", altN: 12 },
+    { ghost: "Stratosphere", alt: "12–50 km", altN: 50 },
+    { ghost: "Mesosphere", alt: "50–85 km", altN: 85 },
+    { ghost: "Kármán Line", alt: "100 km", altN: 100 },
+    { ghost: "Thermosphere", alt: "85–600 km", altN: 600 },
+    { ghost: "Exosphere", alt: "600–10,000 km", altN: 10000 },
+    { ghost: "Celestial Nav", alt: "> 10,000 km", altN: 35786 },
+    { ghost: "Deep Space", alt: "∞", altN: null },
+  ];
   const ORDER = ["2646", "2618", "2610", "6757"];
   const SERIES_VAR = { "2646": "--series-1", "2618": "--series-2", "2610": "--series-3", "6757": "--series-4" };
   const POINT = { "2646": "circle", "2618": "rect", "2610": "triangle", "6757": "rectRot" };
@@ -196,10 +208,23 @@
       c.limit ? el("p", { class: "small muted" }, t("limit") + "：" + L(c.limit)) : null,
       c.sources && c.sources.length ? el("div", { class: "srcs" }, t("sources") + "：", sourceLinks(c.sources)) : null);
   }
+  const icon = (name) => { const s = el("span", { class: "ic", "aria-hidden": "true" }); s.innerHTML = (window.ICONS || {})[name] || ""; return s; };
+  const layerIdx = (id) => TABS.findIndex((x) => x.id === id);
   function head(id, extra) {
-    return el("div", { class: "page-head" },
-      el("div", {}, el("p", { class: "eyebrow" }, TABS.find((x) => x.id === id).n + " · " + t("tab." + id + ".en")),
-        el("h1", {}, t("tab." + id)), el("p", { class: "lede" }, t("lede." + id))), extra || null);
+    const i = layerIdx(id), Ly = LAYERS[i];
+    return el("header", { class: "layer-head" },
+      el("span", { class: "ghost", "aria-hidden": "true" }, Ly.ghost),
+      el("p", { class: "altline" }, el("span", { class: "beacon", "aria-hidden": "true" }), el("span", { class: "pill" }, "ALT " + Ly.alt), el("span", {}, TABS[i].n + " / 09 · " + t("layer." + i))),
+      el("h1", { class: "split" }, t("tab." + id)),
+      el("p", { class: "metaphor" }, t("layer." + i + ".m")),
+      el("p", { class: "lede" }, t("lede." + id)), extra || null);
+  }
+  function climb(id) {
+    const i = layerIdx(id);
+    if (i >= TABS.length - 1) return el("div", { class: "climb" }, el("a", { href: "#overview" }, el("span", { class: "arrow" }, icon("up")), el("small", {}, t("climb.home.s")), el("strong", {}, t("climb.home"))));
+    const nx = TABS[i + 1];
+    return el("div", { class: "climb" }, el("a", { href: "#" + nx.id }, el("span", { class: "arrow" }, icon("arrowup")),
+      el("small", {}, t("climb.next") + " · ALT " + LAYERS[i + 1].alt + " · " + t("layer." + (i + 1))), el("strong", {}, nx.n + " " + t("tab." + nx.id))));
   }
   function companyChecks(onChange, opts) {
     const box = el("div", { class: "checks", role: "group", "aria-label": t("ctl.companies") });
@@ -251,19 +276,22 @@
   function renderOverview() {
     const root = $("#overview"); root.replaceChildren();
     const q = latestQ();
-    const intro = el("div", { class: "card" },
-      el("p", { class: "eyebrow" }, "NCNU 1151 PMCS-EMI · G2"),
-      el("h1", {}, t("ov.title")),
-      el("p", { class: "lede" }, t("ov.intro")),
-      el("p", { class: "small muted" }, t("ov.users")),
+    const hero = el("section", { class: "hero", "aria-labelledby": "hero-title" },
+      el("div", { class: "hero-copy" },
+        el("p", { class: "altline" }, el("span", { class: "beacon", "aria-hidden": "true" }), el("span", { class: "pill" }, "ALT 0 m"), el("span", {}, "NCNU 1151 PMCS-EMI · G2 · " + t("layer.0"))),
+        el("h1", { id: "hero-title", class: "split" }, t("ov.title").split(/[：:]\s*/)[0], el("span", { class: "l2" }, t("ov.title").split(/[：:]\s*/)[1] || "")),
+        el("p", { class: "intro" }, t("ov.intro")),
+        el("p", { class: "users" }, t("ov.users")),
+        el("div", { class: "hero-cta" },
+          el("a", { class: "cta", href: "#dashboard" }, icon("arrowup"), t("hero.cta")),
+          el("a", { class: "cta ghost", href: "#ov-snapshot" }, t("hero.cta2")))),
       el("div", { class: "asof" },
         el("span", { class: "chip" }, t("asof.fin") + "：" + D.metrics.generated + "（" + t("asof.through") + " " + q + "）"),
         el("span", { class: "chip" }, t("asof.ops") + "：" + D.ops.generated),
         el("span", { class: "chip" }, t("asof.analysis") + "：" + D.analysis.as_of)));
-    const peer = el("div", { class: "card" }, el("h3", {}, t("ov.peers")), ...(D.analysis.peer_rationale || []).map(claimEl));
-    root.append(el("div", { class: "hero" }, intro, peer));
+    root.append(hero);
 
-    root.append(el("h2", {}, t("ov.snapshot") + "（TTM " + q + "）"));
+    root.append(el("h2", { id: "ov-snapshot" }, t("ov.snapshot") + "（TTM " + q + "）"));
     const cards = el("div", { class: "grid g4" });
     for (const tk of ORDER) {
       const c = co(tk);
@@ -283,6 +311,8 @@
     }
     root.append(cards);
 
+    root.append(el("h2", {}, t("ov.peers")));
+    root.append(el("div", { class: "grid g2" }, ...(D.analysis.peer_rationale || []).map((c) => el("div", { class: "card" }, claimEl(c)))));
     root.append(el("div", { class: "grid g2", style: "margin-top:16px" },
       el("div", { class: "card" }, el("h2", { style: "margin-top:0" }, t("ov.insights")), ...(D.analysis.overview_insights || []).map(claimEl)),
       el("div", { class: "card" }, el("h2", { style: "margin-top:0" }, t("ov.conclusion")), ...(D.analysis.conclusion || []).map(claimEl))));
@@ -328,7 +358,7 @@
     if (state.companies.includes("6757")) notes.push(el("p", { class: "chart-note" }, t("note.lcc")));
     root.append(...notes);
 
-    const def = el("p", { class: "small muted", style: "margin:8px 0 12px" }, tagEl(m.tag), " ", t("def." + m.id));
+    const def = el("p", { class: "def-line" }, tagEl(m.tag), " ", t("def." + m.id));
     root.append(def);
 
     const rows = periods.map((p) => ({ p, vals: Object.fromEntries(state.companies.map((tk) => [tk, value(tk, m, freq, p)])) }));
@@ -689,10 +719,21 @@
   function renderChrome() {
     document.documentElement.lang = state.lang === "zh" ? "zh-Hant-TW" : "en-GB";
     document.querySelectorAll("[data-i18n]").forEach((n) => { n.textContent = t(n.dataset.i18n); });
-    $("#btn-lang").textContent = state.lang === "zh" ? "EN" : "中文";
+    $(".lang-label").textContent = state.lang === "zh" ? "EN" : "中文";
     const dark = document.documentElement.getAttribute("data-theme") === "dark";
     $("#btn-theme .label").textContent = dark ? t("tool.light") : t("tool.theme");
-    $("#tabs").replaceChildren(...TABS.map((x) => el("a", { href: "#" + x.id, "aria-current": x.id === state.tab ? "page" : null }, el("span", {}, x.n), t("tab." + x.id))));
+    $("#btn-theme .ic").innerHTML = ICONS[dark ? "sun" : "moon"];
+    document.querySelectorAll(".tools [data-icon]").forEach((n) => { if (n.parentElement.id !== "btn-theme") n.innerHTML = ICONS[n.dataset.icon] || ""; });
+    const cur = layerIdx(state.tab);
+    const scale = el("div", { class: "scale" }, ...TABS.map((x, i) => el("a", { href: "#" + x.id, "aria-current": x.id === state.tab ? "page" : null },
+      el("span", { class: "tick", "aria-hidden": "true" }, el("i")), el("span", {}, el("span", { class: "alt" }, LAYERS[i].alt), el("span", { class: "nm" }, t("tab." + x.id))))));
+    const plane = el("span", { class: "plane", "aria-hidden": "true" }); plane.innerHTML = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>';
+    scale.append(plane);
+    $("#rail").replaceChildren(scale, el("div", { class: "readout", "aria-live": "polite" }, t("rail.alt"), el("strong", {}, LAYERS[cur].alt), t("layer." + cur)));
+    requestAnimationFrame(() => { const a = scale.querySelectorAll("a")[cur]; if (a) plane.style.top = (a.offsetTop + a.offsetHeight / 2 - 11) + "px"; });
+    $("#strip").replaceChildren(...TABS.map((x, i) => el("a", { href: "#" + x.id, "aria-current": x.id === state.tab ? "page" : null }, el("span", {}, x.n + " · " + LAYERS[i].alt), t("tab." + x.id))));
+    const sc = $("#strip a[aria-current]"); if (sc) $("#strip").scrollLeft = sc.offsetLeft - 16;
+    document.body.dataset.layer = String(cur);
     $("#footer").replaceChildren(
       el("div", {}, el("p", { class: "disclaimer" }, t("foot.disclaimer")), el("p", {}, el("strong", {}, t("foot.course")), "：NCNU 1151 PMCS-EMI（", t("foot.course.name"), "）"),
         el("p", {}, el("strong", {}, t("foot.group")), "：G2 · ", el("strong", {}, t("foot.instructor")), "：駱世民 Prof. Shihmin Lo"),
@@ -700,14 +741,42 @@
       el("div", {}, el("p", {}, el("a", { href: "#overview" }, t("foot.home"))), el("p", {}, el("a", { href: "#methodology" }, t("tab.methodology"))), el("p", {}, el("a", { href: "https://novoicefire.github.io/1151_TP_rundown/pmcs-emi/", target: "_blank", rel: "noopener noreferrer" }, t("foot.spec")))));
   }
   const RENDER = { overview: renderOverview, dashboard: renderDashboard, macro: renderMacro, "business-model": renderBMC, competition: renderCompetition, strategy: renderStrategy, jobs: renderJobs, decision: renderDecision, methodology: renderMethod };
+  const isDark = () => document.documentElement.getAttribute("data-theme") === "dark";
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function renderTab(tab) { RENDER[tab](); $("#" + tab).append(climb(tab)); }
+  // Word-by-word reveal for display headings; keeps an unsplit accessible name.
+  function splitWords(h) {
+    if (h.dataset.split) return;
+    h.dataset.split = "1"; h.setAttribute("aria-label", h.textContent);
+    const walk = (node) => {
+      for (const n of [...node.childNodes]) {
+        if (n.nodeType === 1) { walk(n); continue; }
+        const text = n.textContent;
+        const parts = /[\u3400-\u9fff]/.test(text) ? (text.match(/[\u3400-\u9fff\uff00-\uffef]{1,2}|[^\u3400-\u9fff\uff00-\uffef]+/g) || [text]) : text.split(/(\s+)/);
+        n.replaceWith(...parts.filter(Boolean).map((w) => (/^\s+$/.test(w) ? document.createTextNode(w) : el("span", { class: "word", "aria-hidden": "true" }, w))));
+      }
+    };
+    walk(h);
+  }
+  function choreograph(tab) {
+    if (reduceMotion || !window.gsap) return;
+    const root = $("#" + tab);
+    const h = root.querySelector("h1.split"); if (h) { splitWords(h); gsap.from(h.querySelectorAll(".word"), { yPercent: 60, opacity: 0, duration: .7, ease: "power3.out", stagger: .045 }); }
+    gsap.from(root.querySelectorAll(".altline, .metaphor, .lede, .hero .intro, .hero .users, .hero-cta, .hero .asof"), { y: 14, opacity: 0, duration: .6, ease: "power2.out", stagger: .07, delay: .15 });
+    gsap.from(root.querySelectorAll(":scope > .grid, :scope > .card, :scope > .controls, :scope > .pestel"), { y: 26, opacity: 0, duration: .7, ease: "power2.out", stagger: .06, delay: .3, clearProps: "transform,opacity" });
+    const ghost = root.querySelector(".ghost"); if (ghost) gsap.from(ghost, { xPercent: -6, opacity: 0, duration: 1.4, ease: "power2.out" });
+  }
   function show(tab) {
     if (!RENDER[tab]) tab = "overview";
+    const changed = tab !== state.tab || !document.body.dataset.layer;
     state.tab = tab; stopSpeak();
     for (const p of document.querySelectorAll(".panel")) p.hidden = p.id !== tab;
     renderChrome();
-    RENDER[tab]();
+    renderTab(tab);
+    if (window.Sky) Sky.go(layerIdx(tab), isDark());
+    if (changed) choreograph(tab);
   }
-  function rerender() { renderChrome(); RENDER[state.tab](); }
+  function rerender() { renderChrome(); renderTab(state.tab); }
 
   async function load() {
     const get = (f) => fetch("data/" + f, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(f + " " + r.status); return r.json(); });
@@ -728,6 +797,7 @@
     $("#btn-theme").addEventListener("click", () => {
       const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next); try { localStorage.setItem("aero.theme", next); } catch (e) {}
+      if (window.Sky) Sky.go(layerIdx(state.tab), next === "dark");
       rerender();
     });
     $("#btn-audio").addEventListener("click", () => ($("#btn-audio").getAttribute("aria-pressed") === "true" ? stopSpeak() : speak()));
@@ -738,7 +808,17 @@
     $("#glossary-q").addEventListener("input", renderGlossary);
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("#glossary").classList.contains("open")) toggleGlossary(false); });
     if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => {};
-    window.addEventListener("hashchange", () => { show(location.hash.slice(1)); $("#main").focus({ preventScroll: true }); window.scrollTo(0, 0); });
-    show(location.hash.slice(1) || "overview");
+    if (window.Sky) { Sky.layer = 0; Sky.night = isDark() ? 1 : 0; Sky.init($("#sky")); }
+    if (window.Sky) { const onScroll = () => Sky.climb(scrollY / (innerHeight * 0.55)); addEventListener("scroll", onScroll, { passive: true }); }
+    let lenis = null;
+    if (!reduceMotion && window.Lenis) { lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 1 }); const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
+    window.addEventListener("hashchange", () => {
+      const id = location.hash.slice(1);
+      if (!RENDER[id]) { const target = document.getElementById(id); if (target) { lenis ? lenis.scrollTo(target, { offset: -90 }) : window.scrollTo({ top: target.getBoundingClientRect().top + scrollY - 90 }); } return; }
+      show(id); $("#main").focus({ preventScroll: true });
+      lenis ? lenis.scrollTo(0, { immediate: true }) : window.scrollTo(0, 0);
+    });
+    show(RENDER[location.hash.slice(1)] ? location.hash.slice(1) : "overview");
+    requestAnimationFrame(() => window.scrollTo(0, 0));
   });
 })();

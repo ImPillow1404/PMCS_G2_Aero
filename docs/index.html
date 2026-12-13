@@ -19,31 +19,24 @@
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">跳到主要內容</a>
+<div class="sky-fallback" aria-hidden="true"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
 
 <header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="#overview" aria-label="Aero Intelligence home / 首頁">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>
-      <span>Aero Intelligence<small data-i18n="brand.sub">航空產業分析 × PM/PjM 職涯</small></span>
-    </a>
-    <div class="tools">
-      <button class="btn" id="btn-audio" type="button" aria-pressed="false" title="Audio guide">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 10v4h4l5 5V5L7 10zm13.5 2A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4M14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6"/></svg>
-        <span class="label" data-i18n="tool.audio">語音導覽</span>
-      </button>
-      <button class="btn" id="btn-glossary" type="button" aria-controls="glossary" aria-expanded="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2m0 2v16h12V4zm2 3h8v2H8zm0 4h8v2H8zm0 4h5v2H8z"/></svg>
-        <span class="label" data-i18n="tool.glossary">名詞解釋</span>
-      </button>
-      <button class="btn" id="btn-theme" type="button" aria-label="Toggle dark mode">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.5 0-1-.1-1.4A5.5 5.5 0 0 1 13.4 3.1L12 3"/></svg>
-        <span class="label" data-i18n="tool.theme">深色</span>
-      </button>
-      <button class="btn" id="btn-lang" type="button" aria-label="切換語言 / Switch language">EN</button>
-    </div>
+  <a class="brand" href="#overview" aria-label="Aero Intelligence — home / 首頁">
+    <span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span>
+    <span><b>Aero Intelligence</b><small data-i18n="brand.sub">航空產業分析 × PM/PjM 職涯</small></span>
+  </a>
+  <div class="tools">
+    <button class="btn" id="btn-audio" type="button" aria-pressed="false"><span class="ic" data-icon="audio"></span><span class="label" data-i18n="tool.audio">語音導覽</span></button>
+    <button class="btn" id="btn-glossary" type="button" aria-controls="glossary" aria-expanded="false"><span class="ic" data-icon="book"></span><span class="label" data-i18n="tool.glossary">名詞解釋</span></button>
+    <button class="btn" id="btn-theme" type="button"><span class="ic" data-icon="moon"></span><span class="label" data-i18n="tool.theme">夜航</span></button>
+    <button class="btn" id="btn-lang" type="button" aria-label="切換語言 / Switch language"><span class="ic" data-icon="lang"></span><span class="lang-label">EN</span></button>
   </div>
-  <nav class="tabs" id="tabs" aria-label="Main / 主選單"></nav>
 </header>
+
+<nav class="rail" id="rail" aria-label="Altimeter / 高度計"></nav>
+<nav class="strip" id="strip" aria-label="Layers / 大氣層"></nav>
 
 <main id="main" tabindex="-1">
   <section class="panel" id="overview" data-tab="01"></section>
@@ -59,7 +52,7 @@
 
 <aside class="drawer" id="glossary" aria-labelledby="glossary-title" aria-hidden="true" inert>
   <header>
-    <h2 id="glossary-title" style="margin:0" data-i18n="tool.glossary">名詞解釋</h2>
+    <h2 id="glossary-title" data-i18n="tool.glossary">名詞解釋</h2>
     <button class="btn" type="button" id="glossary-close" data-i18n="close">關閉</button>
   </header>
   <div class="body">
@@ -70,7 +63,7 @@
 <div class="scrim" id="scrim" hidden></div>
 
 <div class="audio-bar" id="audio-bar" hidden role="status" aria-live="polite">
-  <span id="audio-text"></span>
+  <span class="wave" aria-hidden="true"><i></i><i></i><i></i></span><span id="audio-text"></span>
   <button class="btn" type="button" id="audio-stop" data-i18n="audio.stop">停止</button>
 </div>
 
@@ -79,6 +72,10 @@
 </footer>
 
 <script src="assets/vendor/chart.umd.min.js"></script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/sky.js"></script>
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/app.js"></script>
 </body>
