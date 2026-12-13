@@ -1,0 +1,11 @@
+# Private / local only — never publish
+.env
+PRD.md
+*PRD*.md
+raw/
+research/
+review/private/
+jobs/private/
+__pycache__/
+*.pyc
+.DS_Store

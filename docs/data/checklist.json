@@ -1,0 +1,23 @@
+{"groups":[
+ {"name":{"zh":"航空產業基礎","en":"Airline industry literacy"},"items":[
+  {"id":"air1","priority":"high","label":{"zh":"能說明 FSC 與 LCC 的差異","en":"Explain the difference between FSC and LCC"},"practice":{"zh":"用本站 BMC 分頁比較星宇與虎航","en":"Compare STARLUX and Tigerair on the BMC tab"}},
+  {"id":"air2","priority":"high","label":{"zh":"會算 ASK、RPK 與載客率","en":"Calculate ASK, RPK and load factor"},"practice":{"zh":"用民航局月報驗算一家公司的載客率","en":"Recalculate one airline's load factor from a CAA monthly table"}},
+  {"id":"air3","priority":"medium","label":{"zh":"了解航線經濟與機隊規劃","en":"Understand route economics and fleet planning"},"practice":{"zh":"閱讀一則新機隊訂單新聞並說明它對成本的影響","en":"Read a fleet-order news item and explain its cost impact"}}]},
+ {"name":{"zh":"商業與財務","en":"Business and finance"},"items":[
+  {"id":"fin1","priority":"high","label":{"zh":"看懂三大財務報表","en":"Read the three financial statements"},"practice":{"zh":"從公開資訊觀測站下載一季財報並找出營收與營業利益","en":"Download one quarter from MOPS and find revenue and operating income"}},
+  {"id":"fin2","priority":"medium","label":{"zh":"理解利潤率與現金流的差異","en":"Tell margins and cash flow apart"},"practice":{"zh":"比較星宇的營業利益率與營業現金流","en":"Compare STARLUX's operating margin with its operating cash flow"}}]},
+ {"name":{"zh":"PM／PjM 基礎","en":"PM/PjM foundations"},"items":[
+  {"id":"pm1","priority":"high","label":{"zh":"能寫一份簡短 PRD","en":"Write a short PRD"},"practice":{"zh":"為航空公司 App 的線上報到功能寫一頁 PRD","en":"Write a one-page PRD for an airline app's online check-in"}},
+  {"id":"pm2","priority":"high","label":{"zh":"會做 WBS 與時程","en":"Build a WBS and schedule"},"practice":{"zh":"把本期末專案拆成 WBS 並排甘特圖","en":"Break this final project into a WBS and Gantt chart"}},
+  {"id":"pm3","priority":"medium","label":{"zh":"利害關係人分析與風險登錄表","en":"Stakeholder map and risk register"},"practice":{"zh":"列出新航線開航的利害關係人與前五大風險","en":"List stakeholders and top five risks for launching a new route"}}]},
+ {"name":{"zh":"資料分析","en":"Analytics"},"items":[
+  {"id":"da1","priority":"high","label":{"zh":"Excel 樞紐分析與圖表","en":"Excel pivot tables and charts"},"practice":{"zh":"用民航局月報做各公司載客率趨勢圖","en":"Chart each airline's load factor from CAA monthly data"}},
+  {"id":"da2","priority":"low","label":{"zh":"基礎 SQL（選修）","en":"Basic SQL (optional)"},"practice":{"zh":"把 metrics.json 匯入資料庫並查詢","en":"Load metrics.json into a database and query it"}}]},
+ {"name":{"zh":"數位產品","en":"Digital product skills"},"items":[
+  {"id":"dp1","priority":"medium","label":{"zh":"撰寫使用者故事","en":"Write user stories"},"practice":{"zh":"為會員哩程兌換功能寫五則使用者故事","en":"Write five user stories for mileage redemption"}},
+  {"id":"dp2","priority":"medium","label":{"zh":"了解 Agile／Scrum","en":"Understand Agile/Scrum"},"practice":{"zh":"用兩週衝刺規劃本站下一版","en":"Plan this site's next version as a two-week sprint"}}]},
+ {"name":{"zh":"溝通","en":"Communication"},"items":[
+  {"id":"cm1","priority":"high","label":{"zh":"英文簡報與跨部門溝通","en":"English presentations and cross-functional communication"},"practice":{"zh":"用英文三分鐘介紹本站結論","en":"Present this site's conclusion in English in three minutes"}}]},
+ {"name":{"zh":"作品集","en":"Portfolio"},"items":[
+  {"id":"pf1","priority":"medium","label":{"zh":"完成一份航空競爭分析報告","en":"Finish an airline competitor report"},"practice":{"zh":"把本站整理成作品集案例","en":"Turn this site into a portfolio case study"}}]}
+]}

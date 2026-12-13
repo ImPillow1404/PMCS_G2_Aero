@@ -1,0 +1,13 @@
+{
+  "project": "Aero Intelligence",
+  "group": "G2",
+  "focal": "2646",
+  "companies": [
+    {"ticker": "2646", "exchange": "TWSE", "zh": "星宇航空", "en": "STARLUX Airlines", "model": "FSC", "peer_type": "focal"},
+    {"ticker": "2618", "exchange": "TWSE", "zh": "長榮航空", "en": "EVA Air", "model": "FSC", "peer_type": "direct"},
+    {"ticker": "2610", "exchange": "TWSE", "zh": "中華航空", "en": "China Airlines", "model": "FSC", "peer_type": "direct"},
+    {"ticker": "6757", "exchange": "TWSE", "zh": "台灣虎航", "en": "Tigerair Taiwan", "model": "LCC", "peer_type": "lcc_benchmark"}
+  ],
+  "collection": {"financial_start_date": "2020-01-01", "window_quarters": 20},
+  "decision_weights": {"finance": 25, "resilience": 20, "operations": 20, "market": 15, "fleet": 5, "cost": 10, "capacity": 5}
+}

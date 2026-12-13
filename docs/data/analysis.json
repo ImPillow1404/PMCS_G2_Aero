@@ -1,0 +1,168 @@
+{
+  "as_of": "2026-12-14",
+  "status": "draft — pending team review",
+  "peer_rationale": [
+    {"id": "P1", "tag": "document_fact", "sources": ["S-CAA-1742", "S-CAA-1738"], "zh": "長榮與華航是台灣另外兩家上市全服務航空，和星宇同樣以桃園為樞紐，經營日本、東南亞與北美長程客運，市場與客群直接重疊。2025 年三家合計占台灣國際及兩岸線旅客約 51.6%。", "en": "EVA Air and China Airlines are Taiwan's other listed full-service carriers. Like STARLUX they use Taoyuan as a hub and fly Japan, Southeast Asia and North America, so markets and customers overlap directly. In 2025 the three carried about 51.6% of Taiwan's international and cross-strait passengers."},
+    {"id": "P2", "tag": "ai_inference", "sources": ["S-CAA-1738"], "zh": "台灣虎航是低成本航空，只作為對照組：它和星宇在日韓短程航線上搶同一批旅客，但商業模式不同。它也是華航子公司，數字已含在華航合併報表中，不能相加或當成獨立樣本。", "en": "Tigerair Taiwan is a low-cost carrier used only as a benchmark. It competes with STARLUX for the same Japan and Korea short-haul travellers but runs a different model. It is also a China Airlines subsidiary already included in China Airlines' consolidated figures, so the two must not be added or treated as independent."}
+  ],
+  "overview_insights": [
+    {"id": "I1", "tag": "statement_fact", "period": "TTM 2026Q3", "sources": ["S-FINMIND"], "zh": "星宇成長最快但獲利最薄：近四季營收 561.9 億元，2025 年全年營收較 2024 年成長 23.9%；但近四季營業利益率只有 1.5%，長榮 14.2%、華航 8.7%、虎航 18.5%。", "en": "STARLUX grows fastest but earns the least: trailing revenue was TWD 56.2bn and 2025 revenue grew 23.9% on 2024, yet its trailing operating margin was only 1.5%, against 14.2% at EVA, 8.7% at China Airlines and 18.5% at Tigerair."},
+    {"id": "I2", "tag": "document_fact", "period": "2021–2026", "sources": ["S-CAA-1742"], "zh": "星宇的國際及兩岸線旅客市占率從 2021 年 4.1% 一路升到 2025 年 8.5%，2026 年 1–10 月達 10.0%；同期長榮與華航的市占率則從疫後高點逐年下滑。", "en": "STARLUX's share of international and cross-strait passengers rose every year, from 4.1% in 2021 to 8.5% in 2025 and 10.0% in January–October 2026, while EVA's and China Airlines' shares fell each year from their post-pandemic highs."},
+    {"id": "I3", "tag": "statement_fact", "period": "2026Q3", "sources": ["S-FINMIND"], "zh": "星宇財務槓桿最高：2026 年第三季負債比率 82.4%，長榮 59.6%、華航 72.3%、虎航 70.9%。快速擴充機隊靠租賃與借款，租賃負債被 IFRS 16 列入負債。", "en": "STARLUX carries the most leverage: a 2026Q3 debt ratio of 82.4%, against 59.6% at EVA, 72.3% at China Airlines and 70.9% at Tigerair. Rapid fleet growth is financed by leases and borrowing, and IFRS 16 puts leases on the balance sheet."},
+    {"id": "I4", "tag": "document_fact", "period": "2025", "sources": ["S-CAA-1750", "S-CAA-1733"], "zh": "營運面星宇表現亮眼：2025 年離場準點率 98.3%（虎航 97.6%、長榮 95.3%、華航 90.6%），2025 年底平均機齡 3.1 年，是四家中最年輕的機隊。", "en": "Operationally STARLUX stands out: a 98.3% departure on-time rate in 2025 (Tigerair 97.6%, EVA 95.3%, China Airlines 90.6%) and an average fleet age of 3.1 years at end-2025, the youngest of the four."},
+    {"id": "I5", "tag": "ai_inference", "period": "2026", "sources": ["S-JX-CALL-2026", "S-JX-FY2025"], "zh": "2026 年星宇轉虧的主因可能是燃油與擴張成本：法說會指出燃油占總成本從 23% 升到 31%，另有新機交付的前置成本。這是根據公司說法的推論，仍需用年報附註核對。", "en": "STARLUX's 2026 losses are likely driven by fuel and expansion costs: the earnings call said fuel rose from 23% to 31% of total costs, on top of pre-delivery costs for new aircraft. This inference rests on company statements and still needs checking against annual-report notes."}
+  ],
+  "conclusion": [
+    {"id": "C1", "tag": "ai_inference", "sources": ["S-FINMIND", "S-CAA-1742", "S-CAA-1738"], "zh": "星宇用「高端產品＋年輕機隊＋快速擴張」換到了市占率與準點率，但還沒換到穩定獲利。它的近四季單位座位營收代理值（每座位公里 2.73 元）和成本代理值（2.69 元）幾乎打平，規模經濟還沒出現。", "en": "STARLUX has traded premium product, a young fleet and fast growth for market share and punctuality, but not yet for steady profit. Its trailing revenue and cost per seat-km proxies (TWD 2.73 and 2.69) are almost equal, so economies of scale have not arrived yet."},
+    {"id": "C2", "tag": "ai_inference", "sources": ["S-FINMIND", "S-CAA-1738"], "zh": "長榮與華航的優勢來自規模與貨運：兩家近四季貨運量分別約 85 萬與 131 萬公噸，是星宇的 4 到 6 倍，讓它們在客運票價下滑時仍有緩衝。", "en": "EVA's and China Airlines' advantage comes from scale and cargo: they carried about 0.85m and 1.31m tonnes of cargo in the latest four quarters, four to six times STARLUX's volume, which cushions them when passenger fares fall."},
+    {"id": "C3", "tag": "ai_inference", "sources": ["S-JX-CALL-2026"], "zh": "對 PM／PjM 職涯的意義：星宇處在新航線、新機型、新合作夥伴同時推進的階段，專案協調、航網規劃、數位產品與成本控管的需求可能較高。這是假設，要用實際職缺資料驗證，不代表錄取機會。", "en": "For PM/PjM careers: STARLUX is launching routes, aircraft types and partnerships at the same time, so demand for project coordination, network planning, digital product and cost control may be higher. This is a hypothesis to test against real job postings, not a hiring prediction."}
+  ],
+  "pestel": [
+    {"factor": "P", "title": {"zh": "政治", "en": "Political"}, "trend": {"zh": "航權、兩岸關係與地緣政治", "en": "Air rights, cross-strait relations and geopolitics"},
+      "claims": [{"id": "M-P1", "tag": "ai_inference", "sources": ["S-JX-CALL-2026"], "zh": "地緣政治緊張會影響航線與空域；星宇在法說會也把它列為風險。兩岸航線開放程度直接影響各公司的區域航網。", "en": "Geopolitical tension affects routes and airspace, and STARLUX listed it as a risk on its earnings call. How far cross-strait routes are open shapes each airline's regional network."}],
+      "exposure": {"2646": {"zh": "航網以日本、東南亞、北美為主，兩岸占比較低。", "en": "Network centres on Japan, Southeast Asia and North America, with little cross-strait flying."}, "2618": {"zh": "歐美長程線多，受空域繞道影響。", "en": "Many long-haul Europe and US routes, exposed to airspace detours."}, "2610": {"zh": "兩岸與歐洲航線及貨運量大，受影響面最廣。", "en": "Large cross-strait, Europe and cargo operations give the widest exposure."}, "6757": {"zh": "以日韓短程為主，政治風險相對集中於區域。", "en": "Mostly Japan and Korea short-haul, so exposure is regional."}}},
+    {"factor": "E", "title": {"zh": "經濟", "en": "Economic"}, "trend": {"zh": "油價、匯率、旅遊需求", "en": "Fuel price, exchange rates, travel demand"},
+      "claims": [{"id": "M-E1", "tag": "document_fact", "sources": ["S-JX-CALL-2026"], "zh": "根據星宇法說會，新加坡航空燃油 2026 年第二季均價每桶 183.72 美元，年增 125.8%；第三季 137.41 美元，年增 61.2%。", "en": "According to STARLUX's earnings call, Singapore jet fuel averaged USD 183.72 a barrel in 2026Q2 (+125.8% YoY) and USD 137.41 in Q3 (+61.2% YoY)."},
+        {"id": "M-E2", "tag": "ai_inference", "sources": ["S-FINMIND"], "zh": "四家公司 2026 年第二季營業利益率都明顯下滑（星宇轉為 −5.7%），與油價高點同時發生，顯示燃油是共同的經濟風險。", "en": "All four airlines saw operating margins drop in 2026Q2 (STARLUX fell to −5.7%), coinciding with the fuel-price peak, which points to fuel as a shared economic risk."}],
+      "exposure": {"2646": {"zh": "利潤率最薄，對油價最敏感。", "en": "Thinnest margin, so most sensitive to fuel."}, "2618": {"zh": "利潤率高，緩衝較大。", "en": "High margin gives more buffer."}, "2610": {"zh": "貨運比重高，受全球貿易景氣影響。", "en": "Heavy cargo exposure ties it to global trade cycles."}, "6757": {"zh": "票價敏感客群，油價轉嫁能力有限。", "en": "Price-sensitive customers limit its ability to pass on fuel costs."}}},
+    {"factor": "S", "title": {"zh": "社會", "en": "Social"}, "trend": {"zh": "出國旅遊與高端需求", "en": "Outbound travel and premium demand"},
+      "claims": [{"id": "M-S1", "tag": "document_fact", "sources": ["S-CAA-1742"], "zh": "國籍航空 2025 年國際及兩岸線載客 3,371 萬人次，占各機場國際旅客 57.8%。", "en": "Taiwanese carriers flew 33.71 million international and cross-strait passengers in 2025, 57.8% of all international passengers at Taiwan airports."},
+        {"id": "M-S2", "tag": "ai_inference", "sources": ["S-CAA-1738"], "zh": "虎航近四季載客率 90.6%，高於三家全服務航空約 80–82%，顯示價格敏感的日韓短程旅遊需求強勁。", "en": "Tigerair's trailing load factor of 90.6%, above the 80–82% of the three full-service carriers, points to strong price-sensitive leisure demand to Japan and Korea."}]},
+    {"factor": "T", "title": {"zh": "科技", "en": "Technological"}, "trend": {"zh": "新世代機型與數位服務", "en": "New-generation aircraft and digital service"},
+      "claims": [{"id": "M-T1", "tag": "document_fact", "sources": ["S-CAA-1733"], "zh": "2025 年底平均機齡：星宇 3.1 年、虎航 6.5 年、長榮 9.2 年、華航 9.4 年。", "en": "Average fleet age at end-2025: STARLUX 3.1 years, Tigerair 6.5, EVA 9.2, China Airlines 9.4."},
+        {"id": "M-T2", "tag": "ai_inference", "sources": ["S-CAA-1733", "S-CI-A35K"], "zh": "新機型省油但交機前後有訓練與前置成本；四家都在汰舊換新，差別在於星宇是從零建立機隊。", "en": "New aircraft burn less fuel but bring training and pre-delivery costs. All four are renewing fleets; the difference is that STARLUX is building one from scratch."}]},
+    {"factor": "E", "title": {"zh": "環境", "en": "Environmental"}, "trend": {"zh": "減碳與永續航空燃油", "en": "Decarbonisation and SAF"},
+      "claims": [{"id": "M-En1", "tag": "document_fact", "sources": ["S-CI-SAF"], "zh": "華航 2026 年 9 月 13 日在台北－阿姆斯特丹航班使用 40% SAF，自 2022 年起 8 趟示範航班累計減碳至少 600 公噸，目標 2050 淨零。", "en": "China Airlines used 40% SAF on a Taipei–Amsterdam flight on 13 September 2026. Eight demonstration flights since 2022 cut at least 600 tonnes of emissions; its target is net zero by 2050."},
+        {"id": "M-En2", "tag": "document_fact", "sources": ["S-BR-SAF"], "zh": "長榮自 2025 年起在亞、歐、美航線例行添加 SAF，與台塑石化簽有 5 年採購合約，並與貨代 AIT 合作首年預估減碳 15,000 公噸（範疇三，屬預估值）。", "en": "EVA has routinely added SAF on Asia, Europe and Americas departures since 2025 under a five-year purchase agreement with Formosa Petrochemical, and expects 15,000 tonnes of Scope 3 reductions in the first year of a freight programme with AIT (an estimate)."}]},
+    {"factor": "L", "title": {"zh": "法律", "en": "Legal"}, "trend": {"zh": "飛安、消費者保護與碳規範", "en": "Safety, consumer protection and carbon rules"},
+      "claims": [{"id": "M-L1", "tag": "ai_inference", "sources": [], "zh": "國際航空碳抵換機制（CORSIA）與歐盟碳規範可能增加長程航線成本，歐洲航線多的長榮、華航影響較大；星宇 2026 年 8 月才開第一條歐洲航線。具體義務需再查證官方文件。", "limit": {"zh": "尚未找到可引用的官方條文，待補來源。", "en": "No citable official text yet; source pending."}, "en": "International carbon offsetting (CORSIA) and EU carbon rules may raise long-haul costs, hitting EVA and China Airlines with more European routes harder; STARLUX opened its first European route only in August 2026. Specific obligations still need checking against official documents."}]}
+  ],
+  "bmc": {
+    "blocks": [
+      {"id": "cs", "name": {"zh": "目標客群", "en": "Customer segments"}},
+      {"id": "vp", "name": {"zh": "價值主張", "en": "Value propositions"}},
+      {"id": "ch", "name": {"zh": "通路", "en": "Channels"}},
+      {"id": "cr", "name": {"zh": "顧客關係", "en": "Customer relationships"}},
+      {"id": "rs", "name": {"zh": "收入來源", "en": "Revenue streams"}},
+      {"id": "kr", "name": {"zh": "關鍵資源", "en": "Key resources"}},
+      {"id": "ka", "name": {"zh": "關鍵活動", "en": "Key activities"}},
+      {"id": "kp", "name": {"zh": "關鍵夥伴", "en": "Key partners"}},
+      {"id": "cost", "name": {"zh": "成本結構", "en": "Cost structure"}}
+    ],
+    "cells": {
+      "2646": {
+        "cs": {"tag": "ai_inference", "zh": "重視體驗的商務與高端休閒旅客；經台灣轉機的北美－東南亞旅客。", "en": "Experience-focused business and premium leisure travellers; North America–Southeast Asia transfer passengers via Taiwan."},
+        "vp": {"tag": "ai_inference", "zh": "高端客艙與服務設計、年輕機隊、高準點率。", "en": "Premium cabins and service design, a young fleet and high punctuality."},
+        "ch": {"tag": "ai_inference", "zh": "官網與 App、旅行社、合作夥伴共掛班號。", "en": "Website and app, travel agents, partner codeshares."},
+        "cr": {"tag": "document_fact", "zh": "COSMILE 會員計畫；與阿拉斯加、美國航空等擴大哩程合作。", "en": "COSMILE loyalty programme; expanding mileage cooperation with Alaska, American and others."},
+        "rs": {"tag": "document_fact", "zh": "2026 年前三季客運 352.4 億元、貨運 51.9 億元、其他 44.1 億元（法說會）。", "en": "Jan–Sep 2026: passenger TWD 35.24bn, cargo 5.19bn, other 4.41bn (earnings call)."},
+        "kr": {"tag": "document_fact", "zh": "A350、A330neo、A321neo 機隊；2025 年底 29 架、平均機齡 3.1 年。", "en": "A350, A330neo and A321neo fleet: 29 aircraft averaging 3.1 years at end-2025."},
+        "ka": {"tag": "ai_inference", "zh": "快速開航、機隊引進、品牌經營、轉機網路設計。", "en": "Fast route launches, fleet induction, brand building, transfer network design."},
+        "kp": {"tag": "document_fact", "zh": "Airbus；共掛夥伴阿拉斯加航空、美國航空、阿提哈德航空；尚未加入航空聯盟。", "en": "Airbus; codeshare partners Alaska, American and Etihad; not in an alliance."},
+        "cost": {"tag": "document_fact", "zh": "燃油占總成本由 23% 升至 31%（2026 年前三季，法說會）；租賃與折舊隨機隊擴張增加。", "en": "Fuel rose from 23% to 31% of total costs (Jan–Sep 2026, earnings call); lease and depreciation costs rise with fleet growth."}
+      },
+      "2618": {
+        "cs": {"tag": "ai_inference", "zh": "商務與休閒旅客、長程轉機客、貨主與貨代。", "en": "Business and leisure travellers, long-haul transfer passengers, shippers and forwarders."},
+        "vp": {"tag": "ai_inference", "zh": "成熟的全服務產品、廣泛的長程航網、穩定服務品質。", "en": "A mature full-service product, a wide long-haul network and consistent service."},
+        "ch": {"tag": "ai_inference", "zh": "官網與 App、旅行社、星空聯盟夥伴。", "en": "Website and app, travel agents, Star Alliance partners."},
+        "cr": {"tag": "document_fact", "zh": "無限萬哩遊（Infinity MileageLands）會員計畫。", "en": "Infinity MileageLands loyalty programme."},
+        "rs": {"tag": "ai_inference", "zh": "客運為主、貨運比重高；近四季貨運量約 85 萬公噸。", "en": "Mainly passengers with a large cargo share; about 0.85m tonnes of cargo in the latest four quarters."},
+        "kr": {"tag": "document_fact", "zh": "2025 年底 89 架、平均機齡 9.2 年；777、787、A321 等機型。", "en": "89 aircraft averaging 9.2 years at end-2025; 777, 787, A321 and other types."},
+        "ka": {"tag": "ai_inference", "zh": "長程航網營運、貨運、維修與地勤（集團）。", "en": "Long-haul operations, cargo, maintenance and ground handling (group)."},
+        "kp": {"tag": "document_fact", "zh": "星空聯盟成員；Boeing、Airbus；台塑石化 SAF 供應。", "en": "Star Alliance member; Boeing and Airbus; SAF from Formosa Petrochemical."},
+        "cost": {"tag": "ai_inference", "zh": "燃油、人事、機隊折舊與租賃；規模大可攤薄固定成本。", "en": "Fuel, personnel, fleet depreciation and leases; scale spreads fixed costs."}
+      },
+      "2610": {
+        "cs": {"tag": "ai_inference", "zh": "商務與休閒旅客、兩岸與歐美長程客、大型貨主。", "en": "Business and leisure travellers, cross-strait and long-haul passengers, large shippers."},
+        "vp": {"tag": "ai_inference", "zh": "國家航空品牌、最大貨運規模、集團內 FSC＋區域＋LCC 組合。", "en": "Flag-carrier brand, the largest cargo operation and a group mix of FSC, regional and LCC airlines."},
+        "ch": {"tag": "ai_inference", "zh": "官網與 App、旅行社、天合聯盟夥伴。", "en": "Website and app, travel agents, SkyTeam partners."},
+        "cr": {"tag": "document_fact", "zh": "華夏會員（Dynasty Flyer）計畫。", "en": "Dynasty Flyer loyalty programme."},
+        "rs": {"tag": "ai_inference", "zh": "客運與貨運並重；近四季貨運量約 131 萬公噸，四家最大。", "en": "Passenger and cargo both matter; about 1.31m tonnes of cargo in the latest four quarters, the most of the four."},
+        "kr": {"tag": "document_fact", "zh": "2025 年底 85 架、平均機齡 9.4 年；A350-1000 訂單增至 15 架。", "en": "85 aircraft averaging 9.4 years at end-2025; A350-1000 orders raised to 15."},
+        "ka": {"tag": "ai_inference", "zh": "客貨運營運、集團航網分工、維修。", "en": "Passenger and cargo operations, group network allocation, maintenance."},
+        "kp": {"tag": "document_fact", "zh": "天合聯盟成員；子公司華信航空、台灣虎航；Airbus、Boeing。", "en": "SkyTeam member; subsidiaries Mandarin Airlines and Tigerair Taiwan; Airbus and Boeing."},
+        "cost": {"tag": "ai_inference", "zh": "燃油、人事、貨機營運成本；機隊較舊，汰換期資本支出高。", "en": "Fuel, personnel and freighter costs; an older fleet means heavy capital spending during renewal."}
+      },
+      "6757": {
+        "cs": {"tag": "ai_inference", "zh": "價格敏感的日韓、東南亞短程休閒旅客。", "en": "Price-sensitive short-haul leisure travellers to Japan, Korea and Southeast Asia."},
+        "vp": {"tag": "ai_inference", "zh": "低票價、高頻次、可自由加購的附加服務。", "en": "Low fares, high frequency and optional paid extras."},
+        "ch": {"tag": "ai_inference", "zh": "以官網與 App 直售為主。", "en": "Mainly direct sales on its website and app."},
+        "cr": {"tag": "document_fact", "zh": "2026 年第一季推出會員訂閱制 Team Tiger；聯名卡。", "en": "Launched the Team Tiger subscription in 2026Q1; co-branded card."},
+        "rs": {"tag": "ai_inference", "zh": "機票加上行李、選位、餐點等附加收入；近四季營收 199.3 億元。", "en": "Fares plus baggage, seat and meal extras; trailing revenue TWD 19.9bn."},
+        "kr": {"tag": "document_fact", "zh": "A320 系列單一機隊；2025 年底 17 架、平均機齡 6.5 年。", "en": "A single A320-family fleet: 17 aircraft averaging 6.5 years at end-2025."},
+        "ka": {"tag": "ai_inference", "zh": "高利用率排班、快速過站、成本控管。", "en": "High-utilisation scheduling, quick turnarounds, cost control."},
+        "kp": {"tag": "document_fact", "zh": "母公司華航集團；IAE 引擎維修合作（2026 年 7 月 MOU）。", "en": "Parent China Airlines group; IAE engine maintenance MOU (July 2026)."},
+        "cost": {"tag": "document_fact", "zh": "A321neo 每架 233 座、平均每座成本比 A320neo 再降 11.2%（公司說法）。", "en": "A321neo seats 233 and cuts cost per seat a further 11.2% versus A320neo (company claim)."}
+      }
+    },
+    "mix_claims": [
+      {"id": "B1", "tag": "document_fact", "sources": ["S-JX-CALL-2026"], "zh": "星宇 2026 年前三季營收 448.4 億元：客運 78.6%、貨運 11.6%、其他 9.8%（由法說會數字計算）。", "en": "STARLUX Jan–Sep 2026 revenue of TWD 44.84bn: passenger 78.6%, cargo 11.6%, other 9.8% (calculated from earnings-call figures)."},
+      {"id": "B2", "tag": "ai_inference", "sources": ["S-CAA-1738"], "zh": "其他三家尚未取得官方客貨運營收拆分，因此不畫營收組成圖；以民航局貨運量作為貨運依賴度的參考：近四季華航約 131 萬、長榮 85 萬、星宇 21 萬、虎航 4 萬公噸。", "en": "Official passenger/cargo revenue splits for the other three are not yet collected, so no mix chart is drawn. As a proxy for cargo reliance, CAA cargo volumes over the latest four quarters were about 1.31m tonnes at China Airlines, 0.85m at EVA, 0.21m at STARLUX and 0.04m at Tigerair."}
+    ]
+  },
+  "five_forces": [
+    {"name": {"zh": "現有競爭者的競爭", "en": "Rivalry among existing firms"}, "intensity": 4, "claims": [{"id": "F1", "tag": "document_fact", "sources": ["S-CAA-1742"], "zh": "星宇市占率每年上升，長榮與華航逐年下降，代表國籍航空之間正在搶同一批旅客。", "en": "STARLUX's share rises every year while EVA's and China Airlines' fall, showing the carriers are competing for the same passengers."}]},
+    {"name": {"zh": "新進入者威脅", "en": "Threat of new entrants"}, "intensity": 2, "claims": [{"id": "F2", "tag": "ai_inference", "sources": ["S-CAA-1733"], "zh": "購機資金、航權與時間帶門檻高；星宇花了數年才建立 29 架機隊，新進者威脅偏低，但外籍低成本航空仍會加入台灣市場。", "en": "Aircraft capital, air rights and slots are high barriers; STARLUX took years to build 29 aircraft. The threat is low, though foreign LCCs keep entering the Taiwan market."}]},
+    {"name": {"zh": "替代品威脅", "en": "Threat of substitutes"}, "intensity": 1, "claims": [{"id": "F3", "tag": "ai_inference", "sources": [], "zh": "台灣是島嶼，國際旅行幾乎沒有陸運替代品；視訊會議只能取代部分商務出差。", "en": "Taiwan is an island, so international travel has almost no surface substitute; video calls replace only some business trips."}]},
+    {"name": {"zh": "供應商議價力", "en": "Supplier bargaining power"}, "intensity": 5, "claims": [{"id": "F4", "tag": "ai_inference", "sources": ["S-JX-CALL-2026"], "zh": "飛機由 Airbus、Boeing 兩家主導，燃油價格由國際市場決定；星宇指出飛機供應瓶頸可能讓交機延到 2030 年。", "en": "Airbus and Boeing dominate aircraft supply and fuel prices are set globally; STARLUX said supply bottlenecks could push deliveries to 2030."}]},
+    {"name": {"zh": "買方議價力", "en": "Buyer bargaining power"}, "intensity": 4, "claims": [{"id": "F5", "tag": "ai_inference", "sources": [], "zh": "比價網站讓旅客容易比較票價，休閒旅客轉換成本低；會員計畫與聯盟是降低轉換的主要工具。", "en": "Fare comparison sites make switching easy for leisure travellers; loyalty programmes and alliances are the main ways to reduce switching."}]}
+  ],
+  "strengths_weaknesses": {
+    "2646": {"s": [{"id": "SW1", "tag": "document_fact", "sources": ["S-CAA-1750", "S-CAA-1733"], "zh": "準點率最高（2025 年 98.3%）、機隊最年輕（3.1 年）。", "en": "Best punctuality (98.3% in 2025) and youngest fleet (3.1 years)."}, {"id": "SW2", "tag": "document_fact", "sources": ["S-CAA-1742"], "zh": "市占率連續五年成長。", "en": "Five straight years of market-share gains."}],
+      "w": [{"id": "SW3", "tag": "statement_fact", "sources": ["S-FINMIND"], "zh": "近四季營業利益率 1.5%、ROE −2.7%，負債比率 82.4%。", "en": "Trailing operating margin 1.5%, ROE −2.7% and debt ratio 82.4%."}]},
+    "2618": {"s": [{"id": "SW4", "tag": "statement_fact", "sources": ["S-FINMIND"], "zh": "全服務航空中獲利最好：近四季營業利益率 14.2%、ROE 19.0%，負債比率最低 59.6%。", "en": "Most profitable FSC: trailing operating margin 14.2%, ROE 19.0% and the lowest debt ratio at 59.6%."}],
+      "w": [{"id": "SW5", "tag": "document_fact", "sources": ["S-CAA-1742"], "zh": "國際線市占率從 2022 年 37.5% 降到 2026 年 1–10 月 22.9%。", "en": "International share fell from 37.5% in 2022 to 22.9% in January–October 2026."}]},
+    "2610": {"s": [{"id": "SW6", "tag": "document_fact", "sources": ["S-CAA-1738", "S-CAA-1748"], "zh": "貨運規模最大，2025 年國際及兩岸定期航線 108 條，也最多。", "en": "Largest cargo operation and the most scheduled international routes (108 in 2025)."}],
+      "w": [{"id": "SW7", "tag": "document_fact", "sources": ["S-CAA-1750", "S-CAA-1733"], "zh": "2025 年準點率 90.6% 為四家最低，平均機齡 9.4 年最高。", "en": "Lowest punctuality of the four (90.6% in 2025) and the oldest fleet (9.4 years)."}]},
+    "6757": {"s": [{"id": "SW8", "tag": "statement_fact", "sources": ["S-FINMIND", "S-CAA-1738"], "zh": "近四季營業利益率 18.5%、載客率 90.6%，皆為四家最高。", "en": "Trailing operating margin of 18.5% and load factor of 90.6%, both the highest of the four."}],
+      "w": [{"id": "SW9", "tag": "ai_inference", "sources": ["S-CAA-1748"], "zh": "只有短程航網與單一機型，成長受機隊規模限制（A321neo 要到 2028 年才引進）。", "en": "Short-haul network and one aircraft family limit growth; the A321neo arrives only from 2028."}]}
+  },
+  "strategy_events": [
+    {"company": "2646", "date": "2026-01-06", "status": "completed", "category": "fleet", "sources": ["S-JX-A35K"], "zh": "接收首架 A350-1000（共訂 18 架），4 頭等、40 商務、36 豪經、270 經濟座。", "en": "Took delivery of its first A350-1000 (18 on order): 4 first, 40 business, 36 premium economy and 270 economy seats.", "impact": {"zh": "大型機有助北美長程與高端客源，但會增加前置與訓練成本。", "en": "Larger aircraft support long-haul North America and premium demand, but add pre-delivery and training costs."}},
+    {"company": "2646", "date": "2026-08-01", "status": "launched", "category": "network", "sources": ["S-JX-FY2025"], "zh": "台北－布拉格開航，為首條歐洲航線（公司 2026 年 3 月公布的計畫）。", "en": "Taipei–Prague, its first European route (plan announced in March 2026).", "impact": {"zh": "開始與長榮、華航在歐洲線直接競爭。", "en": "Starts direct competition with EVA and China Airlines in Europe."}},
+    {"company": "2646", "date": "2026-09-24", "status": "launched", "category": "alliance", "sources": ["S-JX-AA"], "zh": "美國航空在星宇洛杉磯、安大略、舊金山、西雅圖航班掛上班號，9 月 30 日起可搭乘；鳳凰城待核准。", "en": "American Airlines put its code on STARLUX flights from LAX, ONT, SFO and SEA from 30 September; Phoenix pending approval.", "impact": {"zh": "未加入聯盟的情況下，用雙邊合作補足北美轉機網路。", "en": "Builds a North American feeder network through bilateral deals without joining an alliance."}},
+    {"company": "2646", "date": "2025-10-01", "status": "launched", "category": "alliance", "sources": ["S-JX-AS"], "zh": "與阿拉斯加航空擴大共掛班號，新增 12 個美國城市。", "en": "Expanded its Alaska Airlines codeshare, adding 12 US cities."},
+    {"company": "2646", "date": "2027-03-01", "status": "announced", "category": "network", "sources": ["S-JX-CALL-2026"], "zh": "法說會宣布 2027 年 3 月開航雪梨與奧克蘭，2027 年 1 月進入高雄。", "en": "Earnings call announced Sydney and Auckland from March 2027 and a Kaohsiung base from January 2027.", "impact": {"zh": "尚未營運，不計入現有航網。", "en": "Not yet operating, so not counted in the current network."}},
+    {"company": "2646", "date": "2028-07-01", "status": "ordered", "category": "cargo", "sources": ["S-JX-CALL-2026"], "zh": "A350 貨機預計 2028 年下半年交付，啟始客戶訂 10 架。", "en": "A350 freighters expected from the second half of 2028; 10 ordered as launch customer."},
+    {"company": "2618", "date": "2025-12-26", "status": "ordered", "category": "fleet", "sources": ["S-BR-787"], "zh": "董事會通過購買 4 架 787-9，每架上限 4.85 億美元；並延長 4 架 777-300ER 租約。", "en": "Board approved four 787-9s at up to USD 485m each and extended leases on four 777-300ERs."},
+    {"company": "2618", "date": "2026-08-25", "status": "launched", "category": "sustainability", "sources": ["S-BR-SAF"], "zh": "與 AIT、微軟、台塑石化推動 SAF 綠色貨運，首年預估減碳 15,000 公噸。", "en": "Green-freight programme with AIT, Microsoft and Formosa Petrochemical using SAF, estimated at 15,000 tonnes of reductions in year one.", "impact": {"zh": "預估值，不是已達成成果。", "en": "An estimate, not an achieved result."}},
+    {"company": "2610", "date": "2025-12-18", "status": "ordered", "category": "fleet", "sources": ["S-CI-A35K"], "zh": "追加 5 架 A350-1000，總數 15 架，將逐步取代 777-300ER。", "en": "Ordered five more A350-1000s for a total of 15, to replace the 777-300ER over time."},
+    {"company": "2610", "date": "2026-09-13", "status": "completed", "category": "sustainability", "sources": ["S-CI-SAF"], "zh": "台北－阿姆斯特丹航班使用 40% SAF，首度在長程線示範。", "en": "Flew Taipei–Amsterdam with 40% SAF, its first long-haul demonstration."},
+    {"company": "6757", "date": "2026-01-08", "status": "announced", "category": "product", "sources": ["S-IT-2026"], "zh": "發表「領航四部曲」：會員訂閱制、訂房服務、新機上娛樂與聯航轉機。", "en": "Announced a four-part plan: membership subscription, hotel booking, new in-flight entertainment and interline connections."},
+    {"company": "6757", "date": "2026-07-21", "status": "announced", "category": "fleet", "sources": ["S-IT-A321"], "zh": "與 IAE 簽署引擎維修與備用引擎合作備忘錄，A321neo 預計 2028 年起引進。", "en": "Signed an engine maintenance and spare-engine MOU with IAE; A321neo deliveries expected from 2028."}
+  ],
+  "strategy_matrix": [
+    {"name": {"zh": "定位", "en": "Positioning"}, "2646": {"zh": "高端全服務、新品牌", "en": "Premium FSC, new brand"}, "2618": {"zh": "成熟全服務", "en": "Mature FSC"}, "2610": {"zh": "國家航空＋集團多品牌", "en": "Flag carrier with group brands"}, "6757": {"zh": "低成本航空", "en": "LCC"}},
+    {"name": {"zh": "航網重心", "en": "Network focus"}, "2646": {"zh": "日本、東南亞、北美轉機；2026 年進歐洲", "en": "Japan, SE Asia, North America transfer; Europe from 2026"}, "2618": {"zh": "北美、歐洲長程", "en": "Long-haul North America and Europe"}, "2610": {"zh": "全球客貨運、兩岸", "en": "Global passenger and cargo, cross-strait"}, "6757": {"zh": "日韓短程", "en": "Japan and Korea short-haul"}},
+    {"name": {"zh": "合作模式", "en": "Partnerships"}, "2646": {"zh": "雙邊共掛（阿拉斯加、美航、阿提哈德）", "en": "Bilateral codeshares (Alaska, American, Etihad)"}, "2618": {"zh": "星空聯盟", "en": "Star Alliance"}, "2610": {"zh": "天合聯盟", "en": "SkyTeam"}, "6757": {"zh": "聯航轉機（規劃中）", "en": "Interline connections (planned)"}},
+    {"name": {"zh": "機隊方向", "en": "Fleet direction"}, "2646": {"zh": "A350-1000、A350 貨機", "en": "A350-1000, A350 freighter"}, "2618": {"zh": "787-9", "en": "787-9"}, "2610": {"zh": "A350-1000 取代 777-300ER", "en": "A350-1000 replacing 777-300ER"}, "6757": {"zh": "A321neo（2028 起）", "en": "A321neo (from 2028)"}}
+  ],
+  "brand": [
+    {"company": "2646", "as_of": "2026-12-14", "sources": ["S-JX-WEB", "S-JX-AA"], "loyalty": {"zh": "COSMILE", "en": "COSMILE"}, "alliance": {"zh": "未加入聯盟；與阿拉斯加、美國、阿提哈德航空共掛", "en": "No alliance; codeshares with Alaska, American and Etihad"}, "service": {"zh": "A350-1000 設頭等艙套房；全機隊為新世代機型", "en": "First-class suites on the A350-1000; all new-generation aircraft"}},
+    {"company": "2618", "as_of": "2026-12-14", "sources": ["S-BR-WEB"], "loyalty": {"zh": "無限萬哩遊 Infinity MileageLands", "en": "Infinity MileageLands"}, "alliance": {"zh": "星空聯盟（2013 年加入）", "en": "Star Alliance (joined 2013)"}, "service": {"zh": "皇璽桂冠艙、菁英艙；長程航網", "en": "Royal Laurel business class and premium economy; long-haul network"}},
+    {"company": "2610", "as_of": "2026-12-14", "sources": ["S-CI-WEB"], "loyalty": {"zh": "華夏會員 Dynasty Flyer", "en": "Dynasty Flyer"}, "alliance": {"zh": "天合聯盟（2011 年加入）", "en": "SkyTeam (joined 2011)"}, "service": {"zh": "A350 豪華商務艙；集團內含區域與低成本航空", "en": "A350 premium business; group includes regional and low-cost airlines"}},
+    {"company": "6757", "as_of": "2026-12-14", "sources": ["S-IT-WEB", "S-IT-2026"], "loyalty": {"zh": "Team Tiger 訂閱制（2026）", "en": "Team Tiger subscription (2026)"}, "alliance": {"zh": "未加入聯盟", "en": "No alliance"}, "service": {"zh": "基本票價不含行李與餐點，可加購", "en": "Base fare excludes baggage and meals, which can be added"}}
+  ],
+  "gaps": [
+    {"zh": "星宇（2024 年前）與台灣虎航（2021 年第三季前）上市前只有半年報，這些季度在季度圖留白，半年資料保留在原始資料中。", "en": "STARLUX (before 2024) and Tigerair (before 2021Q3) filed half-yearly before listing, so those quarters are blank in quarterly charts; half-year data are kept in the raw data."},
+    {"zh": "租賃負債、燃油成本、人事成本需從年報附註人工擷取，尚未完成，因此顯示「資料不足」。", "en": "Lease liabilities, fuel cost and personnel cost must be extracted by hand from annual-report notes; not done yet, so they show N/A."},
+    {"zh": "民航局只公布國籍航空合計的航點數，各公司航點數以定期航線數代替。", "en": "The CAA publishes destinations only as a total for Taiwanese carriers, so scheduled routes are used instead."},
+    {"zh": "準點率目前只下載 2025 年 1 月至 2026 年 10 月的月報。", "en": "On-time data cover January 2025 to October 2026 only."},
+    {"zh": "CASK／RASK 為代理值：合併財報（含貨運與子公司）除以航空公司本業 ASK，範圍不一致，不納入預設評分。", "en": "CASK/RASK are proxies: consolidated revenue and cost (including cargo and subsidiaries) divided by airline-only ASK. The scopes differ, so they are excluded from default scoring."},
+    {"zh": "品牌、聯盟與會員資料以官網入口頁為來源，具體頁面與日期待組員逐一核對。", "en": "Brand, alliance and loyalty facts cite official home pages; exact pages and dates still need checking by the team."},
+    {"zh": "職缺資料尚未蒐集；依課程規定只能人工蒐集。", "en": "Job postings have not been collected yet; course rules allow manual collection only."}
+  ],
+  "review": [
+    {"date": "2026-12-14", "reviewer": "Claude (AI)", "checks": {"zh": "自動檢查：季報拆分（星宇 2023 年半年報與月營收加總相符）、TTM 只用連續四季、比率由加總重算、無 0 補值。", "en": "Automated: quarter derivation (STARLUX 2023 half-year matches summed monthly revenue), TTM uses four consecutive quarters only, ratios recomputed from sums, no zero filling."}, "status": {"zh": "完成", "en": "Done"}},
+    {"date": "—", "reviewer": "（組員）", "checks": {"zh": "人工抽查：每家公司至少一季數字與公開資訊觀測站核對；翻譯與標籤檢查。", "en": "Manual: reconcile at least one quarter per company with MOPS; check translations and labels."}, "status": {"zh": "待完成", "en": "Pending"}}
+  ],
+  "ai_disclosure": [
+    {"zh": "本專案使用 Claude（Anthropic）作為 AI Agent，協助：撰寫資料蒐集與計算程式、網站程式碼、中英文分析草稿、名詞解釋與翻譯。", "en": "This project used Claude (Anthropic) as an AI agent to help write the data collection and calculation scripts, the website code, bilingual analysis drafts, the glossary and translations."},
+    {"zh": "所有數字都由程式從 FinMind 與民航局原始資料計算，不由 AI 直接產生。標示「AI 推論」的段落為 AI 協助的解讀，需經組員審核。", "en": "All figures are calculated by code from FinMind and CAA source data, never generated directly by AI. Paragraphs tagged AI inference are AI-assisted interpretations that team members must review."},
+    {"zh": "職缺資料依規定由組員人工蒐集，AI 只協助整理與分類。", "en": "Job postings are collected by team members by hand as required; AI only helps organise and classify them."}
+  ],
+  "learning_journey": [
+    {"zh": "原本的主題是用 104 人力銀行資料做 PM 職涯導航，但 104 禁止爬蟲，期末前緊急改成航空產業分析，並保留職涯探索功能。", "en": "Our original topic was a PM career navigator using 104 Job Bank data, but 104 bans scraping, so we switched to airline industry analysis near the deadline while keeping a career module."},
+    {"zh": "我們學到財報的現金流量表是年初至今累計、需要拆季；半年報不能硬拆成季度；不同範圍的資料（合併 vs. 本業）不能直接相除比較。", "en": "We learned that cash-flow statements are year-to-date and must be split into quarters, that half-year filings cannot be forced into quarters, and that data with different scopes (consolidated vs airline-only) cannot be divided and compared directly."}
+  ]
+}

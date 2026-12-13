@@ -1,0 +1,6 @@
+[
+ {"ticker":"2646","exchange":"TWSE","zh":"星宇航空","en":"STARLUX Airlines","model":"FSC","peer_type":"focal","scope":"consolidated","note":{"zh":"2024 年 10 月上市；上市前只有半年報。","en":"Listed October 2024; only half-year filings before listing."}},
+ {"ticker":"2618","exchange":"TWSE","zh":"長榮航空","en":"EVA Air","model":"FSC","peer_type":"direct","scope":"consolidated","note":{"zh":"合併報表含子公司（如立榮航空）。","en":"Consolidated statements include subsidiaries such as UNI Air."}},
+ {"ticker":"2610","exchange":"TWSE","zh":"中華航空","en":"China Airlines","model":"FSC","peer_type":"direct","scope":"consolidated","note":{"zh":"合併報表含華信航空與台灣虎航。","en":"Consolidated statements include Mandarin Airlines and Tigerair Taiwan."}},
+ {"ticker":"6757","exchange":"TWSE","zh":"台灣虎航","en":"Tigerair Taiwan","model":"LCC","peer_type":"lcc_benchmark","scope":"standalone","note":{"zh":"華航集團子公司，作為低成本航空對照組。","en":"A China Airlines group subsidiary, used as the LCC benchmark."}}
+]

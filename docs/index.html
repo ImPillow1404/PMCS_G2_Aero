@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aero Intelligence｜航空產業企業分析與 PM／PjM 職涯探索</title>
+<meta name="description" content="NCNU 1151 PMCS-EMI G2 final project: STARLUX Airlines vs EVA Air, China Airlines and Tigerair Taiwan. Educational use only.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%231d4e89' d='M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z'/></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>
+  // Apply saved theme before paint to avoid a flash.
+  (function () {
+    try {
+      var t = localStorage.getItem("aero.theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">跳到主要內容</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#overview" aria-label="Aero Intelligence home / 首頁">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>
+      <span>Aero Intelligence<small data-i18n="brand.sub">航空產業分析 × PM/PjM 職涯</small></span>
+    </a>
+    <div class="tools">
+      <button class="btn" id="btn-audio" type="button" aria-pressed="false" title="Audio guide">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 10v4h4l5 5V5L7 10zm13.5 2A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4M14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6"/></svg>
+        <span class="label" data-i18n="tool.audio">語音導覽</span>
+      </button>
+      <button class="btn" id="btn-glossary" type="button" aria-controls="glossary" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2m0 2v16h12V4zm2 3h8v2H8zm0 4h8v2H8zm0 4h5v2H8z"/></svg>
+        <span class="label" data-i18n="tool.glossary">名詞解釋</span>
+      </button>
+      <button class="btn" id="btn-theme" type="button" aria-label="Toggle dark mode">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.5 0-1-.1-1.4A5.5 5.5 0 0 1 13.4 3.1L12 3"/></svg>
+        <span class="label" data-i18n="tool.theme">深色</span>
+      </button>
+      <button class="btn" id="btn-lang" type="button" aria-label="切換語言 / Switch language">EN</button>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Main / 主選單"></nav>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="panel" id="overview" data-tab="01"></section>
+  <section class="panel" id="dashboard" data-tab="02" hidden></section>
+  <section class="panel" id="macro" data-tab="03" hidden></section>
+  <section class="panel" id="business-model" data-tab="04" hidden></section>
+  <section class="panel" id="competition" data-tab="05" hidden></section>
+  <section class="panel" id="strategy" data-tab="06" hidden></section>
+  <section class="panel" id="jobs" data-tab="07" hidden></section>
+  <section class="panel" id="decision" data-tab="08" hidden></section>
+  <section class="panel" id="methodology" data-tab="09" hidden></section>
+</main>
+
+<aside class="drawer" id="glossary" aria-labelledby="glossary-title" aria-hidden="true" inert>
+  <header>
+    <h2 id="glossary-title" style="margin:0" data-i18n="tool.glossary">名詞解釋</h2>
+    <button class="btn" type="button" id="glossary-close" data-i18n="close">關閉</button>
+  </header>
+  <div class="body">
+    <label class="field"><span data-i18n="glossary.search">搜尋名詞</span><input type="search" id="glossary-q"></label>
+    <dl id="glossary-list"></dl>
+  </div>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+
+<div class="audio-bar" id="audio-bar" hidden role="status" aria-live="polite">
+  <span id="audio-text"></span>
+  <button class="btn" type="button" id="audio-stop" data-i18n="audio.stop">停止</button>
+</div>
+
+<footer>
+  <div class="foot" id="footer"></div>
+</footer>
+
+<script src="assets/vendor/chart.umd.min.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
