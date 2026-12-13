@@ -19,7 +19,7 @@ window.I18N = {
     "layer.7.m": "以前的領航員靠星星定位。依你選的權重，看看每家公司落在星圖上的哪個位置。",
     "layer.8.m": "深空的星圖記錄每顆星的位置與來源。這裡列出所有資料、定義、缺口與審核紀錄。",
     "hero.cta": "開始爬升", "hero.cta2": "看公司快照",
-    "climb.next": "爬升至下一層", "climb.home": "返回跑道", "climb.home.s": "完成航程 · 回到 0 m",
+    "climb.next": "爬升至下一層", "fc.down": "下降至上一層", "fc.top": "已在最高層", "fc.bottom": "已在地面", "ov.key": "重點：發現與結論", "climb.home": "返回跑道", "climb.home.s": "完成航程 · 回到 0 m",
     "rail.alt": "目前高度",
 
     "glossary.search": "搜尋名詞", "audio.stop": "停止", "audio.playing": "正在朗讀", "audio.unsupported": "此瀏覽器不支援語音導覽，請改用 Chrome、Edge 或 Safari。",
@@ -139,7 +139,7 @@ window.I18N = {
     "layer.7.m": "Navigators once steered by the stars. Set your own weights and see where each airline lands on the chart.",
     "layer.8.m": "A deep-space atlas records where every star is and how we know. Here are all the sources, definitions, gaps and reviews.",
     "hero.cta": "Begin ascent", "hero.cta2": "Company snapshot",
-    "climb.next": "Climb to next layer", "climb.home": "Return to runway", "climb.home.s": "Flight complete · back to 0 m",
+    "climb.next": "Climb to next layer", "fc.down": "Descend to previous layer", "fc.top": "Highest layer reached", "fc.bottom": "On the ground", "ov.key": "Key findings and conclusion", "climb.home": "Return to runway", "climb.home.s": "Flight complete · back to 0 m",
     "rail.alt": "Altitude",
 
     "glossary.search": "Search terms", "audio.stop": "Stop", "audio.playing": "Reading", "audio.unsupported": "This browser does not support the audio guide. Please use Chrome, Edge or Safari.",
