@@ -7,17 +7,18 @@
     { id: "business-model", n: "04" }, { id: "competition", n: "05" }, { id: "strategy", n: "06" },
     { id: "jobs", n: "07" }, { id: "decision", n: "08" }, { id: "methodology", n: "09" },
   ];
-  // Altitude layers: tab index -> atmospheric layer (ground at 0, deep space at 8)
+  // Altitude layers, in tab order: the journey descends from deep space (01) to the runway (09).
+  // The sky shader numbers its layers the other way (0 = ground, 8 = deep space): see skyLayer().
   const LAYERS = [
-    { ghost: "Runway", alt: "0 m", altN: 0 },
-    { ghost: "Troposphere", alt: "0–12 km", altN: 12 },
-    { ghost: "Stratosphere", alt: "12–50 km", altN: 50 },
-    { ghost: "Mesosphere", alt: "50–85 km", altN: 85 },
-    { ghost: "Kármán Line", alt: "100 km", altN: 100 },
-    { ghost: "Thermosphere", alt: "85–600 km", altN: 600 },
-    { ghost: "Exosphere", alt: "600–10,000 km", altN: 10000 },
-    { ghost: "Celestial Nav", alt: "> 10,000 km", altN: 35786 },
-    { ghost: "Deep Space", alt: "∞", altN: null },
+    { ghost: "Deep Space", alt: "∞" },
+    { ghost: "Celestial Nav", alt: "> 10,000 km" },
+    { ghost: "Exosphere", alt: "600–10,000 km" },
+    { ghost: "Thermosphere", alt: "85–600 km" },
+    { ghost: "Kármán Line", alt: "100 km" },
+    { ghost: "Mesosphere", alt: "50–85 km" },
+    { ghost: "Stratosphere", alt: "12–50 km" },
+    { ghost: "Troposphere", alt: "0–12 km" },
+    { ghost: "Runway", alt: "0 m" },
   ];
   const ORDER = ["2646", "2618", "2610", "6757"];
   const SERIES_VAR = { "2646": "--series-1", "2618": "--series-2", "2610": "--series-3", "6757": "--series-4" };
@@ -211,6 +212,7 @@
   }
   const icon = (name) => { const s = el("span", { class: "ic", "aria-hidden": "true" }); s.innerHTML = (window.ICONS || {})[name] || ""; return s; };
   const layerIdx = (id) => TABS.findIndex((x) => x.id === id);
+  const skyLayer = (id) => TABS.length - 1 - layerIdx(id);
   function head(id, extra) {
     const i = layerIdx(id), Ly = LAYERS[i];
     return el("header", { class: "layer-head" },
@@ -222,7 +224,7 @@
   }
   function climb(id) {
     const i = layerIdx(id);
-    if (i >= TABS.length - 1) return el("div", { class: "climb" }, el("a", { href: "#overview" }, el("span", { class: "arrow" }, icon("up")), el("small", {}, t("climb.home.s")), el("strong", {}, t("climb.home"))));
+    if (i >= TABS.length - 1) return el("div", { class: "climb" }, el("a", { href: "#overview" }, el("span", { class: "arrow up" }, icon("arrowup")), el("small", {}, t("climb.home.s")), el("strong", {}, t("climb.home"))));
     const nx = TABS[i + 1];
     return el("div", { class: "climb" }, el("a", { href: "#" + nx.id }, el("span", { class: "arrow" }, icon("arrowup")),
       el("small", {}, t("climb.next") + " · ALT " + LAYERS[i + 1].alt + " · " + t("layer." + (i + 1))), el("strong", {}, nx.n + " " + t("tab." + nx.id))));
@@ -279,12 +281,12 @@
     const q = latestQ();
     const hero = el("section", { class: "hero", "aria-labelledby": "hero-title" },
       el("div", { class: "hero-copy" },
-        el("p", { class: "altline" }, el("span", { class: "beacon", "aria-hidden": "true" }), el("span", { class: "pill" }, "ALT 0 m"), el("span", {}, "01 / 09 · " + t("tab.overview") + " · " + t("layer.0")), el("span", {}, "NCNU 1151 PMCS-EMI · G2")),
+        el("p", { class: "altline" }, el("span", { class: "beacon", "aria-hidden": "true" }), el("span", { class: "pill" }, "ALT " + LAYERS[0].alt), el("span", {}, "01 / 09 · " + t("tab.overview") + " · " + t("layer.0")), el("span", {}, "NCNU 1151 PMCS-EMI · G2")),
         el("h1", { id: "hero-title", class: "split" }, t("ov.title").split(/[：:]\s*/)[0], el("span", { class: "l2" }, t("ov.title").split(/[：:]\s*/)[1] || "")),
         el("p", { class: "intro" }, t("ov.intro")),
         el("p", { class: "users" }, t("ov.users")),
         el("div", { class: "hero-cta" },
-          el("a", { class: "cta", href: "#dashboard" }, icon("arrowup"), t("hero.cta")),
+          el("a", { class: "cta down", href: "#dashboard" }, icon("arrowup"), t("hero.cta")),
           el("a", { class: "cta ghost", href: "#ov-snapshot" }, t("hero.cta2")))),
       el("div", { class: "asof" },
         el("span", { class: "chip" }, t("asof.fin") + "：" + D.metrics.generated + "（" + t("asof.through") + " " + q + "）"),
@@ -718,26 +720,26 @@
   function alertBar(msg) { $("#audio-text").textContent = msg; $("#audio-bar").hidden = false; }
 
   /* ---------- chrome ---------- */
-  // Rail plane: flies from the previous stop to the new one, nose up when climbing and down when descending,
-  // leaving a fading contrail; the flown part of the scale lights up behind it.
+  // Rail plane: the altimeter reads top (deep space, 01) to bottom (runway, 09). The plane flies nose-down to the
+  // next layer and nose-up when the reader goes back, leaving a fading contrail; the flown part of the scale lights up.
   function flyPlane(scale, plane, flown, trail, from, to) {
     const links = scale.querySelectorAll("a"); if (!links[to] || !scale.clientHeight) return;
-    const mid = (i) => links[i].offsetTop + links[i].offsetHeight / 2, H = scale.clientHeight, y = mid(to);
+    const mid = (i) => links[i].offsetTop + links[i].offsetHeight / 2, y = mid(to);
     if (planeIdle) { planeIdle.kill(); planeIdle = null; }
     const animate = window.gsap && !reduceMotion && from != null && from !== to && links[from];
-    if (!animate) { plane.style.top = (y - 11) + "px"; flown.style.height = (H - y) + "px"; }
+    if (!animate) { Object.assign(plane.style, { top: (y - 11) + "px", transform: "rotate(180deg)" }); flown.style.height = y + "px"; }
     else {
-      const py = mid(from), down = to < from;
+      const py = mid(from), descending = to > from;
       Object.assign(trail.style, { top: Math.min(py, y) + "px", height: Math.abs(py - y) + "px" });
       const tl = gsap.timeline();
-      tl.fromTo(plane, { top: py - 11, rotation: down ? 180 : 0, scale: 1 }, { top: y - 11, duration: 1.3, ease: "power2.inOut" }, 0)
+      tl.fromTo(plane, { top: py - 11, rotation: descending ? 180 : 0, scale: 1 }, { top: y - 11, duration: 1.3, ease: "power2.inOut" }, 0)
         .to(plane, { scale: 1.35, duration: .65, ease: "sine.out", yoyo: true, repeat: 1 }, 0)
-        .fromTo(flown, { height: H - py }, { height: H - y, duration: 1.3, ease: "power2.inOut" }, 0)
-        .fromTo(trail, { opacity: .9, scaleY: 0, transformOrigin: down ? "50% 0%" : "50% 100%" }, { scaleY: 1, duration: 1.3, ease: "power2.inOut" }, 0)
-        .to(trail, { opacity: 0, duration: 1.4, ease: "power1.out" }, 1.1)
-        .to(plane, { rotation: 0, duration: .5, ease: "back.out(2)" }, 1.25);
+        .fromTo(flown, { height: py }, { height: y, duration: 1.3, ease: "power2.inOut" }, 0)
+        .fromTo(trail, { opacity: .9, scaleY: 0, transformOrigin: descending ? "50% 0%" : "50% 100%" }, { scaleY: 1, duration: 1.3, ease: "power2.inOut" }, 0)
+        .to(trail, { opacity: 0, duration: 1.4, ease: "power1.out" }, 1.1);
+      if (!descending) tl.to(plane, { rotation: 180, duration: .6, ease: "back.out(1.6)" }, 1.25);
     }
-    if (window.gsap && !reduceMotion) planeIdle = gsap.to(plane, { y: -3, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: -1, delay: animate ? 1.6 : 0 });
+    if (window.gsap && !reduceMotion) planeIdle = gsap.to(plane, { y: 3, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: -1, delay: animate ? 1.6 : 0 });
   }
   // Fixed climb / descend buttons so the reader never has to scroll to the end of a long layer.
   function renderFlightControls(cur) {
@@ -747,11 +749,11 @@
     const btn = (cls, i, label, ic) => {
       const ok = i >= 0 && i < TABS.length;
       const a = el("a", { class: cls, href: ok ? "#" + TABS[i].id : "#" + TABS[cur].id, "aria-disabled": ok ? null : "true", tabindex: ok ? null : "-1",
-        "aria-label": ok ? label + "：" + TABS[i].n + " " + t("tab." + TABS[i].id) : (cls === "up" ? t("fc.top") : t("fc.bottom")) }, icon(ic));
+        "aria-label": ok ? label + "：" + TABS[i].n + " " + t("tab." + TABS[i].id) : (cls === "prev" ? t("fc.top") : t("fc.bottom")) }, icon(ic));
       if (ok) a.append(el("span", { class: "tip", "aria-hidden": "true" }, el("small", {}, label + " · ALT " + LAYERS[i].alt), TABS[i].n + " " + t("tab." + TABS[i].id)));
       return a;
     };
-    fc.replaceChildren(btn("up", cur + 1, t("climb.next"), "arrowup"), el("div", { class: "lvl", "aria-hidden": "true" }, TABS[cur].n + "/09"), btn("down", cur - 1, t("fc.down"), "arrowup"));
+    fc.replaceChildren(btn("prev", cur - 1, t("fc.down"), "arrowup"), el("div", { class: "lvl", "aria-hidden": "true" }, TABS[cur].n + "/09"), btn("next", cur + 1, t("climb.next"), "arrowup"));
   }
   function renderChrome() {
     document.documentElement.lang = state.lang === "zh" ? "zh-Hant-TW" : "en-GB";
@@ -773,7 +775,7 @@
     renderFlightControls(cur);
     $("#strip").replaceChildren(...TABS.map((x, i) => el("a", { href: "#" + x.id, "aria-current": x.id === state.tab ? "page" : null }, el("span", {}, x.n + " · " + LAYERS[i].alt), t("tab." + x.id))));
     const sc = $("#strip a[aria-current]"); if (sc) $("#strip").scrollLeft = sc.offsetLeft - 16;
-    document.body.dataset.layer = String(cur);
+    document.body.dataset.layer = String(skyLayer(state.tab));
     $("#footer").replaceChildren(
       el("div", {}, el("p", { class: "disclaimer" }, t("foot.disclaimer")), el("p", {}, el("strong", {}, t("foot.course")), "：NCNU 1151 PMCS-EMI（", t("foot.course.name"), "）"),
         el("p", {}, el("strong", {}, t("foot.group")), "：G2 · ", el("strong", {}, t("foot.instructor")), "：駱世民 Prof. Shihmin Lo"),
@@ -806,6 +808,15 @@
     gsap.from(root.querySelectorAll(":scope > .grid, :scope > .card, :scope > .controls, :scope > .pestel"), { y: 26, opacity: 0, duration: .7, ease: "power2.out", stagger: .06, delay: .3, clearProps: "transform,opacity" });
     const ghost = root.querySelector(".ghost"); if (ghost) gsap.from(ghost, { xPercent: -6, opacity: 0, duration: 1.4, ease: "power2.out" });
   }
+  // Seamless descent: scrolling down a layer drifts the sky most of the way toward the next layer, so changing
+  // tab continues the same motion. On the last layer the runway rises into view as the reader reaches the end.
+  function syncSkyScroll() {
+    if (!window.Sky) return;
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight), p = Math.min(1, Math.max(0, scrollY / max));
+    const last = layerIdx(state.tab) === TABS.length - 1;
+    const land = last ? Math.min(1, Math.max(0, (scrollY - (max - innerHeight * 0.7)) / (innerHeight * 0.7))) : 0;
+    Sky.scroll(last ? 0 : p * 0.8, last ? 1 - (max < innerHeight * 0.7 ? 1 : land) : 1);
+  }
   function show(tab) {
     if (!RENDER[tab]) tab = "overview";
     const changed = tab !== state.tab || !document.body.dataset.layer;
@@ -815,7 +826,7 @@
     if (window.Chart) Chart.defaults.font.size = Math.round(parseFloat(getComputedStyle(document.documentElement).fontSize) * .78);
     renderChrome();
     renderTab(tab);
-    if (window.Sky) Sky.go(layerIdx(tab), isDark());
+    if (window.Sky) Sky.go(skyLayer(tab), isDark());
     if (changed) choreograph(tab);
   }
   function rerender() { renderChrome(); renderTab(state.tab); }
@@ -839,7 +850,7 @@
     $("#btn-theme").addEventListener("click", () => {
       const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next); try { localStorage.setItem("aero.theme", next); } catch (e) {}
-      if (window.Sky) Sky.go(layerIdx(state.tab), next === "dark");
+      if (window.Sky) Sky.go(skyLayer(state.tab), next === "dark");
       rerender();
     });
     $("#btn-audio").addEventListener("click", () => ($("#btn-audio").getAttribute("aria-pressed") === "true" ? stopSpeak() : speak()));
@@ -850,8 +861,7 @@
     $("#glossary-q").addEventListener("input", renderGlossary);
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("#glossary").classList.contains("open")) toggleGlossary(false); });
     if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => {};
-    if (window.Sky) { Sky.layer = 0; Sky.night = isDark() ? 1 : 0; Sky.init($("#sky")); }
-    if (window.Sky) { const onScroll = () => Sky.climb(scrollY / (innerHeight * 0.55)); addEventListener("scroll", onScroll, { passive: true }); }
+    if (window.Sky) { Sky.layer = skyLayer(RENDER[location.hash.slice(1)] ? location.hash.slice(1) : "overview"); Sky.night = isDark() ? 1 : 0; Sky.init($("#sky")); addEventListener("scroll", syncSkyScroll, { passive: true }); }
     let lenis = null;
     if (!reduceMotion && window.Lenis) { lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 1 }); const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
     window.addEventListener("hashchange", () => {

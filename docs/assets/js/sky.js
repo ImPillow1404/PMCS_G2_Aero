@@ -163,7 +163,7 @@ void main(){
 }`;
 
   const Sky = {
-    layer: 0, night: 0, sink: 0, cur: null, gl: null, ok: false, raf: 0, reduce: false, ptr: [0.5, 0.5], t0: performance.now(),
+    layer: 0, night: 0, sink: 1, drift: 0, cur: null, gl: null, ok: false, raf: 0, reduce: false, ptr: [0.5, 0.5], t0: performance.now(),
     init(canvas) {
       this.canvas = canvas;
       this.reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -198,7 +198,8 @@ void main(){
       this.gl.viewport(0, 0, this.canvas.width, this.canvas.height);
     },
     params() {
-      const i = Math.floor(this.layer), f = this.layer - i, j = Math.min(8, i + 1);
+      const eff = Math.min(8, Math.max(0, this.layer - this.drift));
+      const i = Math.floor(eff), f = eff - i, j = Math.min(8, i + 1);
       const mix = (a, b, t) => a + (b - a) * t;
       const pick = (tab) => { const A = tab[i], B = tab[j], o = {}; for (const k of ["top", "mid", "bot"]) o[k] = A[k].map((v, n) => mix(v, B[k][n], f)); for (const k of KEYS) o[k] = mix(A[k], B[k], f); return o; };
       const d = pick(DAY), n = pick(NIGHT), o = {};
@@ -218,11 +219,13 @@ void main(){
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     },
     loop() { cancelAnimationFrame(this.raf); const tick = () => { this.draw(); this.raf = requestAnimationFrame(tick); }; tick(); },
-    // Scroll-linked take-off: the horizon sinks below the frame as the reader climbs (0 = on the runway, 1 = airborne).
-    climb(p) { this.sink = Math.max(0, Math.min(1, p)); this.still(); },
+        // Scroll-linked state: drift lowers the sky toward the next layer down; sink hides the ground (1) or lands on it (0).
+    scroll(drift, sink) { this.drift = Math.max(0, drift); this.sink = Math.max(0, Math.min(1, sink)); this.still(); },
     still() { if (this.reduce) this.draw(); },
     // Animate to a layer / theme. GSAP drives the numbers; without GSAP or under reduced motion, jump.
     go(layer, night) {
+      // fold the scroll drift into the layer so a tab change continues from the sky the reader is looking at
+      this.layer = Math.max(0, this.layer - this.drift); this.drift = 0;
       const target = { layer, night: night ? 1 : 0 };
       if (window.gsap && !this.reduce) {
         gsap.to(this, { ...target, duration: 1.4, ease: "power2.inOut", overwrite: true, onUpdate: () => this.still() });
