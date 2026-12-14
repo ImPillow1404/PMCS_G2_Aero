@@ -1,10 +1,10 @@
 # Design credits and asset provenance
 
-Design concept "Ascent": each tab is one layer of the atmosphere, from the runway (0 m) to deep space.
+Design concept "Descent": each tab is one layer, from deep space (01 Overview) down to the runway (09 Methodology). The background is a dot-matrix map that zooms from the globe to Taiwan and Taoyuan airport.
 
 | Asset | Source | License |
 |---|---|---|
-| Sky, clouds, aurora, earth limb, stars | Procedural WebGL fragment shader written for this site (`js/sky.js`); no images | Project code |
+| Dot-matrix background: stars, meteors, satellites, Kármán line, halftone clouds, airliner, birds, runway lights | Drawn on a 2D canvas by `js/fx.js`, written for this site; no images. The Taoyuan runway layout is illustrative, not survey data | Project code |
 | Background globe land dots | Natural Earth land polygons (public domain) via `world-atlas` 2, sampled into `js/land-dots.js` | Public domain / ISC |
 | Route arcs on the globe | Drawn by `js/fx.js` from Taoyuan. North America, Prague, Sydney and Auckland come from the Strategy tab events (S-JX-AA, S-JX-FY2025, S-JX-CALL-2026); Japan and Southeast Asia arcs are illustrative of the regions in the business-model canvas | Project code |
 | Layer residents (shooting stars, satellites, airliners, birds, fireflies, star dust) | Procedural 2D canvas animation in `js/fx.js` | Project code |

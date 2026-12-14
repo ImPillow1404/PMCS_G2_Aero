@@ -45,7 +45,7 @@
   };
 
   let D = {}; // loaded data
-  let prevLayer = null;
+  let prevLayer = null; // eslint-disable-line no-unused-vars
   const charts = {};
 
   /* ---------- helpers ---------- */
@@ -743,11 +743,25 @@
   function alertBar(msg) { $("#audio-text").textContent = msg; $("#audio-bar").hidden = false; }
 
   /* ---------- chrome ---------- */
-  // Rail marker: a still plane, nose down, at the current layer; the scale above it is lit.
-  function flyPlane(scale, plane, flown, from, to) {
-    const links = scale.querySelectorAll("a"); if (!links[to]) return;
-    const y = links[to].offsetTop + links[to].offsetHeight / 2;
-    Object.assign(plane.style, { top: (y - 11) + "px", transform: "rotate(180deg)" }); flown.style.height = y + "px";
+  // Altimeter tape: a reticle glides along the scale. Its target is the current stop plus the reader's progress
+  // through the layer (the same drift the background uses), so the marker, the map and the page all move together.
+  const railFx = { y: null, target: 0, raf: 0 };
+  function railTarget() {
+    const scale = $("#rail .scale"); if (!scale) return null;
+    const links = scale.querySelectorAll("a"), cur = layerIdx(state.tab), mid = (i) => links[i].offsetTop + links[i].offsetHeight / 2;
+    if (!links[cur]) return null;
+    const next = links[cur + 1] ? mid(cur + 1) : mid(cur), f = window.Sky ? Math.min(1, Sky.drift / 0.8) * 0.8 : 0;
+    return mid(cur) + (next - mid(cur)) * f;
+  }
+  function railTick() {
+    const scale = $("#rail .scale"), mk = $("#rail .marker"), lit = $("#rail .flown");
+    const tgt = railTarget();
+    if (scale && mk && tgt != null) {
+      railFx.y = railFx.y == null || reduceMotion ? tgt : railFx.y + (tgt - railFx.y) * 0.14;
+      mk.style.transform = `translate3d(0, ${railFx.y.toFixed(2)}px, 0)`; lit.style.height = railFx.y.toFixed(1) + "px";
+      const ro = $("#rail .readout .pct"); if (ro) ro.textContent = String(Math.round((window.Sky ? Math.min(1, Sky.drift / 0.8) : 0) * 100)).padStart(2, "0") + "%";
+    }
+    railFx.raf = requestAnimationFrame(railTick);
   }
   // Fixed climb / descend buttons so the reader never has to scroll to the end of a long layer.
   function renderFlightControls(cur) {
@@ -774,12 +788,12 @@
     const cur = layerIdx(state.tab);
     const scale = el("div", { class: "scale" }, ...TABS.map((x, i) => el("a", { href: "#" + x.id, "aria-current": x.id === state.tab ? "page" : null },
       el("span", { class: "tick", "aria-hidden": "true" }, el("i")), el("span", {}, el("span", { class: "alt" }, LAYERS[i].alt), el("span", { class: "nm" }, el("b", {}, x.n), t("tab." + x.id))))));
-    const plane = el("span", { class: "plane", "aria-hidden": "true" }); plane.innerHTML = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg><span class="glow"></span>';
-    const flown = el("span", { class: "flown", "aria-hidden": "true" });
-    scale.prepend(flown); scale.append(plane);
-    $("#rail").replaceChildren(scale, el("div", { class: "readout", "aria-live": "polite" }, t("rail.alt"), el("strong", {}, LAYERS[cur].alt), t("layer." + cur)));
-    const from = prevLayer; prevLayer = cur;
-    requestAnimationFrame(() => flyPlane(scale, plane, flown, from, cur));
+    const marker = el("span", { class: "marker", "aria-hidden": "true" }, el("i"), el("b"));
+    scale.prepend(el("span", { class: "ticks", "aria-hidden": "true" }), el("span", { class: "flown", "aria-hidden": "true" }));
+    scale.append(marker);
+    $("#rail").replaceChildren(scale, el("div", { class: "readout" }, el("span", {}, t("rail.alt")), el("strong", { "aria-live": "polite" }, LAYERS[cur].alt), el("span", { class: "row" }, el("span", {}, t("layer." + cur)), el("span", { class: "pct", "aria-hidden": "true" }, "00%"))));
+    prevLayer = cur;
+    if (!railFx.raf) railFx.raf = requestAnimationFrame(railTick);
     renderFlightControls(cur);
     $("#strip").replaceChildren(...TABS.map((x, i) => el("a", { href: "#" + x.id, "aria-current": x.id === state.tab ? "page" : null }, el("span", {}, x.n + " · " + LAYERS[i].alt), t("tab." + x.id))));
     const sc = $("#strip a[aria-current]"); if (sc) $("#strip").scrollLeft = sc.offsetLeft - 16;
@@ -839,6 +853,72 @@
     const land = last ? Math.min(1, Math.max(0, (scrollY - (max - innerHeight * 0.7)) / (innerHeight * 0.7))) : 0;
     Sky.scroll(last ? 0 : p * 0.8, last ? 1 - (max < innerHeight * 0.7 ? 1 : land) : 1);
   }
+  // Descent gate: at the bottom of a layer, further scrolling fills a bar; when it fills, the next layer opens.
+  const gate = { acc: 0, last: 0, busy: false, armed: false, input: 0 };
+  function atBottom() { return document.documentElement.scrollHeight - innerHeight - scrollY < 4; }
+  function initGate() {
+    const box = el("div", { class: "gate", id: "gate", "aria-hidden": "true" }, el("span", { class: "gate-txt" }), el("span", { class: "gate-bar" }, el("i")));
+    document.body.append(box);
+    const push = (amt) => {
+      // arms only once input has paused at the bottom, so one continuous (or momentum) scroll never skips a layer
+      gate.input = performance.now();
+      const i = layerIdx(state.tab); if (gate.busy || i >= TABS.length - 1 || !atBottom() || !gate.armed) return;
+      gate.acc = Math.min(1, gate.acc + amt); gate.last = performance.now();
+      if (gate.acc >= 1) { gate.busy = true; box.classList.add("go"); setTimeout(() => { location.hash = "#" + TABS[i + 1].id; gate.acc = 0; setTimeout(() => { gate.busy = false; box.classList.remove("go"); }, 1400); }, 180); }
+    };
+    addEventListener("wheel", (e) => { if (e.deltaY > 0) push(Math.min(e.deltaY, 100) / 600); else { gate.input = performance.now(); gate.acc = 0; } }, { passive: true });
+    let ty = null;
+    addEventListener("touchstart", (e) => { ty = e.touches[0].clientY; }, { passive: true });
+    addEventListener("touchmove", (e) => { if (ty == null) return; const dy = ty - e.touches[0].clientY; ty = e.touches[0].clientY; if (dy > 0) push(dy / 380); }, { passive: true });
+    addEventListener("keydown", (e) => { if (["ArrowDown", "PageDown", " ", "End"].includes(e.key) && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) push(0.34); });
+    const tick = () => {
+      const i = layerIdx(state.tab), bottom = atBottom(), show = bottom && i < TABS.length - 1 && !reduceMotion;
+      if (!bottom || gate.busy) gate.armed = false;
+      else if (!gate.armed && performance.now() - gate.input > 240) gate.armed = true;
+      if (performance.now() - gate.last > 260) gate.acc = Math.max(0, gate.acc - 0.02);
+      box.classList.toggle("on", show);
+      if (show) { box.querySelector(".gate-txt").textContent = t("gate.hint").replace("{n}", TABS[i + 1].n + " " + t("tab." + TABS[i + 1].id)); box.querySelector(".gate-bar i").style.transform = `scaleX(${gate.acc.toFixed(3)})`; }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+  // Pointer details: a soft light follows the cursor inside panels; primary controls lean toward the cursor.
+  function initPointerFx() {
+    if (matchMedia("(hover: none)").matches) return;
+    document.addEventListener("pointermove", (e) => {
+      const c = e.target.closest && e.target.closest(".card, .kpi, .toc a, .climb a, .controls, .co-card");
+      if (c) { const r = c.getBoundingClientRect(); c.style.setProperty("--mx", (e.clientX - r.left) + "px"); c.style.setProperty("--my", (e.clientY - r.top) + "px"); }
+    }, { passive: true });
+    if (reduceMotion || !window.gsap) return;
+    const magnetic = (sel, k) => document.addEventListener("pointerover", (e) => {
+      const m = e.target.closest && e.target.closest(sel); if (!m || m.dataset.mag) return; m.dataset.mag = "1";
+      const xTo = gsap.quickTo(m, "x", { duration: 0.45, ease: "power3.out" }), yTo = gsap.quickTo(m, "y", { duration: 0.45, ease: "power3.out" });
+      m.addEventListener("pointermove", (ev) => { const r = m.getBoundingClientRect(); xTo((ev.clientX - r.left - r.width / 2) * k); yTo((ev.clientY - r.top - r.height / 2) * k); });
+      m.addEventListener("pointerleave", () => { gsap.to(m, { x: 0, y: 0, duration: 0.7, ease: "elastic.out(1, .45)" }); });
+    });
+    magnetic(".cta, .fc a, .climb a, .tools .btn", 0.22);
+  }
+  // Reveal blocks below the fold as they scroll in; count up the headline numbers once.
+  let revealIO = null;
+  function revealBelowFold(tab) {
+    if (reduceMotion || !window.gsap || !("IntersectionObserver" in window)) return;
+    if (revealIO) revealIO.disconnect();
+    revealIO = new IntersectionObserver((ents) => {
+      ents.filter((e) => e.isIntersecting).forEach((e, i) => { revealIO.unobserve(e.target); gsap.to(e.target, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", delay: i * 0.06, clearProps: "transform,opacity" }); });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    $("#" + tab).querySelectorAll(":scope > h2, :scope > .grid > *, :scope > .card, :scope > .pestel > *, :scope > .chart-card, :scope > .climb").forEach((n) => {
+      if (n.getBoundingClientRect().top > innerHeight * 0.92) { gsap.set(n, { opacity: 0, y: 34 }); revealIO.observe(n); }
+    });
+  }
+  function countUp(root) {
+    if (reduceMotion || !window.gsap) return;
+    root.querySelectorAll(".kpi dd:not(.rank)").forEach((dd, i) => {
+      const m = dd.textContent.match(/^(-?[\d.,]+)(.*)$/); if (!m) return;
+      const end = parseFloat(m[1].replace(/,/g, "")), dec = (m[1].split(".")[1] || "").length, o = { v: 0 };
+      dd.setAttribute("aria-label", dd.textContent);
+      gsap.to(o, { v: end, duration: 1.4, delay: 0.5 + i * 0.12, ease: "power3.out", onUpdate: () => { dd.textContent = o.v.toFixed(dec) + m[2]; } });
+    });
+  }
   function show(tab) {
     if (!RENDER[tab]) tab = "overview";
     const changed = tab !== state.tab || !document.body.dataset.layer;
@@ -849,7 +929,7 @@
     renderChrome();
     renderTab(tab);
     if (window.Sky) Sky.go(skyLayer(tab), isDark());
-    if (changed) choreograph(tab);
+    if (changed) { choreograph(tab); requestAnimationFrame(() => revealBelowFold(tab)); if (tab === "overview") countUp($("#overview")); }
   }
   function rerender() { renderChrome(); renderTab(state.tab); }
 
@@ -883,8 +963,9 @@
     $("#glossary-q").addEventListener("input", renderGlossary);
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("#glossary").classList.contains("open")) toggleGlossary(false); });
     if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => {};
-    if (window.Sky) { Sky.layer = skyLayer(RENDER[location.hash.slice(1)] ? location.hash.slice(1) : "overview"); Sky.night = isDark() ? 1 : 0; Sky.init($("#sky")); addEventListener("scroll", syncSkyScroll, { passive: true }); }
+    if (window.Sky) { Sky.layer = skyLayer(RENDER[location.hash.slice(1)] ? location.hash.slice(1) : "overview"); Sky.night = isDark() ? 1 : 0; Sky.reduce = reduceMotion; addEventListener("scroll", syncSkyScroll, { passive: true }); }
     if (window.FX) FX.init($("#fx"));
+    initGate(); initPointerFx();
     let lenis = null;
     if (!reduceMotion && window.Lenis) { lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 1 }); window.__lenis = lenis; const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
     window.addEventListener("hashchange", () => {

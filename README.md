@@ -15,4 +15,4 @@ AI agent 規則與更新步驟見 [AGENTS.md](AGENTS.md)。
 
 ## 視覺設計 Design
 
-「Ascent 爬升」主題：九個分頁對應從跑道（0 m）到深空的九層大氣，背景是程式生成的 WebGL 天空（無圖片），動態使用 GSAP + Lenis，支援減少動態偏好與無 WebGL 的漸層備援。字體、圖示與函式庫的來源與授權見 [docs/assets/CREDITS.md](docs/assets/CREDITS.md)。改版前的版本保存在 `v1.0-baseline-backup` 分支。
+「Descent 下降」主題：九個分頁對應從深空（01 總覽）一路下降到跑道（09 資料說明）的九層。背景是程式繪製的點陣地圖（`docs/assets/js/fx.js`，無圖片），從地球縮放到東亞、台灣、桃園機場跑道，並有星空、流星、衛星、雲層、航機與鳥群等點陣元素；跑道配置僅為示意。捲到一層底部稍停後再往下捲，會自動進入下一層。動態使用 GSAP + Lenis，支援減少動態偏好。字體、圖示、地圖資料與函式庫的來源與授權見 [docs/assets/CREDITS.md](docs/assets/CREDITS.md)。改版前的版本保存在 `v1.0-baseline-backup` 分支。
