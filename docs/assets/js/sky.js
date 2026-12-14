@@ -15,7 +15,7 @@
     L(hex("#0f2a63"), hex("#2c5aa6"), hex("#86b6e3"), { sun: 0.45, nlc: 1, stars: 0.15 }),                             // 3 mesosphere
     L(hex("#081534"), hex("#16346f"), hex("#4f86c6"), { sun: 0.4, earth: 1, stars: 0.35 }),                            // 4 Karman line
     L(hex("#050c22"), hex("#0d2350"), hex("#2a5a96"), { aurora: 1, earth: 0.85, stars: 0.6 }),                          // 5 thermosphere
-    L(hex("#03081a"), hex("#081633"), hex("#163a6a"), { earth: 0.6, stars: 0.85, sats: 1 }),                            // 6 exosphere
+    L(hex("#03081a"), hex("#081633"), hex("#163a6a"), { earth: 0, stars: 0.85, sats: 0 }),                            // 6 exosphere
     L(hex("#020512"), hex("#050b22"), hex("#0b1a3a"), { stars: 1.0 }),                                                  // 7 celestial navigation
     L(hex("#02030b"), hex("#060818"), hex("#0d1030"), { stars: 1.0, nebula: 1 }),                                       // 8 deep space
   ];
@@ -26,7 +26,7 @@
     L(hex("#050d26"), hex("#0c1d47"), hex("#1d3a6c"), { nlc: 1, stars: 0.7 }),
     L(hex("#040a1f"), hex("#0a1838"), hex("#183462"), { earth: 1, stars: 0.8 }),
     L(hex("#03081a"), hex("#081530"), hex("#12305a"), { aurora: 1, earth: 0.85, stars: 0.85 }),
-    L(hex("#020614"), hex("#061026"), hex("#0e2648"), { earth: 0.6, stars: 1, sats: 1 }),
+    L(hex("#020614"), hex("#061026"), hex("#0e2648"), { earth: 0, stars: 1, sats: 0 }),
     L(hex("#01030c"), hex("#040818"), hex("#08132c"), { stars: 1 }),
     L(hex("#010209"), hex("#040614"), hex("#0a0c26"), { stars: 1, nebula: 1 }),
   ];
@@ -221,7 +221,7 @@ void main(){
     loop() { cancelAnimationFrame(this.raf); const tick = () => { this.draw(); this.raf = requestAnimationFrame(tick); }; tick(); },
         // Scroll-linked state: drift lowers the sky toward the next layer down; sink hides the ground (1) or lands on it (0).
     scroll(drift, sink) { this.drift = Math.max(0, drift); this.sink = Math.max(0, Math.min(1, sink)); this.still(); },
-    still() { if (this.reduce) this.draw(); },
+    still() { if (this.reduce) this.draw(); if (window.FX) FX.still(); },
     // Animate to a layer / theme. GSAP drives the numbers; without GSAP or under reduced motion, jump.
     go(layer, night) {
       // fold the scroll drift into the layer so a tab change continues from the sky the reader is looking at

@@ -45,7 +45,7 @@
   };
 
   let D = {}; // loaded data
-  let prevLayer = null, planeIdle = null;
+  let prevLayer = null;
   const charts = {};
 
   /* ---------- helpers ---------- */
@@ -276,6 +276,28 @@
   }
 
   /* ---------- 01 Overview ---------- */
+  // Four headline numbers for the focal airline, each with its rank among the four. Values come from metrics.json
+  // and operations.json through value(); a missing value shows the usual n/a reason instead of a number.
+  function kpiBand(q) {
+    const growth = (tk) => { const m = metric("revenue"), a = value(tk, m, "A", "2025").v, b = value(tk, m, "A", "2024").v; return a == null || !b ? null : (a / b - 1) * 100; };
+    const rows = [
+      { k: "kpi.growth", f: growth },
+      { k: "kpi.share", f: (tk) => value(tk, metric("intl_share"), "A", "2025").v },
+      { k: "kpi.otp", f: (tk) => value(tk, metric("on_time"), "A", "2025").v },
+      { k: "kpi.margin", f: (tk) => value(tk, metric("operating_margin"), "TTM", q).v },
+    ];
+    const box = el("dl", { class: "kpi-band", "aria-label": t("kpi.title") });
+    for (const r of rows) {
+      const vals = ORDER.map((tk) => [tk, r.f(tk)]).filter((x) => x[1] != null), me = r.f("2646");
+      const rank = me == null ? null : 1 + vals.filter((x) => x[1] > me).length;
+      box.append(el("div", { class: "kpi" + (rank === 1 ? " top" : rank === vals.length ? " low" : "") },
+        el("dt", {}, t(r.k)),
+        el("dd", {}, me == null ? naSpan(t("gap.missing_input")) : fmt(me, "%", 1)),
+        rank ? el("dd", { class: "rank" }, t("kpi.rank").replace("{n}", rank)) : null));
+    }
+    return el("div", { class: "kpi-wrap" }, el("p", { class: "kpi-title" }, t("kpi.title")), box, el("p", { class: "kpi-note" }, t("kpi.note")));
+  }
+
   function renderOverview() {
     const root = $("#overview"); root.replaceChildren();
     const q = latestQ();
@@ -285,6 +307,7 @@
         el("h1", { id: "hero-title", class: "split" }, t("ov.title").split(/[：:]\s*/)[0], el("span", { class: "l2" }, t("ov.title").split(/[：:]\s*/)[1] || "")),
         el("p", { class: "intro" }, t("ov.intro")),
         el("p", { class: "users" }, t("ov.users")),
+        kpiBand(q),
         el("div", { class: "hero-cta" },
           el("a", { class: "cta down", href: "#dashboard" }, icon("arrowup"), t("hero.cta")),
           el("a", { class: "cta ghost", href: "#ov-snapshot" }, t("hero.cta2")))),
@@ -720,26 +743,11 @@
   function alertBar(msg) { $("#audio-text").textContent = msg; $("#audio-bar").hidden = false; }
 
   /* ---------- chrome ---------- */
-  // Rail plane: the altimeter reads top (deep space, 01) to bottom (runway, 09). The plane flies nose-down to the
-  // next layer and nose-up when the reader goes back, leaving a fading contrail; the flown part of the scale lights up.
-  function flyPlane(scale, plane, flown, trail, from, to) {
-    const links = scale.querySelectorAll("a"); if (!links[to] || !scale.clientHeight) return;
-    const mid = (i) => links[i].offsetTop + links[i].offsetHeight / 2, y = mid(to);
-    if (planeIdle) { planeIdle.kill(); planeIdle = null; }
-    const animate = window.gsap && !reduceMotion && from != null && from !== to && links[from];
-    if (!animate) { Object.assign(plane.style, { top: (y - 11) + "px", transform: "rotate(180deg)" }); flown.style.height = y + "px"; }
-    else {
-      const py = mid(from), descending = to > from;
-      Object.assign(trail.style, { top: Math.min(py, y) + "px", height: Math.abs(py - y) + "px" });
-      const tl = gsap.timeline();
-      tl.fromTo(plane, { top: py - 11, rotation: descending ? 180 : 0, scale: 1 }, { top: y - 11, duration: 1.3, ease: "power2.inOut" }, 0)
-        .to(plane, { scale: 1.35, duration: .65, ease: "sine.out", yoyo: true, repeat: 1 }, 0)
-        .fromTo(flown, { height: py }, { height: y, duration: 1.3, ease: "power2.inOut" }, 0)
-        .fromTo(trail, { opacity: .9, scaleY: 0, transformOrigin: descending ? "50% 0%" : "50% 100%" }, { scaleY: 1, duration: 1.3, ease: "power2.inOut" }, 0)
-        .to(trail, { opacity: 0, duration: 1.4, ease: "power1.out" }, 1.1);
-      if (!descending) tl.to(plane, { rotation: 180, duration: .6, ease: "back.out(1.6)" }, 1.25);
-    }
-    if (window.gsap && !reduceMotion) planeIdle = gsap.to(plane, { y: 3, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: -1, delay: animate ? 1.6 : 0 });
+  // Rail marker: a still plane, nose down, at the current layer; the scale above it is lit.
+  function flyPlane(scale, plane, flown, from, to) {
+    const links = scale.querySelectorAll("a"); if (!links[to]) return;
+    const y = links[to].offsetTop + links[to].offsetHeight / 2;
+    Object.assign(plane.style, { top: (y - 11) + "px", transform: "rotate(180deg)" }); flown.style.height = y + "px";
   }
   // Fixed climb / descend buttons so the reader never has to scroll to the end of a long layer.
   function renderFlightControls(cur) {
@@ -767,11 +775,11 @@
     const scale = el("div", { class: "scale" }, ...TABS.map((x, i) => el("a", { href: "#" + x.id, "aria-current": x.id === state.tab ? "page" : null },
       el("span", { class: "tick", "aria-hidden": "true" }, el("i")), el("span", {}, el("span", { class: "alt" }, LAYERS[i].alt), el("span", { class: "nm" }, el("b", {}, x.n), t("tab." + x.id))))));
     const plane = el("span", { class: "plane", "aria-hidden": "true" }); plane.innerHTML = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg><span class="glow"></span>';
-    const flown = el("span", { class: "flown", "aria-hidden": "true" }), trail = el("span", { class: "contrail", "aria-hidden": "true" });
-    scale.prepend(flown); scale.append(trail, plane);
+    const flown = el("span", { class: "flown", "aria-hidden": "true" });
+    scale.prepend(flown); scale.append(plane);
     $("#rail").replaceChildren(scale, el("div", { class: "readout", "aria-live": "polite" }, t("rail.alt"), el("strong", {}, LAYERS[cur].alt), t("layer." + cur)));
     const from = prevLayer; prevLayer = cur;
-    requestAnimationFrame(() => flyPlane(scale, plane, flown, trail, from, cur));
+    requestAnimationFrame(() => flyPlane(scale, plane, flown, from, cur));
     renderFlightControls(cur);
     $("#strip").replaceChildren(...TABS.map((x, i) => el("a", { href: "#" + x.id, "aria-current": x.id === state.tab ? "page" : null }, el("span", {}, x.n + " · " + LAYERS[i].alt), t("tab." + x.id))));
     const sc = $("#strip a[aria-current]"); if (sc) $("#strip").scrollLeft = sc.offsetLeft - 16;
@@ -785,7 +793,21 @@
   const RENDER = { overview: renderOverview, dashboard: renderDashboard, macro: renderMacro, "business-model": renderBMC, competition: renderCompetition, strategy: renderStrategy, jobs: renderJobs, decision: renderDecision, methodology: renderMethod };
   const isDark = () => document.documentElement.getAttribute("data-theme") === "dark";
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function renderTab(tab) { RENDER[tab](); $("#" + tab).append(climb(tab)); }
+  function renderTab(tab) { RENDER[tab](); $("#" + tab).append(climb(tab)); buildToc(tab); }
+  // Jump links under each layer title: one chip per numbered section, so the reader sees the layer's outline at once.
+  function buildToc(tab) {
+    const root = $("#" + tab), headEl = root.querySelector(".layer-head"); if (!headEl) return;
+    const hs = [...root.querySelectorAll(":scope > h2")]; if (!hs.length) return;
+    const n = TABS[layerIdx(tab)].n;
+    const nav = el("nav", { class: "toc", "aria-label": t("toc.label") });
+    hs.forEach((h, i) => {
+      if (!h.id) h.id = tab + "-s" + (i + 1);
+      const a = el("a", { href: "#" + h.id }, el("b", {}, n + "." + (i + 1)), h.textContent);
+      a.addEventListener("click", (e) => { e.preventDefault(); const top = h.getBoundingClientRect().top + scrollY - 90; window.__lenis ? window.__lenis.scrollTo(top) : window.scrollTo({ top, behavior: reduceMotion ? "auto" : "smooth" }); });
+      nav.append(a);
+    });
+    headEl.append(nav);
+  }
   // Word-by-word reveal for display headings; keeps an unsplit accessible name.
   function splitWords(h) {
     if (h.dataset.split) return;
@@ -862,8 +884,9 @@
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("#glossary").classList.contains("open")) toggleGlossary(false); });
     if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => {};
     if (window.Sky) { Sky.layer = skyLayer(RENDER[location.hash.slice(1)] ? location.hash.slice(1) : "overview"); Sky.night = isDark() ? 1 : 0; Sky.init($("#sky")); addEventListener("scroll", syncSkyScroll, { passive: true }); }
+    if (window.FX) FX.init($("#fx"));
     let lenis = null;
-    if (!reduceMotion && window.Lenis) { lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 1 }); const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
+    if (!reduceMotion && window.Lenis) { lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 1 }); window.__lenis = lenis; const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
     window.addEventListener("hashchange", () => {
       const id = location.hash.slice(1);
       if (!RENDER[id]) { const target = document.getElementById(id); if (target) { lenis ? lenis.scrollTo(target, { offset: -90 }) : window.scrollTo({ top: target.getBoundingClientRect().top + scrollY - 90 }); } return; }
