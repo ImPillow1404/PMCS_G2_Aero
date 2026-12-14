@@ -4,7 +4,7 @@ Design concept "Descent": each tab is one layer, from deep space (01 Overview) d
 
 | Asset | Source | License |
 |---|---|---|
-| Dot-matrix background: stars, meteors, satellites, Kármán line, halftone clouds, airliner, birds, runway lights | Drawn on a 2D canvas by `js/fx.js`, written for this site; no images. The Taoyuan runway layout is illustrative, not survey data | Project code |
+| Dot-matrix background: stars, meteors, satellites, Kármán line, halftone clouds, airliner, birds, runway lights | Drawn on a 2D canvas by `js/fx.js`, written for this site; no images. Runway ends, lengths and widths at TPE come from [SkyVector RCTP](https://skyvector.com/airport/RCTP/Taiwan-Taoyuan-International-Airport); the terminal apron position and the runway markings and lights (standard ICAO pattern) are illustrative | Project code |
 | Background globe land dots | Natural Earth land polygons (public domain) via `world-atlas` 2, sampled into `js/land-dots.js` | Public domain / ISC |
 | Route arcs on the globe | Drawn by `js/fx.js` from Taoyuan. North America, Prague, Sydney and Auckland come from the Strategy tab events (S-JX-AA, S-JX-FY2025, S-JX-CALL-2026); Japan and Southeast Asia arcs are illustrative of the regions in the business-model canvas | Project code |
 | Layer residents (shooting stars, satellites, airliners, birds, fireflies, star dust) | Procedural 2D canvas animation in `js/fx.js` | Project code |

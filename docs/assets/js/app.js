@@ -225,9 +225,7 @@
   function climb(id) {
     const i = layerIdx(id);
     if (i >= TABS.length - 1) return el("div", { class: "climb" }, el("a", { href: "#overview" }, el("span", { class: "arrow up" }, icon("arrowup")), el("small", {}, t("climb.home.s")), el("strong", {}, t("climb.home"))));
-    const nx = TABS[i + 1];
-    return el("div", { class: "climb" }, el("a", { href: "#" + nx.id }, el("span", { class: "arrow" }, icon("arrowup")),
-      el("small", {}, t("climb.next") + " · ALT " + LAYERS[i + 1].alt + " · " + t("layer." + (i + 1))), el("strong", {}, nx.n + " " + t("tab." + nx.id))));
+    return null;
   }
   function companyChecks(onChange, opts) {
     const box = el("div", { class: "checks", role: "group", "aria-label": t("ctl.companies") });
@@ -361,14 +359,14 @@
       for (const m of M.filter((x) => x.cat === c)) g.append(el("option", { value: m.id, selected: m.id === state.metric }, t("m." + m.id)));
       metricSel.append(g);
     }
-    metricSel.addEventListener("change", () => { state.metric = metricSel.value; renderDashboard(); });
+    metricSel.addEventListener("change", () => { state.metric = metricSel.value; renderTab("dashboard"); });
     const allQ = quarterRange("2020Q1", D.lastQ);
     const ctl = el("div", { class: "controls" },
       companyChecks(renderDashboard, { prefix: "d" }),
       el("label", { class: "field", for: "sel-metric" }, el("span", {}, t("ctl.metric")), metricSel),
-      selectEl(t("ctl.freq"), [["Q", t("freq.Q")], ["TTM", t("freq.TTM")], ["A", t("freq.A")]], state.freq, (v) => { state.freq = v; renderDashboard(); }, "sel-freq"),
-      state.freq !== "A" ? selectEl(t("ctl.start"), allQ.map((p) => [p, p]), state.start, (v) => { state.start = v; if (qIndex(v) > qIndex(state.end)) state.end = v; renderDashboard(); }, "sel-start") : null,
-      state.freq !== "A" ? selectEl(t("ctl.end"), allQ.map((p) => [p, p]), state.end, (v) => { state.end = v; if (qIndex(v) < qIndex(state.start)) state.start = v; renderDashboard(); }, "sel-end") : null);
+      selectEl(t("ctl.freq"), [["Q", t("freq.Q")], ["TTM", t("freq.TTM")], ["A", t("freq.A")]], state.freq, (v) => { state.freq = v; renderTab("dashboard"); }, "sel-freq"),
+      state.freq !== "A" ? selectEl(t("ctl.start"), allQ.map((p) => [p, p]), state.start, (v) => { state.start = v; if (qIndex(v) > qIndex(state.end)) state.end = v; renderTab("dashboard"); }, "sel-start") : null,
+      state.freq !== "A" ? selectEl(t("ctl.end"), allQ.map((p) => [p, p]), state.end, (v) => { state.end = v; if (qIndex(v) < qIndex(state.start)) state.start = v; renderTab("dashboard"); }, "sel-end") : null);
     root.append(ctl);
 
     const m = metric(state.metric);
@@ -536,12 +534,12 @@
     const f = state.jobFilters;
     const fam = ["PM", "PjM", "Specialist", "Engineer", "Adjacent"];
     const ctl = el("div", { class: "controls" },
-      selectEl(t("jobs.employer"), [["", t("all")], ...ORDER.map((tk) => [tk, coName(tk)])], f.employer || "", (v) => { f.employer = v; renderJobs(); }, "jf-emp"),
-      selectEl(t("jobs.family"), [["", t("all")], ...fam.map((x) => [x, x])], f.family || "", (v) => { f.family = v; renderJobs(); }, "jf-fam"),
-      selectEl(t("jobs.exp"), [["", t("all")], ["0-2", "0–2"], ["0-3", "0–3"]], f.exp || "", (v) => { f.exp = v; renderJobs(); }, "jf-exp"),
-      selectEl(t("jobs.status"), [["", t("all")], ["open", t("jobs.open")], ["unknown", t("jobs.unknown")]], f.status || "", (v) => { f.status = v; renderJobs(); }, "jf-st"));
+      selectEl(t("jobs.employer"), [["", t("all")], ...ORDER.map((tk) => [tk, coName(tk)])], f.employer || "", (v) => { f.employer = v; renderTab("jobs"); }, "jf-emp"),
+      selectEl(t("jobs.family"), [["", t("all")], ...fam.map((x) => [x, x])], f.family || "", (v) => { f.family = v; renderTab("jobs"); }, "jf-fam"),
+      selectEl(t("jobs.exp"), [["", t("all")], ["0-2", "0–2"], ["0-3", "0–3"]], f.exp || "", (v) => { f.exp = v; renderTab("jobs"); }, "jf-exp"),
+      selectEl(t("jobs.status"), [["", t("all")], ["open", t("jobs.open")], ["unknown", t("jobs.unknown")]], f.status || "", (v) => { f.status = v; renderTab("jobs"); }, "jf-st"));
     const q = el("input", { type: "search", id: "jf-q", value: f.q || "" });
-    q.addEventListener("change", () => { f.q = q.value; renderJobs(); });
+    q.addEventListener("change", () => { f.q = q.value; renderTab("jobs"); });
     ctl.append(el("label", { class: "field", for: "jf-q" }, el("span", {}, t("jobs.keyword")), q));
     root.append(ctl);
     const shown = jobs.filter((j) => (!f.employer || j.employer === f.employer) && (!f.family || j.family === f.family) && (!f.status || j.status === f.status)
@@ -571,7 +569,7 @@
     const upd = () => { const p = Math.round((items.filter((i) => done.has(i.id)).length / items.length) * 100); bar.style.width = p + "%"; pct.textContent = p + "%"; };
     const wrap = el("div", { class: "card" },
       el("div", { style: "display:flex;gap:12px;align-items:center;margin-bottom:12px" }, el("div", { class: "progress", style: "flex:1", role: "progressbar", "aria-label": t("cl.progress") }, bar), pct,
-        el("button", { class: "btn", type: "button", onclick: () => { done.clear(); store.set("checklist", []); renderJobs(); } }, t("cl.reset"))),
+        el("button", { class: "btn", type: "button", onclick: () => { done.clear(); store.set("checklist", []); renderTab("jobs"); } }, t("cl.reset"))),
       el("p", { class: "small muted" }, t("cl.note")));
     for (const g of D.checklist.groups) {
       wrap.append(el("div", { class: "cl-group" }, el("h3", {}, L(g.name)), g.items.map((it) => {
@@ -608,11 +606,11 @@
     const q = latestQ(), yr = "2025";
     const universe = ORDER.filter((tk) => co(tk).model === "FSC" || state.includeLcc);
     const lcc = el("input", { type: "checkbox", id: "dec-lcc", checked: state.includeLcc });
-    lcc.addEventListener("change", () => { state.includeLcc = lcc.checked; renderDecision(); });
+    lcc.addEventListener("change", () => { state.includeLcc = lcc.checked; renderTab("decision"); });
     const prx = el("input", { type: "checkbox", id: "dec-proxy", checked: state.includeProxy });
-    prx.addEventListener("change", () => { state.includeProxy = prx.checked; renderDecision(); });
+    prx.addEventListener("change", () => { state.includeProxy = prx.checked; renderTab("decision"); });
     root.append(el("div", { class: "controls" },
-      selectEl(t("dec.scenario"), Object.keys(SCEN).map((s) => [s, t("scen." + s)]), state.scenario, (v) => { state.scenario = v; state.weights = { ...SCEN[v] }; renderDecision(); }, "dec-scen"),
+      selectEl(t("dec.scenario"), Object.keys(SCEN).map((s) => [s, t("scen." + s)]), state.scenario, (v) => { state.scenario = v; state.weights = { ...SCEN[v] }; renderTab("decision"); }, "dec-scen"),
       el("label", { class: "check", for: "dec-lcc" }, lcc, t("dec.lcc")),
       el("label", { class: "check", for: "dec-proxy" }, prx, t("dec.proxy"))));
 
@@ -645,7 +643,7 @@
       const r = el("input", { type: "range", min: 0, max: 50, step: 5, value: W[d], id: "w-" + d, "aria-label": t("dim." + d) });
       const out = el("output", { for: "w-" + d, class: "mono" }, W[d] + "%");
       r.addEventListener("input", () => { out.textContent = r.value + "%"; });
-      r.addEventListener("change", () => { W[d] = +r.value; state.scenario = "custom"; renderDecision(); });
+      r.addEventListener("change", () => { W[d] = +r.value; state.scenario = "custom"; renderTab("decision"); });
       sliders.append(el("div", { class: "weight-row" }, el("label", { for: "w-" + d }, t("dim." + d), used[d] && used[d].length ? null : el("div", { class: "small muted" }, t("dec.excluded"))), r, out));
     }
     const sumOk = total === 100;
@@ -748,10 +746,10 @@
   const railFx = { y: null, target: 0, raf: 0 };
   function railTarget() {
     const scale = $("#rail .scale"); if (!scale) return null;
-    const links = scale.querySelectorAll("a"), cur = layerIdx(state.tab), mid = (i) => links[i].offsetTop + links[i].offsetHeight / 2;
-    if (!links[cur]) return null;
-    const next = links[cur + 1] ? mid(cur + 1) : mid(cur), f = window.Sky ? Math.min(1, Sky.drift / 0.8) * 0.8 : 0;
-    return mid(cur) + (next - mid(cur)) * f;
+    const links = scale.querySelectorAll("a"), i = Math.min(links.length - 1, Math.floor(flight.pos)), mid = (k) => links[k].offsetTop + links[k].offsetHeight / 2;
+    if (!links[i]) return null;
+    const next = links[i + 1] ? mid(i + 1) : mid(i);
+    return mid(i) + (next - mid(i)) * (flight.pos - i);
   }
   function railTick() {
     const scale = $("#rail .scale"), mk = $("#rail .marker"), lit = $("#rail .flown");
@@ -759,7 +757,7 @@
     if (scale && mk && tgt != null) {
       railFx.y = railFx.y == null || reduceMotion ? tgt : railFx.y + (tgt - railFx.y) * 0.14;
       mk.style.transform = `translate3d(0, ${railFx.y.toFixed(2)}px, 0)`; lit.style.height = railFx.y.toFixed(1) + "px";
-      const ro = $("#rail .readout .pct"); if (ro) ro.textContent = String(Math.round((window.Sky ? Math.min(1, Sky.drift / 0.8) : 0) * 100)).padStart(2, "0") + "%";
+      const ro = $("#rail .readout .pct"); if (ro) ro.textContent = String(Math.round((flight.pos / (TABS.length - 1)) * 100)).padStart(2, "0") + "%";
     }
     railFx.raf = requestAnimationFrame(railTick);
   }
@@ -807,7 +805,12 @@
   const RENDER = { overview: renderOverview, dashboard: renderDashboard, macro: renderMacro, "business-model": renderBMC, competition: renderCompetition, strategy: renderStrategy, jobs: renderJobs, decision: renderDecision, methodology: renderMethod };
   const isDark = () => document.documentElement.getAttribute("data-theme") === "dark";
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function renderTab(tab) { RENDER[tab](); $("#" + tab).append(climb(tab)); buildToc(tab); }
+  function renderTab(tab) {
+    const i = layerIdx(tab), sec = $("#" + tab);
+    RENDER[tab](); const c = climb(tab); if (c) sec.append(c); buildToc(tab);
+    sec.style.setProperty("--tabn", JSON.stringify(TABS[i].n));
+    sec.dataset.alt = "ALT " + LAYERS[i].alt + " · " + TABS[i].n + " " + t("layer." + i);
+  }
   // Jump links under each layer title: one chip per numbered section, so the reader sees the layer's outline at once.
   function buildToc(tab) {
     const root = $("#" + tab), headEl = root.querySelector(".layer-head"); if (!headEl) return;
@@ -841,46 +844,44 @@
     const root = $("#" + tab);
     const h = root.querySelector("h1.split"); if (h) { splitWords(h); gsap.from(h.querySelectorAll(".word"), { yPercent: 60, opacity: 0, duration: .7, ease: "power3.out", stagger: .045 }); }
     gsap.from(root.querySelectorAll(".altline, .metaphor, .lede, .hero .intro, .hero .users, .hero-cta, .hero .asof"), { y: 14, opacity: 0, duration: .6, ease: "power2.out", stagger: .07, delay: .15 });
-    gsap.from(root.querySelectorAll(":scope > .grid, :scope > .card, :scope > .controls, :scope > .pestel"), { y: 26, opacity: 0, duration: .7, ease: "power2.out", stagger: .06, delay: .3, clearProps: "transform,opacity" });
     const ghost = root.querySelector(".ghost"); if (ghost) gsap.from(ghost, { xPercent: -6, opacity: 0, duration: 1.4, ease: "power2.out" });
   }
-  // Seamless descent: scrolling down a layer drifts the sky most of the way toward the next layer, so changing
-  // tab continues the same motion. On the last layer the runway rises into view as the reader reaches the end.
-  function syncSkyScroll() {
-    if (!window.Sky) return;
-    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight), p = Math.min(1, Math.max(0, scrollY / max));
-    const last = layerIdx(state.tab) === TABS.length - 1;
-    const land = last ? Math.min(1, Math.max(0, (scrollY - (max - innerHeight * 0.7)) / (innerHeight * 0.7))) : 0;
-    Sky.scroll(last ? 0 : p * 0.8, last ? 1 - (max < innerHeight * 0.7 ? 1 : land) : 1);
+  // One continuous page: the nine layers are stacked and the reading position is a continuous flight position
+  // (0 = top of 01 … 8 = top of 09). It drives the dot-matrix camera, the altimeter reticle and the current layer.
+  let NAV_OFF = 150; // a layer lands with its altitude line just under the top bar (and the layer strip on phones)
+  const flight = { pos: 0, anchors: [], cur: -1, raf: 0, ready: false };
+  function measure() {
+    NAV_OFF = innerWidth < 760 ? 190 : 150;
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    flight.anchors = TABS.map((x, i) => (i === 0 ? 0 : Math.min(max, $("#" + x.id).getBoundingClientRect().top + scrollY - NAV_OFF)));
+    onScroll();
   }
-  // Descent gate: at the bottom of a layer, further scrolling fills a bar; when it fills, the next layer opens.
-  const gate = { acc: 0, last: 0, busy: false, armed: false, input: 0 };
-  function atBottom() { return document.documentElement.scrollHeight - innerHeight - scrollY < 4; }
-  function initGate() {
-    const box = el("div", { class: "gate", id: "gate", "aria-hidden": "true" }, el("span", { class: "gate-txt" }), el("span", { class: "gate-bar" }, el("i")));
-    document.body.append(box);
-    const push = (amt) => {
-      // arms only once input has paused at the bottom, so one continuous (or momentum) scroll never skips a layer
-      gate.input = performance.now();
-      const i = layerIdx(state.tab); if (gate.busy || i >= TABS.length - 1 || !atBottom() || !gate.armed) return;
-      gate.acc = Math.min(1, gate.acc + amt); gate.last = performance.now();
-      if (gate.acc >= 1) { gate.busy = true; box.classList.add("go"); setTimeout(() => { location.hash = "#" + TABS[i + 1].id; gate.acc = 0; setTimeout(() => { gate.busy = false; box.classList.remove("go"); }, 1400); }, 180); }
-    };
-    addEventListener("wheel", (e) => { if (e.deltaY > 0) push(Math.min(e.deltaY, 100) / 600); else { gate.input = performance.now(); gate.acc = 0; } }, { passive: true });
-    let ty = null;
-    addEventListener("touchstart", (e) => { ty = e.touches[0].clientY; }, { passive: true });
-    addEventListener("touchmove", (e) => { if (ty == null) return; const dy = ty - e.touches[0].clientY; ty = e.touches[0].clientY; if (dy > 0) push(dy / 380); }, { passive: true });
-    addEventListener("keydown", (e) => { if (["ArrowDown", "PageDown", " ", "End"].includes(e.key) && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) push(0.34); });
-    const tick = () => {
-      const i = layerIdx(state.tab), bottom = atBottom(), show = bottom && i < TABS.length - 1 && !reduceMotion;
-      if (!bottom || gate.busy) gate.armed = false;
-      else if (!gate.armed && performance.now() - gate.input > 240) gate.armed = true;
-      if (performance.now() - gate.last > 260) gate.acc = Math.max(0, gate.acc - 0.02);
-      box.classList.toggle("on", show);
-      if (show) { box.querySelector(".gate-txt").textContent = t("gate.hint").replace("{n}", TABS[i + 1].n + " " + t("tab." + TABS[i + 1].id)); box.querySelector(".gate-bar i").style.transform = `scaleX(${gate.acc.toFixed(3)})`; }
-      requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
+  function onScroll() {
+    const A = flight.anchors; if (!A.length) return;
+    const y = scrollY; let i = 0;
+    while (i < A.length - 1 && y >= A[i + 1]) i++;
+    flight.pos = i >= A.length - 1 ? A.length - 1 : i + Math.min(1, Math.max(0, (y - A[i]) / Math.max(1, A[i + 1] - A[i])));
+    if (window.Sky) { Sky.layer = TABS.length - 1; Sky.scroll(flight.pos, 1); }
+    // the current layer is the one whose title has passed 45% of the viewport
+    let cur = 0; const line = y + innerHeight * 0.45;
+    TABS.forEach((x, k) => { if (A[k] + NAV_OFF <= line || (k === 0)) cur = k; });
+    if (y >= document.documentElement.scrollHeight - innerHeight - 2) cur = TABS.length - 1;
+    if (cur !== flight.cur) setCurrent(cur);
+  }
+  function setCurrent(cur) {
+    flight.cur = cur; const id = TABS[cur].id; state.tab = id;
+    document.querySelectorAll("#rail .scale a, #strip a").forEach((a) => { if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    const ro = $("#rail .readout"); if (ro) { ro.querySelector("strong").textContent = LAYERS[cur].alt; ro.querySelector(".row > span").textContent = t("layer." + cur); }
+    const sc = $("#strip a[aria-current]"); if (sc) $("#strip").scrollTo({ left: sc.offsetLeft - 16, behavior: reduceMotion ? "auto" : "smooth" });
+    renderFlightControls(cur);
+    document.body.dataset.layer = String(skyLayer(id));
+    if (flight.ready && location.hash.slice(1) !== id && (location.hash === "" ? cur > 0 : RENDER[location.hash.slice(1)])) history.replaceState(null, "", "#" + id);
+  }
+  function flyTo(target, immediate) {
+    const top = target.id === "overview" ? 0 : target.getBoundingClientRect().top + scrollY - (RENDER[target.id] ? NAV_OFF : 90);
+    if (immediate) { window.scrollTo(0, top); if (window.__lenis) window.__lenis.scrollTo(top, { immediate: true, force: true }); return; }
+    if (window.__lenis) window.__lenis.scrollTo(top, { duration: 1.6 });
+    else window.scrollTo({ top, behavior: immediate || reduceMotion ? "auto" : "smooth" });
   }
   // Pointer details: a soft light follows the cursor inside panels; primary controls lean toward the cursor.
   function initPointerFx() {
@@ -899,16 +900,19 @@
     magnetic(".cta, .fc a, .climb a, .tools .btn", 0.22);
   }
   // Reveal blocks below the fold as they scroll in; count up the headline numbers once.
-  let revealIO = null;
-  function revealBelowFold(tab) {
+  function revealBelowFold() {
     if (reduceMotion || !window.gsap || !("IntersectionObserver" in window)) return;
-    if (revealIO) revealIO.disconnect();
-    revealIO = new IntersectionObserver((ents) => {
-      ents.filter((e) => e.isIntersecting).forEach((e, i) => { revealIO.unobserve(e.target); gsap.to(e.target, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", delay: i * 0.06, clearProps: "transform,opacity" }); });
+    const io = new IntersectionObserver((ents) => {
+      ents.filter((e) => e.isIntersecting).forEach((e, i) => { io.unobserve(e.target); gsap.to(e.target, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", delay: i * 0.06, clearProps: "transform,opacity" }); });
     }, { rootMargin: "0px 0px -8% 0px" });
-    $("#" + tab).querySelectorAll(":scope > h2, :scope > .grid > *, :scope > .card, :scope > .pestel > *, :scope > .chart-card, :scope > .climb").forEach((n) => {
-      if (n.getBoundingClientRect().top > innerHeight * 0.92) { gsap.set(n, { opacity: 0, y: 34 }); revealIO.observe(n); }
+    document.querySelectorAll(".panel > h2, .panel > .grid > *, .panel > .card, .panel > .pestel > *, .panel > .chart-card, .panel > .controls, .panel > .climb").forEach((n) => {
+      if (n.getBoundingClientRect().top > innerHeight * 0.92) { gsap.set(n, { opacity: 0, y: 34 }); io.observe(n); }
     });
+    // each layer title plays its word-by-word entrance the first time it reaches the viewport
+    const hio = new IntersectionObserver((ents) => {
+      ents.filter((e) => e.isIntersecting).forEach((e) => { hio.unobserve(e.target); choreograph(e.target.closest(".panel").id); });
+    }, { rootMargin: "0px 0px -12% 0px" });
+    document.querySelectorAll(".panel .layer-head, .panel .hero").forEach((h) => hio.observe(h));
   }
   function countUp(root) {
     if (reduceMotion || !window.gsap) return;
@@ -919,19 +923,13 @@
       gsap.to(o, { v: end, duration: 1.4, delay: 0.5 + i * 0.12, ease: "power3.out", onUpdate: () => { dd.textContent = o.v.toFixed(dec) + m[2]; } });
     });
   }
-  function show(tab) {
-    if (!RENDER[tab]) tab = "overview";
-    const changed = tab !== state.tab || !document.body.dataset.layer;
-    state.tab = tab; stopSpeak();
-    for (const p of document.querySelectorAll(".panel")) p.hidden = p.id !== tab;
-    $("#" + tab).style.setProperty("--tabn", JSON.stringify(TABS[layerIdx(tab)].n));
+  function renderAll() {
     if (window.Chart) Chart.defaults.font.size = Math.round(parseFloat(getComputedStyle(document.documentElement).fontSize) * .78);
     renderChrome();
-    renderTab(tab);
-    if (window.Sky) Sky.go(skyLayer(tab), isDark());
-    if (changed) { choreograph(tab); requestAnimationFrame(() => revealBelowFold(tab)); if (tab === "overview") countUp($("#overview")); }
+    TABS.forEach((x) => renderTab(x.id));
+    flight.cur = -1; requestAnimationFrame(measure);
   }
-  function rerender() { renderChrome(); renderTab(state.tab); }
+  const rerender = renderAll;
 
   async function load() {
     const get = (f) => fetch("data/" + f, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(f + " " + r.status); return r.json(); });
@@ -952,7 +950,7 @@
     $("#btn-theme").addEventListener("click", () => {
       const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next); try { localStorage.setItem("aero.theme", next); } catch (e) {}
-      if (window.Sky) Sky.go(skyLayer(state.tab), next === "dark");
+      if (window.Sky) Sky.night = next === "dark" ? 1 : 0;
       rerender();
     });
     $("#btn-audio").addEventListener("click", () => ($("#btn-audio").getAttribute("aria-pressed") === "true" ? stopSpeak() : speak()));
@@ -963,18 +961,27 @@
     $("#glossary-q").addEventListener("input", renderGlossary);
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("#glossary").classList.contains("open")) toggleGlossary(false); });
     if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => {};
-    if (window.Sky) { Sky.layer = skyLayer(RENDER[location.hash.slice(1)] ? location.hash.slice(1) : "overview"); Sky.night = isDark() ? 1 : 0; Sky.reduce = reduceMotion; addEventListener("scroll", syncSkyScroll, { passive: true }); }
+    if (window.Sky) { Sky.layer = TABS.length - 1; Sky.drift = 0; Sky.night = isDark() ? 1 : 0; Sky.reduce = reduceMotion; }
+    addEventListener("scroll", () => { if (!flight.raf) flight.raf = requestAnimationFrame(() => { flight.raf = 0; onScroll(); }); }, { passive: true });
     if (window.FX) FX.init($("#fx"));
-    initGate(); initPointerFx();
+    initPointerFx();
     let lenis = null;
     if (!reduceMotion && window.Lenis) { lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 1 }); window.__lenis = lenis; const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
-    window.addEventListener("hashchange", () => {
-      const id = location.hash.slice(1);
-      if (!RENDER[id]) { const target = document.getElementById(id); if (target) { lenis ? lenis.scrollTo(target, { offset: -90 }) : window.scrollTo({ top: target.getBoundingClientRect().top + scrollY - 90 }); } return; }
-      show(id); $("#main").focus({ preventScroll: true });
-      lenis ? lenis.scrollTo(0, { immediate: true }) : window.scrollTo(0, 0);
+    // in-page links glide to their target instead of jumping
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+      const id = a.getAttribute("href").slice(1), target = id && document.getElementById(id); if (!target || id === "main") return;
+      e.preventDefault(); flyTo(target); if (RENDER[id]) history.replaceState(null, "", "#" + id);
     });
-    show(RENDER[location.hash.slice(1)] ? location.hash.slice(1) : "overview");
-    requestAnimationFrame(() => window.scrollTo(0, 0));
+    window.addEventListener("hashchange", () => { const target = document.getElementById(location.hash.slice(1)); if (target) flyTo(target); });
+    for (const p of document.querySelectorAll(".panel")) p.hidden = false;
+    renderAll();
+    if ("ResizeObserver" in window) new ResizeObserver(() => measure()).observe($("#main"));
+    const start = RENDER[location.hash.slice(1)] ? location.hash.slice(1) : "overview";
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    requestAnimationFrame(() => {
+      measure(); if (start !== "overview") flyTo($("#" + start), true); else window.scrollTo(0, 0);
+      onScroll(); revealBelowFold(); countUp($("#overview")); setTimeout(() => { flight.ready = true; }, 300);
+    });
   });
 })();
