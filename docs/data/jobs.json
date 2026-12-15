@@ -1,1 +1,1555 @@
-{"as_of":null,"records":[],"search_log":[],"template":{"id":"J-001","employer":"2646","title":"(original title)","summary":{"zh":"","en":""},"family":"PM|PjM|Specialist|Engineer|Adjacent","department":"","location":"","employment":"full-time|intern|graduate","exp_min":0,"exp_max":2,"exp_raw":"","degree":{"zh":"","en":""},"skills":[],"salary":null,"posted":"YYYY-MM-DD","collected":"YYYY-MM-DD","verified":"YYYY-MM-DD","status":"open|unknown|closed","url":"https://...","reviewer":""}}
+{
+ "as_of": "2026-12-15",
+ "collection": {
+  "method": {
+   "zh": "組員人工整理成「台灣航空公司職缺比較」文件（Google Docs，2026-12-15），原始連結帶有 ChatGPT 來源標記（已移除），表示曾以 AI 輔助搜尋；網站只保存摘要、技能清單與原始連結。",
+   "en": "A team member compiled the postings by hand into a Google Doc, \"Taiwan airline job comparison\" (2026-12-15). The original links carried ChatGPT referral tags (removed), showing AI-assisted search was used; the site keeps only summaries, skill lists and the original links."
+  },
+  "caveats": [
+   {
+    "zh": "狀態以 2026-12-15 蒐集當下為準，之後可能已關閉。",
+    "en": "Status reflects collection on 2026-12-15; postings may have closed since."
+   },
+   {
+    "zh": "職缺數只代表這次蒐集到的樣本，不等於公司整體招募規模。",
+    "en": "The count is only what this collection found, not each airline's total hiring."
+   },
+   {
+    "zh": "張貼日期未記錄，故標為未知。華航統一招募截止日為 2026-12-22 23:59。",
+    "en": "Posting dates were not recorded, so they show as unknown. The China Airlines recruitment round closes 2026-12-22 23:59."
+   },
+   {
+    "zh": "長榮兩筆的連結指向官方徵才首頁，薪資依其 2026 整體招募公告。",
+    "en": "Both EVA Air links point to the official careers page, and the salary comes from EVA's overall 2026 recruitment notice."
+   },
+   {
+    "zh": "職務類別依工作內容分類，不只看職稱；簽派、氣象、財會、護理等列為相關（Adjacent）。",
+    "en": "Job family is assigned from duties, not the title alone; dispatch, meteorology, finance and nursing roles are labelled Adjacent."
+   }
+  ]
+ },
+ "records": [
+  {
+   "department": {
+    "zh": "資訊部應用維運組",
+    "en": "IT Dept., Application Operations"
+   },
+   "employment": "full-time",
+   "exp_min": null,
+   "exp_max": null,
+   "exp_raw": null,
+   "toeic_min": 550,
+   "posted": null,
+   "deadline": null,
+   "collected": "2026-12-15",
+   "verified": "2026-12-15",
+   "status": "open",
+   "reviewer": null,
+   "source_site": "yes123",
+   "id": "IT-01",
+   "employer": "6757",
+   "title": "資訊部應用維運組專員／資深專員（Project Management-2）",
+   "title_en": "IT Application Operations Specialist / Senior Specialist (Project Management)",
+   "summary": {
+    "zh": "在資訊部帶 IT 專案：用 Agile／Scrum 或瀑布式方法控管時程，協調跨團隊，處理系統整合與 API 串接。",
+    "en": "Runs IT projects in the IT department: schedules work with Agile/Scrum or waterfall, coordinates across teams, and handles system integration and API work."
+   },
+   "family": "PjM",
+   "location": {
+    "zh": "台北市松山區敦化北路",
+    "en": "Dunhua N. Rd., Songshan, Taipei"
+   },
+   "degree": {
+    "zh": "大學以上",
+    "en": "Bachelor's or above"
+   },
+   "salary": {
+    "min": 40000,
+    "max": null,
+    "currency": "TWD",
+    "period": "month",
+    "negotiable": true,
+    "text": {
+     "zh": "待遇面議（經常性薪資 NT$40,000 以上）",
+     "en": "Negotiable (regular pay NT$40,000+)"
+    }
+   },
+   "skills": [
+    {
+     "zh": "TOEIC 550 分以上或同等英文能力",
+     "en": "TOEIC 550+ or equivalent English proof",
+     "req": "required"
+    },
+    {
+     "zh": "邏輯思考與跨團隊溝通",
+     "en": "Logical thinking and cross-team communication",
+     "req": "required"
+    },
+    {
+     "zh": "Agile／Scrum／Waterfall 專案管理",
+     "en": "Agile / Scrum / waterfall project management",
+     "req": "required"
+    },
+    {
+     "zh": "系統整合、API、資料庫概念",
+     "en": "System integration, APIs, database concepts",
+     "req": "required"
+    },
+    {
+     "zh": "Jira／Monday.com／Trello／MS Project",
+     "en": "Jira / Monday.com / Trello / MS Project",
+     "req": "required"
+    },
+    {
+     "zh": "PMP／PMI-ACP／CSM 證照",
+     "en": "PMP / PMI-ACP / CSM certification",
+     "req": "preferred"
+    },
+    {
+     "zh": "航空、旅遊、電商、Salesforce 或訂票系統串接經驗",
+     "en": "Airline, travel, e-commerce, Salesforce or booking-system integration experience",
+     "req": "preferred"
+    }
+   ],
+   "tags": [
+    "pm",
+    "agile",
+    "tools",
+    "systems",
+    "english",
+    "communication"
+   ],
+   "url": "https://www.yes123.com.tw/wk_index/job.asp?p_id=20140325092151_Y201403028&job_id=20260807094223_59640490"
+  },
+  {
+   "department": {
+    "zh": "營銷管理部線上銷售組",
+    "en": "Marketing & Sales Mgmt., Online Sales"
+   },
+   "employment": "full-time",
+   "exp_min": 1,
+   "exp_max": null,
+   "exp_raw": {
+    "zh": "1 年以上電子商務實務經驗",
+    "en": "1+ year of e-commerce experience"
+   },
+   "toeic_min": 650,
+   "posted": null,
+   "deadline": null,
+   "collected": "2026-12-15",
+   "verified": "2026-12-15",
+   "status": "open",
+   "reviewer": null,
+   "source_site": "yes123",
+   "id": "IT-02",
+   "employer": "6757",
+   "title": "營銷管理部線上銷售組專員／資深專員",
+   "title_en": "Online Sales Specialist / Senior Specialist, Marketing & Sales Management",
+   "summary": {
+    "zh": "經營官網與 App 等線上銷售通路，負責數位行銷、會員制度、新支付服務與聯名卡合作。",
+    "en": "Runs the website and app sales channels: digital marketing, the membership programme, new payment services and co-branded credit cards."
+   },
+   "family": "Specialist",
+   "location": {
+    "zh": "台北市松山區敦化北路",
+    "en": "Dunhua N. Rd., Songshan, Taipei"
+   },
+   "degree": {
+    "zh": "大學以上",
+    "en": "Bachelor's or above"
+   },
+   "salary": {
+    "min": 32000,
+    "max": 45000,
+    "currency": "TWD",
+    "period": "month",
+    "negotiable": false,
+    "text": {
+     "zh": "NT$32,000～45,000／月",
+     "en": "NT$32,000–45,000 / month"
+    }
+   },
+   "skills": [
+    {
+     "zh": "TOEIC 650 分以上，英文聽說讀寫精通",
+     "en": "TOEIC 650+, fluent English",
+     "req": "required"
+    },
+    {
+     "zh": "1 年以上電子商務經驗",
+     "en": "1+ year of e-commerce experience",
+     "req": "required"
+    },
+    {
+     "zh": "數位行銷與廣告操作",
+     "en": "Digital marketing and ad operations",
+     "req": "required"
+    },
+    {
+     "zh": "數據分析",
+     "en": "Data analysis",
+     "req": "required"
+    },
+    {
+     "zh": "官網及 App 管理",
+     "en": "Website and app management",
+     "req": "required"
+    },
+    {
+     "zh": "會員制度管理",
+     "en": "Membership programme management",
+     "req": "required"
+    },
+    {
+     "zh": "新支付服務開發",
+     "en": "New payment service development",
+     "req": "required"
+    },
+    {
+     "zh": "聯名信用卡業務與通路拓展",
+     "en": "Co-branded credit cards and channel growth",
+     "req": "required"
+    }
+   ],
+   "tags": [
+    "digital",
+    "data",
+    "english",
+    "commercial"
+   ],
+   "url": "https://www.yes123.com.tw/wk_index/job.asp?p_id=20140325092151_Y201403028&job_id=20261002152036_54316196"
+  },
+  {
+   "department": {
+    "zh": "營銷管理部票價控管組",
+    "en": "Marketing & Sales Mgmt., Fare Control"
+   },
+   "employment": "full-time",
+   "exp_min": null,
+   "exp_max": null,
+   "exp_raw": null,
+   "toeic_min": 600,
+   "posted": null,
+   "deadline": null,
+   "collected": "2026-12-15",
+   "verified": "2026-12-15",
+   "status": "open",
+   "reviewer": null,
+   "source_site": "yes123",
+   "id": "IT-03",
+   "employer": "6757",
+   "title": "營銷管理部票價控管組專員／資深專員",
+   "title_en": "Fare Control Specialist / Senior Specialist, Marketing & Sales Management",
+   "summary": {
+    "zh": "管理票價與收益數據，用 Excel 樞紐分析追蹤銷售並撰寫觀察報告；有航空收益管理經驗加分。",
+    "en": "Manages fares and revenue data, tracks sales with Excel pivot tables and writes observation reports; airline revenue management experience is a plus."
+   },
+   "family": "Specialist",
+   "location": {
+    "zh": "台北市松山區敦化北路",
+    "en": "Dunhua N. Rd., Songshan, Taipei"
+   },
+   "degree": {
+    "zh": "大學以上",
+    "en": "Bachelor's or above"
+   },
+   "salary": {
+    "min": 32000,
+    "max": 45000,
+    "currency": "TWD",
+    "period": "month",
+    "negotiable": false,
+    "text": {
+     "zh": "NT$32,000～45,000／月",
+     "en": "NT$32,000–45,000 / month"
+    }
+   },
+   "skills": [
+    {
+     "zh": "TOEIC 600 分以上",
+     "en": "TOEIC 600+",
+     "req": "required"
+    },
+    {
+     "zh": "Microsoft Office",
+     "en": "Microsoft Office",
+     "req": "required"
+    },
+    {
+     "zh": "Excel 與樞紐分析",
+     "en": "Excel and pivot tables",
+     "req": "required"
+    },
+    {
+     "zh": "數字敏感度與數據分析",
+     "en": "Numeracy and data analysis",
+     "req": "required"
+    },
+    {
+     "zh": "數據管理與觀察報告撰寫",
+     "en": "Data management and report writing",
+     "req": "required"
+    },
+    {
+     "zh": "航空收益管理（Revenue Management）經驗",
+     "en": "Airline revenue management experience",
+     "req": "preferred"
+    }
+   ],
+   "tags": [
+    "excel",
+    "data",
+    "english",
+    "commercial"
+   ],
+   "url": "https://www.yes123.com.tw/wk_index/job.asp?p_id=20140325092151_Y201403028&job_id=20260618091530_5485754"
+  },
+  {
+   "department": null,
+   "employment": "full-time",
+   "exp_min": null,
+   "exp_max": null,
+   "exp_raw": null,
+   "toeic_min": null,
+   "posted": null,
+   "deadline": null,
+   "collected": "2026-12-15",
+   "verified": "2026-12-15",
+   "status": "open",
+   "reviewer": null,
+   "source_site": "104",
+   "id": "JX-01",
+   "employer": "2646",
+   "title": "航空營運（客運／貨運）系統專案專員",
+   "title_en": "Airline Operations (Passenger / Cargo) Systems Project Specialist",
+   "summary": {
+    "zh": "負責客運與貨運營運系統的專案：規劃範圍、控管進度、處理議題，並參與系統架構規劃與維護。",
+    "en": "Runs projects for passenger and cargo operations systems: scope, schedule and issue management, plus system architecture planning and upkeep."
+   },
+   "family": "PjM",
+   "location": {
+    "zh": "桃園市大園區航翔路 1 號",
+    "en": "No. 1 Hangxiang Rd., Dayuan, Taoyuan"
+   },
+   "degree": {
+    "zh": "大學以上",
+    "en": "Bachelor's or above"
+   },
+   "salary": {
+    "min": null,
+    "max": null,
+    "currency": "TWD",
+    "period": "month",
+    "negotiable": true,
+    "text": {
+     "zh": "待遇面議",
+     "en": "Negotiable"
+    }
+   },
+   "skills": [
+    {
+     "zh": "專案時間與進度控管",
+     "en": "Project schedule and progress control",
+     "req": "required"
+    },
+    {
+     "zh": "專案規劃、執行與範圍管理",
+     "en": "Project planning, execution and scope management",
+     "req": "required"
+    },
+    {
+     "zh": "專案溝通與整合管理",
+     "en": "Project communication and integration management",
+     "req": "required"
+    },
+    {
+     "zh": "專案管理架構及專案說明",
+     "en": "Project management frameworks and project briefings",
+     "req": "required"
+    },
+    {
+     "zh": "危機與議題管理",
+     "en": "Crisis and issue management",
+     "req": "required"
+    },
+    {
+     "zh": "作業系統與系統維護操作",
+     "en": "Operating systems and system maintenance",
+     "req": "required"
+    },
+    {
+     "zh": "系統架構規劃與維護",
+     "en": "System architecture planning and maintenance",
+     "req": "required"
+    },
+    {
+     "zh": "文書處理軟體",
+     "en": "Office software",
+     "req": "required"
+    }
+   ],
+   "tags": [
+    "pm",
+    "systems",
+    "communication"
+   ],
+   "url": "https://www.104.com.tw/job/8qs1s"
+  },
+  {
+   "department": null,
+   "employment": "full-time",
+   "exp_min": null,
+   "exp_max": null,
+   "exp_raw": null,
+   "toeic_min": null,
+   "posted": null,
+   "deadline": null,
+   "collected": "2026-12-15",
+   "verified": "2026-12-15",
+   "status": "open",
+   "reviewer": null,
+   "source_site": "104",
+   "id": "JX-02",
+   "employer": "2646",
+   "title": "航空管理（航空／人資／免稅品／機務）系統專案專員",
+   "title_en": "Airline Management (Aviation / HR / Duty-free / Engineering) Systems Project Specialist",
+   "summary": {
+    "zh": "統籌航空、人資、免稅品與機務等管理系統的專案，跨部門協調並獨立推動；懂系統開發流程與程式語言加分。",
+    "en": "Leads projects for management systems in aviation, HR, duty-free and engineering, coordinating across departments; knowing the software development process and languages is a plus."
+   },
+   "family": "PjM",
+   "location": {
+    "zh": "桃園市大園區航翔路 1 號",
+    "en": "No. 1 Hangxiang Rd., Dayuan, Taoyuan"
+   },
+   "degree": {
+    "zh": "大學",
+    "en": "Bachelor's"
+   },
+   "salary": {
+    "min": 40000,
+    "max": null,
+    "currency": "TWD",
+    "period": "month",
+    "negotiable": true,
+    "text": {
+     "zh": "待遇面議（經常性薪資 NT$40,000 以上）",
+     "en": "Negotiable (regular pay NT$40,000+)"
+    }
+   },
+   "skills": [
+    {
+     "zh": "專案時間與進度控管",
+     "en": "Project schedule and progress control",
+     "req": "required"
+    },
+    {
+     "zh": "專案規劃、執行與範圍管理",
+     "en": "Project planning, execution and scope management",
+     "req": "required"
+    },
+    {
+     "zh": "專案溝通與整合管理",
+     "en": "Project communication and integration management",
+     "req": "required"
+    },
+    {
+     "zh": "專案管理架構及專案說明",
+     "en": "Project management frameworks and project briefings",
+     "req": "required"
+    },
+    {
+     "zh": "危機與議題管理",
+     "en": "Crisis and issue management",
+     "req": "required"
+    },
+    {
+     "zh": "作業系統操作及系統維護",
+     "en": "Operating systems and system maintenance",
+     "req": "required"
+    },
+    {
+     "zh": "文書處理軟體",
+     "en": "Office software",
+     "req": "required"
+    },
+    {
+     "zh": "溝通協調與情緒管理",
+     "en": "Communication and composure",
+     "req": "required"
+    },
+    {
+     "zh": "獨立作業與專案統籌",
+     "en": "Independent work and project leadership",
+     "req": "required"
+    },
+    {
+     "zh": "跨部門協調及問題解決",
+     "en": "Cross-department coordination and problem solving",
+     "req": "required"
+    },
+    {
+     "zh": "航空產業經驗",
+     "en": "Airline industry experience",
+     "req": "preferred"
+    },
+    {
+     "zh": "資訊系統開發流程與架構知識",
+     "en": "Software development process and architecture",
+     "req": "preferred"
+    },
+    {
+     "zh": "專案管理經驗",
+     "en": "Project management experience",
+     "req": "preferred"
+    },
+    {
+     "zh": "程式語言與開發環境知識",
+     "en": "Programming languages and dev environments",
+     "req": "preferred"
+    }
+   ],
+   "tags": [
+    "pm",
+    "systems",
+    "communication",
+    "programming"
+   ],
+   "url": "https://www.104.com.tw/job/8qper"
+  },
+  {
+   "department": null,
+   "employment": "full-time",
+   "exp_min": null,
+   "exp_max": null,
+   "exp_raw": null,
+   "toeic_min": 600,
+   "posted": null,
+   "deadline": "2026-12-22",
+   "collected": "2026-12-15",
+   "verified": "2026-12-15",
+   "status": "open",
+   "reviewer": null,
+   "source_site": "china-airlines",
+   "id": "CI-01",
+   "title": "空中餐服用品規劃管理人員",
+   "title_en": "Inflight Catering & Service Products Planner",
+   "summary": {
+    "zh": "規劃機上餐飲與服務用品：分析市場趨勢、企劃商品、管理採購庫存與供應商，並跨部門推動專案。",
+    "en": "Plans inflight meals and service products: market trend analysis, product planning, purchasing and inventory, supplier management and cross-department projects."
+   },
+   "family": "PM",
+   "degree": {
+    "zh": "大學以上",
+    "en": "Bachelor's or above"
+   },
+   "salary": {
+    "min": 44000,
+    "max": 45500,
+    "currency": "TWD",
+    "period": "month",
+    "negotiable": false,
+    "text": {
+     "zh": "NT$44,000～45,500／月",
+     "en": "NT$44,000–45,500 / month"
+    }
+   },
+   "skills": [
+    {
+     "zh": "TOEIC 600 分以上或同等英文能力",
+     "en": "TOEIC 600+ or equivalent English proof",
+     "req": "required"
+    },
+    {
+     "zh": "商品企劃與管理",
+     "en": "Product planning and management",
+     "req": "required"
+    },
+    {
+     "zh": "市場趨勢分析",
+     "en": "Market trend analysis",
+     "req": "required"
+    },
+    {
+     "zh": "採購及庫存管理",
+     "en": "Purchasing and inventory",
+     "req": "required"
+    },
+    {
+     "zh": "專案規劃與執行",
+     "en": "Project planning and execution",
+     "req": "required"
+    },
+    {
+     "zh": "供應商管理及跨部門協調",
+     "en": "Supplier management and cross-department coordination",
+     "req": "required"
+    },
+    {
+     "zh": "航空、餐飲、物流或供應鏈經驗",
+     "en": "Airline, catering, logistics or supply chain experience",
+     "req": "preferred"
+    }
+   ],
+   "tags": [
+    "product",
+    "pm",
+    "data",
+    "english",
+    "communication"
+   ],
+   "url": "https://calcfec.china-airlines.com/RCW/Info/JobDetail.aspx?rsid=93ab2961-3a75-4ccb-b6da-e641b2868d21",
+   "employer": "2610",
+   "location": {
+    "zh": "桃園市或公司指定地點",
+    "en": "Taoyuan or a company-assigned site"
+   }
+  },
+  {
+   "department": null,
+   "employment": "full-time",
+   "exp_min": 0,
+   "exp_max": null,
+   "exp_raw": {
+    "zh": "工作經驗不拘",
+    "en": "No experience required"
+   },
+   "toeic_min": 600,
+   "posted": null,
+   "deadline": "2026-12-22",
+   "collected": "2026-12-15",
+   "verified": "2026-12-15",
+   "status": "open",
+   "reviewer": null,
+   "source_site": "china-airlines",
+   "id": "CI-02",
+   "title": "簽派中心航務員",
+   "title_en": "Flight Dispatch Centre Operations Officer",
+   "summary": {
+    "zh": "在簽派中心監控航班動態，處理航班異常，整合資訊並管控營運風險。",
+    "en": "Monitors flights at the dispatch centre, handles irregular operations, pulls information together and manages operational risk."
+   },
+   "family": "Adjacent",
+   "degree": {
+    "zh": "大學以上",
+    "en": "Bachelor's or above"
+   },
+   "salary": {
+    "min": 44000,
+    "max": 44500,
+    "currency": "TWD",
+    "period": "month",
+    "negotiable": false,
+    "text": {
+     "zh": "NT$44,000～44,500／月",
+     "en": "NT$44,000–44,500 / month"
+    }
+   },
+   "skills": [
+    {
+     "zh": "TOEIC 600 分以上或同等英文能力",
+     "en": "TOEIC 600+ or equivalent English proof",
+     "req": "required"
+    },
+    {
+     "zh": "航班動態管理",
+     "en": "Flight movement management",
+     "req": "required"
+    },
+    {
+     "zh": "航班異常事件處理",
+     "en": "Irregular operations handling",
+     "req": "required"
+    },
+    {
+     "zh": "資訊整合與分析",
+     "en": "Information integration and analysis",
+     "req": "required"
+    },
+    {
+     "zh": "溝通協調及緊急應變",
+     "en": "Communication and emergency response",
+     "req": "required"
+    },
+    {
+     "zh": "營運風險控管",
+     "en": "Operational risk control",
+     "req": "required"
+    },
+    {
+     "zh": "資源協調與時程管理",
+     "en": "Resource coordination and scheduling",
+     "req": "required"
+    }
+   ],
+   "tags": [
+    "ops",
+    "risk",
+    "english",
+    "communication"
+   ],
+   "url": "https://calcfec.china-airlines.com/RCW/Info/JobDetail.aspx?rsid=a8453c63-6c26-4c7f-be8d-54a1da886a98",
+   "employer": "2610",
+   "location": {
+    "zh": "桃園市或公司指定地點",
+    "en": "Taoyuan or a company-assigned site"
+   }
+  },
+  {
+   "department": null,
+   "employment": "full-time",
+   "exp_min": 0,
+   "exp_max": null,
+   "exp_raw": {
+    "zh": "工作經驗不拘",
+    "en": "No experience required"
+   },
+   "toeic_min": 600,
+   "posted": null,
+   "deadline": "2026-12-22",
+   "collected": "2026-12-15",
+   "verified": "2026-12-15",
+   "status": "open",
+   "reviewer": null,
+   "source_site": "china-airlines",
+   "id": "CI-03",
+   "title": "飛航組員簽派員",
+   "title_en": "Flight Crew Dispatcher",
+   "summary": {
+    "zh": "安排飛航組員任務與工作時程，處理人力調度與突發狀況，並負責相關行政與資料。",
+    "en": "Schedules flight crew assignments, handles staffing changes and disruptions, and keeps the related records."
+   },
+   "family": "Adjacent",
+   "degree": {
+    "zh": "大學以上",
+    "en": "Bachelor's or above"
+   },
+   "salary": {
+    "min": 44000,
+    "max": 44500,
+    "currency": "TWD",
+    "period": "month",
+    "negotiable": false,
+    "text": {
+     "zh": "NT$44,000～44,500／月",
+     "en": "NT$44,000–44,500 / month"
+    }
+   },
+   "skills": [
+    {
+     "zh": "TOEIC 600 分以上或同等英文能力",
+     "en": "TOEIC 600+ or equivalent English proof",
+     "req": "required"
+    },
+    {
+     "zh": "人力資源調度",
+     "en": "Staff scheduling",
+     "req": "required"
+    },
+    {
+     "zh": "行政管理及資料處理",
+     "en": "Administration and data handling",
+     "req": "required"
+    },
+    {
+     "zh": "組員任務安排",
+     "en": "Crew assignment",
+     "req": "required"
+    },
+    {
+     "zh": "溝通協調及突發狀況處理",
+     "en": "Communication and disruption handling",
+     "req": "required"
+    },
+    {
+     "zh": "工作時程安排",
+     "en": "Work scheduling",
+     "req": "required"
+    },
+    {
+     "zh": "跨部門溝通",
+     "en": "Cross-department communication",
+     "req": "required"
+    }
+   ],
+   "tags": [
+    "ops",
+    "schedule",
+    "english",
+    "communication"
+   ],
+   "url": "https://calcfec.china-airlines.com/RCW/Info/JobDetail.aspx?rsid=f8e731c5-41d9-4a20-a66a-2d18fb2ada6d",
+   "employer": "2610",
+   "location": {
+    "zh": "桃園市或公司指定地點",
+    "en": "Taoyuan or a company-assigned site"
+   }
+  },
+  {
+   "department": null,
+   "employment": "full-time",
+   "exp_min": 0,
+   "exp_max": null,
+   "exp_raw": {
+    "zh": "工作經驗不拘",
+    "en": "No experience required"
+   },
+   "toeic_min": 600,
+   "posted": null,
+   "deadline": "2026-12-22",
+   "collected": "2026-12-15",
+   "verified": "2026-12-15",
+   "status": "open",
+   "reviewer": null,
+   "source_site": "china-airlines",
+   "id": "CI-04",
+   "title": "空服派遣部簽派員",
+   "title_en": "Cabin Crew Dispatcher",
+   "summary": {
+    "zh": "排定空服員班表與人力，處理航班異常時的調度，並管理行政文書。",
+    "en": "Builds cabin crew rosters and staffing, reassigns crew during irregular operations, and manages paperwork."
+   },
+   "family": "Adjacent",
+   "degree": {
+    "zh": "大學以上",
+    "en": "Bachelor's or above"
+   },
+   "salary": {
+    "min": 44000,
+    "max": 44500,
+    "currency": "TWD",
+    "period": "month",
+    "negotiable": false,
+    "text": {
+     "zh": "NT$44,000～44,500／月",
+     "en": "NT$44,000–44,500 / month"
+    }
+   },
+   "skills": [
+    {
+     "zh": "TOEIC 600 分以上或同等英文能力",
+     "en": "TOEIC 600+ or equivalent English proof",
+     "req": "required"
+    },
+    {
+     "zh": "人力調度與班表安排",
+     "en": "Staffing and rostering",
+     "req": "required"
+    },
+    {
+     "zh": "行政文書及資料管理",
+     "en": "Administration and records",
+     "req": "required"
+    },
+    {
+     "zh": "航班異常處理",
+     "en": "Irregular operations handling",
+     "req": "required"
+    },
+    {
+     "zh": "溝通協調及緊急應變",
+     "en": "Communication and emergency response",
+     "req": "required"
+    },
+    {
+     "zh": "時程管理與任務分配",
+     "en": "Scheduling and task allocation",
+     "req": "required"
+    },
+    {
+     "zh": "問題解決",
+     "en": "Problem solving",
+     "req": "required"
+    }
+   ],
+   "tags": [
+    "ops",
+    "schedule",
+    "english",
+    "communication"
+   ],
+   "url": "https://calcfec.china-airlines.com/RCW/Info/JobDetail.aspx?rsid=42cbf46d-86cf-4fd0-b917-6e1da664d522",
+   "employer": "2610",
+   "location": {
+    "zh": "桃園市或公司指定地點",
+    "en": "Taoyuan or a company-assigned site"
+   }
+  },
+  {
+   "department": null,
+   "employment": "full-time",
+   "exp_min": 2,
+   "exp_max": null,
+   "exp_raw": {
+    "zh": "2 年以上氣象分析、預報及管理經驗",
+    "en": "2+ years in weather analysis, forecasting and management"
+   },
+   "toeic_min": 600,
+   "posted": null,
+   "deadline": "2026-12-22",
+   "collected": "2026-12-15",
+   "verified": "2026-12-15",
+   "status": "open",
+   "reviewer": null,
+   "source_site": "china-airlines",
+   "id": "CI-05",
+   "title": "航空氣象專員",
+   "title_en": "Aviation Meteorology Specialist",
+   "summary": {
+    "zh": "分析航空氣象資料、預報與監控天氣、管理氣象資訊系統，並評估天氣對飛航的風險。",
+    "en": "Analyses aviation weather data, forecasts and monitors weather, runs the weather information system and assesses weather risk to flights."
+   },
+   "family": "Adjacent",
+   "degree": {
+    "zh": "大學以上",
+    "en": "Bachelor's or above"
+   },
+   "salary": {
+    "min": 44000,
+    "max": 45500,
+    "currency": "TWD",
+    "period": "month",
+    "negotiable": false,
+    "text": {
+     "zh": "NT$44,000～45,500／月",
+     "en": "NT$44,000–45,500 / month"
+    }
+   },
+   "skills": [
+    {
+     "zh": "TOEIC 600 分以上或同等英文能力",
+     "en": "TOEIC 600+ or equivalent English proof",
+     "req": "required"
+    },
+    {
+     "zh": "2 年以上氣象分析、預報及管理經驗",
+     "en": "2+ years of weather analysis and forecasting",
+     "req": "required"
+    },
+    {
+     "zh": "航空氣象資料分析",
+     "en": "Aviation weather data analysis",
+     "req": "required"
+    },
+    {
+     "zh": "氣象預報與監控",
+     "en": "Weather forecasting and monitoring",
+     "req": "required"
+    },
+    {
+     "zh": "氣象資訊系統管理",
+     "en": "Weather information systems",
+     "req": "required"
+    },
+    {
+     "zh": "風險評估與分析",
+     "en": "Risk assessment",
+     "req": "required"
+    }
+   ],
+   "tags": [
+    "data",
+    "risk",
+    "english"
+   ],
+   "url": "https://calcfec.china-airlines.com/RCW/Info/JobDetail.aspx?rsid=0079f8d0-1a56-4d44-ba4a-0d08d7c02323",
+   "employer": "2610",
+   "location": {
+    "zh": "桃園市或公司指定地點",
+    "en": "Taoyuan or a company-assigned site"
+   }
+  },
+  {
+   "department": null,
+   "employment": "full-time",
+   "exp_min": null,
+   "exp_max": null,
+   "exp_raw": null,
+   "toeic_min": 600,
+   "posted": null,
+   "deadline": "2026-12-22",
+   "collected": "2026-12-15",
+   "verified": "2026-12-15",
+   "status": "open",
+   "reviewer": null,
+   "source_site": "china-airlines",
+   "id": "CI-06",
+   "title": "財會人員",
+   "title_en": "Finance & Accounting Officer",
+   "summary": {
+    "zh": "編製與分析財務報表、處理帳務、編列預算與控管成本，並負責稅務管理。",
+    "en": "Prepares and analyses financial statements, keeps the books, builds budgets, controls costs and handles tax."
+   },
+   "family": "Adjacent",
+   "degree": {
+    "zh": "大學以上，商管相關科系",
+    "en": "Bachelor's or above in business or management"
+   },
+   "salary": {
+    "min": 44000,
+    "max": 45500,
+    "currency": "TWD",
+    "period": "month",
+    "negotiable": false,
+    "text": {
+     "zh": "NT$44,000～45,500／月",
+     "en": "NT$44,000–45,500 / month"
+    }
+   },
+   "skills": [
+    {
+     "zh": "TOEIC 600 分以上或同等英文能力",
+     "en": "TOEIC 600+ or equivalent English proof",
+     "req": "required"
+    },
+    {
+     "zh": "財務報表編製與分析",
+     "en": "Financial statement preparation and analysis",
+     "req": "required"
+    },
+    {
+     "zh": "會計帳務處理",
+     "en": "Bookkeeping",
+     "req": "required"
+    },
+    {
+     "zh": "預算編列及成本控管",
+     "en": "Budgeting and cost control",
+     "req": "required"
+    },
+    {
+     "zh": "財務及稅務管理",
+     "en": "Finance and tax management",
+     "req": "required"
+    },
+    {
+     "zh": "會計師事務所經驗",
+     "en": "Audit firm experience",
+     "req": "preferred"
+    }
+   ],
+   "tags": [
+    "finance",
+    "english"
+   ],
+   "url": "https://calcfec.china-airlines.com/RCW/Info/JobDetail.aspx?rsid=22ce79a8-7d58-452d-b577-e069328efee4",
+   "employer": "2610",
+   "location": {
+    "zh": "桃園市或公司指定地點",
+    "en": "Taoyuan or a company-assigned site"
+   }
+  },
+  {
+   "department": null,
+   "employment": "full-time",
+   "exp_min": 0,
+   "exp_max": null,
+   "exp_raw": {
+    "zh": "非資訊科系需 2 年以上相關經驗或 360 小時資訊訓練",
+    "en": "Non-IT majors need 2+ years of related experience or 360 hours of IT training"
+   },
+   "toeic_min": 600,
+   "posted": null,
+   "deadline": "2026-12-22",
+   "collected": "2026-12-15",
+   "verified": "2026-12-15",
+   "status": "open",
+   "reviewer": null,
+   "source_site": "china-airlines",
+   "id": "CI-07",
+   "title": "資訊助理工程師（基礎設施建設類）",
+   "title_en": "Assistant IT Engineer (Infrastructure)",
+   "summary": {
+    "zh": "建置與管理網路、雲端與資料庫，維護軟硬體設備並排除系統問題。",
+    "en": "Builds and runs networks, cloud systems and databases, maintains hardware and software, and fixes system issues."
+   },
+   "family": "Engineer",
+   "degree": {
+    "zh": "大學以上，資工、資管相關尤佳",
+    "en": "Bachelor's or above; CS / MIS preferred"
+   },
+   "salary": {
+    "min": 44000,
+    "max": 45500,
+    "currency": "TWD",
+    "period": "month",
+    "negotiable": false,
+    "text": {
+     "zh": "NT$44,000～45,500／月",
+     "en": "NT$44,000–45,500 / month"
+    }
+   },
+   "skills": [
+    {
+     "zh": "TOEIC 600 分以上或同等英文能力",
+     "en": "TOEIC 600+ or equivalent English proof",
+     "req": "required"
+    },
+    {
+     "zh": "網路建置與管理",
+     "en": "Network setup and management",
+     "req": "required"
+    },
+    {
+     "zh": "雲端系統建置與維護",
+     "en": "Cloud systems",
+     "req": "required"
+    },
+    {
+     "zh": "資料庫管理",
+     "en": "Database management",
+     "req": "required"
+    },
+    {
+     "zh": "資訊軟硬體設備維護",
+     "en": "IT hardware and software maintenance",
+     "req": "required"
+    },
+    {
+     "zh": "系統問題分析與排除",
+     "en": "System troubleshooting",
+     "req": "required"
+    },
+    {
+     "zh": "非資訊科系：2 年經驗或 360 小時訓練",
+     "en": "Non-IT majors: 2 years or 360 training hours",
+     "req": "required"
+    }
+   ],
+   "tags": [
+    "systems",
+    "sql",
+    "english"
+   ],
+   "url": "https://calcfec.china-airlines.com/RCW/Info/JobDetail.aspx?rsid=88e17887-f7ca-45e6-9f76-4ac1ab20eb1b",
+   "employer": "2610",
+   "location": {
+    "zh": "桃園市或公司指定地點",
+    "en": "Taoyuan or a company-assigned site"
+   }
+  },
+  {
+   "department": null,
+   "employment": "full-time",
+   "exp_min": 0,
+   "exp_max": null,
+   "exp_raw": {
+    "zh": "非資訊科系需 2 年以上相關經驗或 360 小時資訊訓練",
+    "en": "Non-IT majors need 2+ years of related experience or 360 hours of IT training"
+   },
+   "toeic_min": 600,
+   "posted": null,
+   "deadline": "2026-12-22",
+   "collected": "2026-12-15",
+   "verified": "2026-12-15",
+   "status": "open",
+   "reviewer": null,
+   "source_site": "china-airlines",
+   "id": "CI-08",
+   "title": "資訊助理工程師（應用程式開發類）",
+   "title_en": "Assistant IT Engineer (Application Development)",
+   "summary": {
+    "zh": "開發與維護系統、網頁與 App，使用 Python、C#.NET、VB.NET 或 R，並負責測試與除錯。",
+    "en": "Builds and maintains systems, web pages and apps in Python, C#.NET, VB.NET or R, including testing and debugging."
+   },
+   "family": "Engineer",
+   "degree": {
+    "zh": "大學以上，資工、資管相關尤佳",
+    "en": "Bachelor's or above; CS / MIS preferred"
+   },
+   "salary": {
+    "min": 44000,
+    "max": 45500,
+    "currency": "TWD",
+    "period": "month",
+    "negotiable": false,
+    "text": {
+     "zh": "NT$44,000～45,500／月",
+     "en": "NT$44,000–45,500 / month"
+    }
+   },
+   "skills": [
+    {
+     "zh": "TOEIC 600 分以上或同等英文能力",
+     "en": "TOEIC 600+ or equivalent English proof",
+     "req": "required"
+    },
+    {
+     "zh": "程式設計與系統開發",
+     "en": "Programming and system development",
+     "req": "required"
+    },
+    {
+     "zh": "Python、C#.NET、VB.NET、R",
+     "en": "Python, C#.NET, VB.NET, R",
+     "req": "required"
+    },
+    {
+     "zh": "資料庫與網頁程式開發",
+     "en": "Database and web development",
+     "req": "required"
+    },
+    {
+     "zh": "App 開發與維護",
+     "en": "App development",
+     "req": "required"
+    },
+    {
+     "zh": "系統測試及問題排除",
+     "en": "Testing and troubleshooting",
+     "req": "required"
+    },
+    {
+     "zh": "非資訊科系：2 年經驗或 360 小時訓練",
+     "en": "Non-IT majors: 2 years or 360 training hours",
+     "req": "required"
+    }
+   ],
+   "tags": [
+    "programming",
+    "sql",
+    "digital",
+    "english"
+   ],
+   "url": "https://calcfec.china-airlines.com/RCW/Info/JobDetail.aspx?rsid=fd745c88-55b2-4c76-84a2-27f44a690290",
+   "employer": "2610",
+   "location": {
+    "zh": "桃園市或公司指定地點",
+    "en": "Taoyuan or a company-assigned site"
+   }
+  },
+  {
+   "department": null,
+   "employment": "contract",
+   "exp_min": null,
+   "exp_max": null,
+   "exp_raw": null,
+   "toeic_min": 600,
+   "posted": null,
+   "deadline": "2026-12-22",
+   "collected": "2026-12-15",
+   "verified": "2026-12-15",
+   "status": "open",
+   "reviewer": null,
+   "source_site": "china-airlines",
+   "id": "CI-09",
+   "title": "定期契約護理員",
+   "title_en": "Fixed-term Occupational Health Nurse",
+   "summary": {
+    "zh": "提供員工健康評估、緊急傷病處置與衛生教育；與 PM／PjM 無直接關係，列入是為了呈現完整的蒐集結果。",
+    "en": "Provides staff health checks, first aid and health education. Not a PM/PjM role; kept so the collection is shown in full."
+   },
+   "family": "Adjacent",
+   "degree": {
+    "zh": "大學以上",
+    "en": "Bachelor's or above"
+   },
+   "salary": {
+    "min": 40000,
+    "max": 42000,
+    "currency": "TWD",
+    "period": "month",
+    "negotiable": false,
+    "text": {
+     "zh": "NT$40,000～42,000／月",
+     "en": "NT$40,000–42,000 / month"
+    }
+   },
+   "location": {
+    "zh": "台北市或公司指定地點",
+    "en": "Taipei or a company-assigned site"
+   },
+   "skills": [
+    {
+     "zh": "TOEIC 600 分以上或同等英文能力",
+     "en": "TOEIC 600+ or equivalent English proof",
+     "req": "required"
+    },
+    {
+     "zh": "護理師證書",
+     "en": "Registered nurse licence",
+     "req": "required"
+    },
+    {
+     "zh": "勞工健康服務護理訓練證書",
+     "en": "Occupational health nursing certificate",
+     "req": "required"
+    },
+    {
+     "zh": "緊急傷病處置及急救",
+     "en": "First aid and emergency care",
+     "req": "required"
+    },
+    {
+     "zh": "員工健康評估與管理",
+     "en": "Staff health assessment",
+     "req": "required"
+    },
+    {
+     "zh": "健康促進及衛生教育",
+     "en": "Health promotion and education",
+     "req": "required"
+    },
+    {
+     "zh": "職業安全衛生護理經驗",
+     "en": "Occupational safety and health nursing experience",
+     "req": "preferred"
+    }
+   ],
+   "tags": [
+    "english"
+   ],
+   "url": "https://calcfec.china-airlines.com/RCW/Info/JobDetail.aspx?rsid=b3d751fa-271d-4ac2-bc48-a971fb6c539a",
+   "employer": "2610"
+  },
+  {
+   "department": null,
+   "employment": "full-time",
+   "exp_min": 0,
+   "exp_max": null,
+   "exp_raw": {
+    "zh": "無經驗可",
+    "en": "No experience required"
+   },
+   "toeic_min": null,
+   "posted": null,
+   "deadline": null,
+   "collected": "2026-12-15",
+   "verified": "2026-12-15",
+   "status": "open",
+   "reviewer": null,
+   "source_site": "evaair",
+   "id": "BR-01",
+   "title": "應用系統開發工程師",
+   "title_en": "Application Systems Developer",
+   "summary": {
+    "zh": "開發網頁、電商網站與 iOS／Android App，並處理資料倉儲（ETL）、BI 與大數據分析及雲端架構。",
+    "en": "Builds web, e-commerce sites and iOS/Android apps, and works on data warehousing (ETL), BI, big data and cloud architecture."
+   },
+   "family": "Engineer",
+   "skills": [
+    {
+     "zh": ".NET C# 或 VB 網頁開發",
+     "en": ".NET C# or VB web development",
+     "req": "required"
+    },
+    {
+     "zh": "前端網頁開發",
+     "en": "Front-end web development",
+     "req": "required"
+    },
+    {
+     "zh": "電商網站架構與網頁製作",
+     "en": "E-commerce site architecture",
+     "req": "required"
+    },
+    {
+     "zh": "資料倉儲（ETL）",
+     "en": "Data warehousing (ETL)",
+     "req": "required"
+    },
+    {
+     "zh": "商業智慧分析（BI）",
+     "en": "Business intelligence (BI)",
+     "req": "required"
+    },
+    {
+     "zh": "大數據分析",
+     "en": "Big data analysis",
+     "req": "required"
+    },
+    {
+     "zh": "iOS 或 Android App 開發",
+     "en": "iOS or Android app development",
+     "req": "required"
+    },
+    {
+     "zh": "應用系統雲端架構設計",
+     "en": "Cloud application architecture",
+     "req": "required"
+    }
+   ],
+   "tags": [
+    "programming",
+    "data",
+    "digital",
+    "sql"
+   ],
+   "employer": "2618",
+   "location": {
+    "zh": "桃園南崁總公司（依公司分發）",
+    "en": "Nankan HQ, Taoyuan (placement assigned by the company)"
+   },
+   "degree": {
+    "zh": "大學以上，資訊相關科系",
+    "en": "Bachelor's or above in an IT-related field"
+   },
+   "salary": {
+    "min": 43000,
+    "max": null,
+    "currency": "TWD",
+    "period": "month",
+    "negotiable": false,
+    "text": {
+     "zh": "NT$43,000 起／月（2026 整體招募公告；具證照或經驗者另議）",
+     "en": "From NT$43,000 / month (EVA 2026 recruitment notice; negotiable with licences or experience)"
+    }
+   },
+   "url": "https://www.evaair.com/zh-tw/about-eva-air/careers/"
+  },
+  {
+   "department": null,
+   "employment": "full-time",
+   "exp_min": 0,
+   "exp_max": null,
+   "exp_raw": {
+    "zh": "無經驗可",
+    "en": "No experience required"
+   },
+   "toeic_min": null,
+   "posted": null,
+   "deadline": null,
+   "collected": "2026-12-15",
+   "verified": "2026-12-15",
+   "status": "open",
+   "reviewer": null,
+   "source_site": "evaair",
+   "id": "BR-02",
+   "title": "系統管理工程師",
+   "title_en": "Systems Administration Engineer",
+   "summary": {
+    "zh": "管理 Oracle、SQL、Hadoop 資料庫與 Windows／Linux 伺服器，並維運網路、防火牆與資安系統。",
+    "en": "Administers Oracle, SQL and Hadoop databases and Windows/Linux servers, and runs networks, firewalls and security systems."
+   },
+   "family": "Engineer",
+   "skills": [
+    {
+     "zh": "Oracle、SQL、Hadoop 資料庫管理",
+     "en": "Oracle, SQL, Hadoop database administration",
+     "req": "required"
+    },
+    {
+     "zh": "Windows／Red Hat Linux 伺服器維運",
+     "en": "Windows / Red Hat Linux servers",
+     "req": "required"
+    },
+    {
+     "zh": "VMware 與雲端管理",
+     "en": "VMware and cloud management",
+     "req": "required"
+    },
+    {
+     "zh": "Cisco／Juniper 網路維運",
+     "en": "Cisco / Juniper networking",
+     "req": "required"
+    },
+    {
+     "zh": "網路負載平衡",
+     "en": "Network load balancing",
+     "req": "required"
+    },
+    {
+     "zh": "防火牆管理",
+     "en": "Firewall management",
+     "req": "required"
+    },
+    {
+     "zh": "IPS／IDS 資安防護維運",
+     "en": "IPS / IDS security operations",
+     "req": "required"
+    }
+   ],
+   "tags": [
+    "systems",
+    "sql"
+   ],
+   "employer": "2618",
+   "location": {
+    "zh": "桃園南崁總公司（依公司分發）",
+    "en": "Nankan HQ, Taoyuan (placement assigned by the company)"
+   },
+   "degree": {
+    "zh": "大學以上，資訊相關科系",
+    "en": "Bachelor's or above in an IT-related field"
+   },
+   "salary": {
+    "min": 43000,
+    "max": null,
+    "currency": "TWD",
+    "period": "month",
+    "negotiable": false,
+    "text": {
+     "zh": "NT$43,000 起／月（2026 整體招募公告；具證照或經驗者另議）",
+     "en": "From NT$43,000 / month (EVA 2026 recruitment notice; negotiable with licences or experience)"
+    }
+   },
+   "url": "https://www.evaair.com/zh-tw/about-eva-air/careers/"
+  }
+ ],
+ "search_log": [
+  {
+   "date": "2026-12-15",
+   "where": "yes123",
+   "query": null,
+   "result": {
+    "zh": "3 筆",
+    "en": "3 postings"
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "where": "104",
+   "query": null,
+   "result": {
+    "zh": "2 筆",
+    "en": "2 postings"
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "where": "china-airlines.com",
+   "query": null,
+   "result": {
+    "zh": "9 筆",
+    "en": "9 postings"
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "where": "evaair.com",
+   "query": null,
+   "result": {
+    "zh": "2 筆",
+    "en": "2 postings"
+   }
+  }
+ ],
+ "template": {
+  "id": "J-001",
+  "employer": "2646",
+  "title": "(original title)",
+  "summary": {
+   "zh": "",
+   "en": ""
+  },
+  "family": "PM|PjM|Specialist|Engineer|Adjacent",
+  "department": "",
+  "location": "",
+  "employment": "full-time|intern|graduate",
+  "exp_min": 0,
+  "exp_max": 2,
+  "exp_raw": "",
+  "degree": {
+   "zh": "",
+   "en": ""
+  },
+  "skills": [],
+  "salary": null,
+  "posted": "YYYY-MM-DD",
+  "collected": "YYYY-MM-DD",
+  "verified": "YYYY-MM-DD",
+  "status": "open|unknown|closed",
+  "url": "https://...",
+  "reviewer": ""
+ }
+}
