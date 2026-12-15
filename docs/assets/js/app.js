@@ -624,6 +624,83 @@
   }
 
   /* ---------- 07 Jobs + checklist ---------- */
+  // Skill tags in jobs.json are hand-assigned from each posting's listed requirements. JOB_TAG_CL links a tag to
+  // the checklist items it gives evidence for, so the checklist can say how many collected postings ask for it.
+  const JOB_TAGS = ["pm", "agile", "tools", "product", "data", "excel", "sql", "programming", "systems", "digital", "commercial", "finance", "ops", "schedule", "risk", "communication", "english"];
+  const JOB_TAG_CL = { pm1: ["pm", "product"], pm2: ["pm", "schedule"], pm3: ["pm", "risk"], da1: ["excel", "data"], da2: ["sql"], dp1: ["product", "digital"], dp2: ["agile"], cm1: ["english", "communication"], fin1: ["finance"], fin2: ["finance", "commercial"], air3: ["ops", "commercial"] };
+  const jobSalary = (s) => {
+    if (!s) return null;
+    const lo = s.min, hi = s.max;
+    return { lo, hi, text: L(s.text) };
+  };
+  function jobCard(r) {
+    const sal = jobSalary(r.salary);
+    const req = (r.skills || []).filter((s) => s.req !== "preferred"), pref = (r.skills || []).filter((s) => s.req === "preferred");
+    const skillChip = (s) => el("li", { class: "skill" + (s.req === "preferred" ? " pref" : "") }, L(s));
+    const MAX = 5;
+    const skills = el("ul", { class: "skills", "aria-label": t("jobs.skills") }, req.slice(0, MAX).map(skillChip));
+    const rest = [...req.slice(MAX), ...pref];
+    let more = null;
+    if (rest.length) {
+      more = el("button", { type: "button", class: "linklike more", "aria-expanded": "false",
+        onclick: () => { skills.append(...rest.map(skillChip)); more.remove(); } }, t("jobs.more").replace("{n}", rest.length) + (pref.length ? " · " + t("jobs.prefcount").replace("{n}", pref.length) : ""));
+    }
+    const titleMain = state.lang === "en" && r.title_en ? r.title_en : r.title;
+    const titleAlt = state.lang === "en" && r.title_en ? r.title : null;
+    const meta = [
+      [t("jobs.location"), L(r.location)],
+      [t("jobs.degree"), L(r.degree)],
+      [t("jobs.exp"), r.exp_raw ? L(r.exp_raw) : null, t("jobs.exp.na")],
+      [t("jobs.english"), r.toeic_min ? "TOEIC " + r.toeic_min + "+" : null, t("jobs.english.na")],
+    ];
+    return el("article", { class: "job card", style: `--c:${color(r.employer)}`, "data-id": r.id },
+      el("div", { class: "job-top" },
+        el("span", { class: "job-co" }, el("span", { class: "dot", style: `background:${color(r.employer)}` }), coName(r.employer)),
+        el("span", { class: "job-fam fam-" + r.family.toLowerCase(), title: t("jobs.fam." + r.family) }, r.family),
+        el("span", { class: "job-id mono" }, r.id)),
+      el("h3", { class: "job-title" }, titleMain, titleAlt ? el("span", { class: "alt" }, titleAlt) : null),
+      r.department ? el("p", { class: "job-dept small muted" }, L(r.department)) : null,
+      el("p", { class: "job-sum" }, L(r.summary)),
+      el("div", { class: "job-pay" + (sal && sal.lo == null ? " neg" : "") },
+        el("span", { class: "lbl" }, t("jobs.salary")),
+        el("strong", {}, sal ? sal.text : t("jobs.nosalary"))),
+      el("dl", { class: "job-meta" }, meta.map(([k, v, why]) => el("div", {}, el("dt", {}, k), el("dd", {}, v == null ? naSpan(why) : v)))),
+      skills, more,
+      el("div", { class: "job-foot" },
+        el("span", { class: "st st-" + r.status }, t("jobs." + r.status)),
+        el("span", { class: "small muted" }, t("jobs.collected") + " " + r.collected + (r.deadline ? " · " + t("jobs.deadline") + " " + r.deadline : "")),
+        safeUrl(r.url) ? el("a", { href: r.url, target: "_blank", rel: "noopener noreferrer", class: "job-link" }, t("jobs.link") + (r.source_site ? " · " + r.source_site : ""), " ↗") : null));
+  }
+  // Pay ranges as horizontal bars on one shared NT$ axis, so the spread across airlines reads at a glance.
+  function payStrip(rows) {
+    const withPay = rows.filter((r) => r.salary && r.salary.min != null);
+    if (!withPay.length) return null;
+    const lo = 30000, hi = 48000, pct = (v) => ((v - lo) / (hi - lo)) * 100;
+    const sorted = withPay.slice().sort((a, b) => (b.salary.max || b.salary.min) - (a.salary.max || a.salary.min));
+    const ticks = [32000, 36000, 40000, 44000, 48000];
+    return el("div", { class: "card pay-card" },
+      el("h3", {}, t("jobs.pay.title")),
+      el("p", { class: "small muted" }, t("jobs.pay.note")),
+      el("ol", { class: "pay-list" }, sorted.map((r) => {
+        const a = r.salary.min, b = r.salary.max;
+        return el("li", { title: L(r.salary.text) },
+          el("span", { class: "who" }, el("span", { class: "dot", style: `background:${color(r.employer)}` }), el("span", { class: "nm" }, state.lang === "en" && r.title_en ? r.title_en : r.title)),
+          el("span", { class: "track" }, el("span", { class: "rng" + (b == null ? " open" : ""), style: `left:${pct(a)}%;width:${b == null ? Math.max(100 - pct(a), 2) : Math.max(pct(b) - pct(a), 1.2)}%;--c:${color(r.employer)}` })),
+          el("span", { class: "v mono" }, (a / 1000).toFixed(a % 1000 ? 1 : 0) + (b ? "–" + (b / 1000).toFixed(b % 1000 ? 1 : 0) : "+") + "k"));
+      }), el("li", { class: "axis", "aria-hidden": "true" }, el("span", { class: "who" }), el("span", { class: "track pay-axis mono" }, ticks.map((v) => el("span", { style: `left:${pct(v)}%` }, v / 1000 + "k"))), el("span", { class: "v" }))));
+  }
+  function skillStrip(rows) {
+    const counts = JOB_TAGS.map((tg) => [tg, rows.filter((r) => (r.tags || []).includes(tg)).length]).filter((x) => x[1]).sort((a, b) => b[1] - a[1]).slice(0, 10);
+    if (!counts.length) return null;
+    const max = counts[0][1];
+    return el("div", { class: "card tag-card" },
+      el("h3", {}, t("jobs.tags.title")),
+      el("p", { class: "small muted" }, t("jobs.tags.note").replace("{n}", rows.length)),
+      el("ul", { class: "tag-bars" }, counts.map(([tg, n]) => el("li", {},
+        el("span", { class: "nm" }, t("jtag." + tg)),
+        el("span", { class: "bar", style: `--w:${(n / max) * 100}%` }),
+        el("span", { class: "v mono" }, n)))));
+  }
   function renderJobs() {
     const root = $("#jobs"); root.replaceChildren();
     root.append(head("jobs"));
@@ -631,33 +708,50 @@
     const jobs = D.jobs.records || [];
     const f = state.jobFilters;
     const fam = ["PM", "PjM", "Specialist", "Engineer", "Adjacent"];
-    const ctl = el("div", { class: "controls" },
-      selectEl(t("jobs.employer"), [["", t("all")], ...ORDER.map((tk) => [tk, coName(tk)])], f.employer || "", (v) => { f.employer = v; renderTab("jobs"); }, "jf-emp"),
-      selectEl(t("jobs.family"), [["", t("all")], ...fam.map((x) => [x, x])], f.family || "", (v) => { f.family = v; renderTab("jobs"); }, "jf-fam"),
-      selectEl(t("jobs.exp"), [["", t("all")], ["0-2", "0–2"], ["0-3", "0–3"]], f.exp || "", (v) => { f.exp = v; renderTab("jobs"); }, "jf-exp"),
-      selectEl(t("jobs.status"), [["", t("all")], ["open", t("jobs.open")], ["unknown", t("jobs.unknown")]], f.status || "", (v) => { f.status = v; renderTab("jobs"); }, "jf-st"));
-    const q = el("input", { type: "search", id: "jf-q", value: f.q || "" });
-    q.addEventListener("change", () => { f.q = q.value; renderTab("jobs"); });
+    const match = (j, o) => (!o.employer || j.employer === o.employer) && (!o.family || j.family === o.family) && (!o.status || j.status === o.status)
+      && (!o.exp || (j.exp_min != null && j.exp_min <= parseInt(o.exp.split("-")[1], 10)))
+      && (!o.q || JSON.stringify(j).toLowerCase().includes(o.q.toLowerCase()));
+    // chips carry live counts: how many postings each choice would show given the other filters
+    const coChips = el("div", { class: "chips", role: "group", "aria-label": t("jobs.employer") });
+    const famChips = el("div", { class: "chips", role: "group", "aria-label": t("jobs.family") });
+    const chip = (key, v, label, dotColor, title) => el("button", { type: "button", class: "chip-btn", "data-v": v, "aria-pressed": "false", title: title || null,
+      onclick: () => { f[key] = v; draw(); } }, dotColor ? el("span", { class: "dot", style: `background:${dotColor}` }) : null, label, el("span", { class: "n mono" }));
+    coChips.append(chip("employer", "", t("all")), ...ORDER.map((tk) => chip("employer", tk, coName(tk), color(tk))));
+    famChips.append(chip("family", "", t("all")), ...fam.map((x) => chip("family", x, x, null, t("jobs.fam." + x))));
+    const ctl = el("div", { class: "controls filter-bar" },
+      el("div", { class: "field" }, el("span", {}, t("jobs.employer")), coChips),
+      el("div", { class: "field" }, el("span", {}, t("jobs.family")), famChips),
+      selectEl(t("jobs.exp"), [["", t("all")], ["0-0", t("jobs.exp.none")], ["0-2", "0–2"], ["0-3", "0–3"]], f.exp || "", (v) => { f.exp = v; draw(); }, "jf-exp"));
+    const q = el("input", { type: "search", id: "jf-q", value: f.q || "", placeholder: t("jobs.keyword.ph") });
+    let qt; q.addEventListener("input", () => { clearTimeout(qt); qt = setTimeout(() => { f.q = q.value.trim(); draw(); }, 160); });
     ctl.append(el("label", { class: "field", for: "jf-q" }, el("span", {}, t("jobs.keyword")), q));
     root.append(ctl);
-    const shown = jobs.filter((j) => (!f.employer || j.employer === f.employer) && (!f.family || j.family === f.family) && (!f.status || j.status === f.status)
-      && (!f.exp || (j.exp_min != null && j.exp_min <= parseInt(f.exp.split("-")[1], 10))) && (!f.q || JSON.stringify(j).toLowerCase().includes(f.q.toLowerCase())));
-    root.append(el("p", { class: "muted small" }, t("jobs.count").replace("{n}", shown.length).replace("{t}", jobs.length) + " · " + t("asof") + " " + (D.jobs.as_of || "—")));
-    if (!shown.length) {
-      root.append(el("div", { class: "empty" }, el("p", {}, t("jobs.empty")), el("p", { class: "small" }, t("jobs.searchlog")),
-        tableFor(D.jobs.search_log || [], [{ h: t("date"), get: (r) => r.date }, { h: t("jobs.where"), get: (r) => r.where }, { h: t("jobs.query"), get: (r) => r.query }, { h: t("jobs.result"), get: (r) => L(r.result) }])));
-    } else {
-      root.append(el("div", { class: "card" }, tableFor(shown, [
-        { h: t("jobs.title"), get: (r) => [r.title, el("div", { class: "small muted" }, L(r.summary))] },
-        { h: t("jobs.employer"), get: (r) => coName(r.employer) },
-        { h: t("jobs.family"), get: (r) => r.family },
-        { h: t("jobs.exp"), get: (r) => r.exp_raw || null },
-        { h: t("jobs.degree"), get: (r) => L(r.degree) },
-        { h: t("jobs.salary"), get: (r) => L(r.salary) || t("jobs.nosalary") },
-        { h: t("jobs.status"), get: (r) => t("jobs." + r.status) + " · " + r.verified },
-        { h: t("sources"), get: (r) => (safeUrl(r.url) ? el("a", { href: r.url, target: "_blank", rel: "noopener noreferrer" }, t("jobs.link")) : null) },
-      ])));
-    }
+    const count = el("p", { class: "muted small", "aria-live": "polite" });
+    const insights = el("div", { class: "grid g2 job-insights" });
+    const list = el("div", { class: "job-grid" });
+    root.append(count, insights, list);
+    const draw = () => {
+      coChips.querySelectorAll("button").forEach((b) => { const n = jobs.filter((j) => match(j, { ...f, employer: b.dataset.v })).length; b.setAttribute("aria-pressed", String(b.dataset.v === (f.employer || ""))); b.querySelector(".n").textContent = n; });
+      famChips.querySelectorAll("button").forEach((b) => { const n = jobs.filter((j) => match(j, { ...f, family: b.dataset.v })).length; b.setAttribute("aria-pressed", String(b.dataset.v === (f.family || ""))); b.querySelector(".n").textContent = n; b.disabled = !n && b.dataset.v !== (f.family || ""); });
+      // focal airline first, then the peers in the site's usual order
+      const shown = jobs.filter((j) => match(j, f)).sort((a, b) => ORDER.indexOf(a.employer) - ORDER.indexOf(b.employer));
+      count.textContent = t("jobs.count").replace("{n}", shown.length).replace("{t}", jobs.length) + " · " + t("jobs.asof") + " " + (D.jobs.as_of || "—");
+      if (!shown.length) {
+        list.replaceChildren(el("div", { class: "empty" }, el("p", {}, jobs.length ? t("jobs.nomatch") : t("jobs.empty")),
+          jobs.length ? el("button", { type: "button", class: "btn", onclick: () => { for (const k of Object.keys(f)) delete f[k]; renderTab("jobs"); } }, t("jobs.clear")) : null));
+      } else list.replaceChildren(...shown.map(jobCard));
+      insights.replaceChildren(...[skillStrip(shown), payStrip(shown)].filter(Boolean));
+    };
+    draw();
+
+    // how the list was collected: method, caveats and the search log, always visible for traceability
+    const col = D.jobs.collection;
+    root.append(el("details", { class: "card job-notes" },
+      el("summary", {}, t("jobs.notes")),
+      col ? el("p", { class: "small" }, L(col.method)) : null,
+      col && col.caveats ? el("ul", { class: "small" }, col.caveats.map((c) => el("li", {}, L(c)))) : null,
+      el("p", { class: "small muted" }, t("jobs.searchlog")),
+      tableFor(D.jobs.search_log || [], [{ h: t("date"), get: (r) => r.date }, { h: t("jobs.where"), get: (r) => r.where }, { h: t("jobs.query"), get: (r) => r.query, why: () => t("jobs.query.na") }, { h: t("jobs.result"), get: (r) => L(r.result) }])));
 
     // checklist
     root.append(el("h2", {}, t("cl.title")));
@@ -674,7 +768,10 @@
         const id = "cl-" + it.id;
         const cb = el("input", { type: "checkbox", id, checked: done.has(it.id) });
         cb.addEventListener("change", () => { cb.checked ? done.add(it.id) : done.delete(it.id); store.set("checklist", [...done]); upd(); });
-        return el("div", { class: "cl-item" }, cb, el("label", { for: id }, L(it.label), el("div", { class: "small muted" }, t("cl.practice") + "：" + L(it.practice))), el("span", { class: "prio" }, t("prio." + it.priority)));
+        const tags = JOB_TAG_CL[it.id] || [];
+        const ev = tags.length ? (D.jobs.records || []).filter((j) => (j.tags || []).some((tg) => tags.includes(tg))).length : 0;
+        return el("div", { class: "cl-item" }, cb, el("label", { for: id }, L(it.label), el("div", { class: "small muted" }, t("cl.practice") + "：" + L(it.practice)),
+          ev ? el("div", { class: "cl-ev small", title: t("cl.ev.tip") }, t("cl.ev").replace("{n}", ev)) : null), el("span", { class: "prio" }, t("prio." + it.priority)));
       })));
     }
     root.append(wrap); upd();
