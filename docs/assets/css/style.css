@@ -633,3 +633,12 @@ kbd { font-family: var(--mono); font-size: .75em; min-width: 1.7em; display: inl
   .pay-list .who { grid-area: who; } .pay-list .v { grid-area: v; } .pay-list .track { grid-area: track; }
   .pay-list li.axis .who, .pay-list li.axis .v { display: none; }
 }
+
+/* Team roster (01 overview) */
+.team-grid { grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.card.member h3 { margin: 0 0 var(--s1); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .5em; }
+.card.member .alt-name { font-family: var(--mono); font-size: .75rem; font-weight: 400; color: var(--ink-3); letter-spacing: .02em; }
+.card.member .tasks { margin: var(--s2) 0 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: .8125rem; color: var(--ink-2); }
+.card.member .tasks li { position: relative; padding-left: 1em; }
+.card.member .tasks li::before { content: ""; position: absolute; left: 0; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: var(--ink-3); }
+.card.member.instructor { border-style: dashed; }

@@ -1,1 +1,211 @@
-{"members":[{"zh":"","en":"","dept":"","year":"","role":null},{"zh":"","en":"","dept":"","year":"","role":null},{"zh":"","en":"","dept":"","year":"","role":null}]}
+{
+ "group": "G2",
+ "members": [
+  {
+   "zh": "柳心詠",
+   "en": "Christina Liu",
+   "dept": {
+    "zh": "國際文教與比較教育學系",
+    "en": "Intl. & Comparative Education"
+   },
+   "year": {
+    "zh": "三年級",
+    "en": "Year 3"
+   },
+   "tasks": [
+    {
+     "zh": "發起小組討論",
+     "en": "Kicked off group discussions"
+    },
+    {
+     "zh": "統整組員想法設計 AI Prompt",
+     "en": "Synthesized the team's ideas into AI prompts"
+    },
+    {
+     "zh": "PRD 製作",
+     "en": "Wrote the PRD"
+    },
+    {
+     "zh": "統整職缺",
+     "en": "Compiled job postings"
+    }
+   ]
+  },
+  {
+   "zh": "邱婕榕",
+   "en": "Janet Chiu",
+   "dept": {
+    "zh": "護理學系",
+    "en": "Nursing"
+   },
+   "year": {
+    "zh": "一年級",
+    "en": "Year 1"
+   },
+   "tasks": [
+    {
+     "zh": "參與小組討論",
+     "en": "Took part in group discussions"
+    },
+    {
+     "zh": "搜尋相關資料",
+     "en": "Researched background material"
+    },
+    {
+     "zh": "統整職缺",
+     "en": "Compiled job postings"
+    },
+    {
+     "zh": "提出想法建議",
+     "en": "Proposed ideas and suggestions"
+    }
+   ]
+  },
+  {
+   "zh": "謝旻恩",
+   "en": "Ann Hsieh",
+   "dept": {
+    "zh": "護理學系",
+    "en": "Nursing"
+   },
+   "year": {
+    "zh": "一年級",
+    "en": "Year 1"
+   },
+   "tasks": [
+    {
+     "zh": "參與小組討論",
+     "en": "Took part in group discussions"
+    },
+    {
+     "zh": "提供想法與建議",
+     "en": "Contributed ideas and suggestions"
+    },
+    {
+     "zh": "協助確認成果",
+     "en": "Helped review the deliverables"
+    },
+    {
+     "zh": "搜尋相關職缺資料",
+     "en": "Searched for job posting data"
+    }
+   ]
+  },
+  {
+   "zh": "王雋瑋",
+   "en": "Will Wang",
+   "dept": {
+    "zh": "國際企業學系",
+    "en": "International Business"
+   },
+   "year": {
+    "zh": "二年級",
+    "en": "Year 2"
+   },
+   "tasks": [
+    {
+     "zh": "參與小組討論",
+     "en": "Took part in group discussions"
+    },
+    {
+     "zh": "提供想法與建議",
+     "en": "Contributed ideas and suggestions"
+    },
+    {
+     "zh": "協助確認成果",
+     "en": "Helped review the deliverables"
+    },
+    {
+     "zh": "搜尋相關資料來源",
+     "en": "Searched for data sources"
+    }
+   ]
+  },
+  {
+   "zh": "劉炤偉",
+   "en": "Ben Liu",
+   "dept": {
+    "zh": "歷史學系",
+    "en": "History"
+   },
+   "year": {
+    "zh": "一年級",
+    "en": "Year 1"
+   },
+   "tasks": [
+    {
+     "zh": "參與小組討論",
+     "en": "Took part in group discussions"
+    },
+    {
+     "zh": "提供想法與建議",
+     "en": "Contributed ideas and suggestions"
+    },
+    {
+     "zh": "協助確認成果",
+     "en": "Helped review the deliverables"
+    },
+    {
+     "zh": "搜尋相關資料來源",
+     "en": "Searched for data sources"
+    }
+   ]
+  },
+  {
+   "zh": "許喬媗",
+   "en": "Layla Hsu",
+   "dept": {
+    "zh": "應用化學系",
+    "en": "Applied Chemistry"
+   },
+   "year": {
+    "zh": "一年級",
+    "en": "Year 1"
+   },
+   "tasks": [
+    {
+     "zh": "參與小組討論",
+     "en": "Took part in group discussions"
+    },
+    {
+     "zh": "搜尋相關資料",
+     "en": "Researched background material"
+    },
+    {
+     "zh": "查找職缺例子",
+     "en": "Found example job postings"
+    },
+    {
+     "zh": "提出想法建議",
+     "en": "Proposed ideas and suggestions"
+    }
+   ]
+  },
+  {
+   "zh": "張承恩",
+   "en": "Noah Chang",
+   "dept": {
+    "zh": "國際企業學系",
+    "en": "International Business"
+   },
+   "year": {
+    "zh": "一年級",
+    "en": "Year 1"
+   },
+   "tasks": [
+    {
+     "zh": "所有網站製作及設計",
+     "en": "Built and designed the entire website"
+    },
+    {
+     "zh": "程式部分支援",
+     "en": "Programming support"
+    },
+    {
+     "zh": "參與討論",
+     "en": "Took part in discussions"
+    }
+   ]
+  }
+ ]
+}
