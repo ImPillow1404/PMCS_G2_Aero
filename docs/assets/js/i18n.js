@@ -243,3 +243,23 @@ window.I18N = {
     "narr.methodology": "This page explains our data sources, metric definitions, data coverage, known gaps, the human review record, how we used AI, and our learning journey.",
   },
 };
+
+/* Strings for the interactive pieces added in the polish pass (head-to-head, scrubber, filters, shortcuts, term popovers). */
+Object.assign(window.I18N.zh, {
+  "dec.normalise": "調整為 100%", "dec.breakdown": "各構面分數（0–100）",
+  "h2h.title": "雙機對照", "h2h.left": "左側航空公司", "h2h.right": "右側航空公司", "h2h.swap": "交換", "h2h.neutral": "中性", "h2h.wins": "勝出指標",
+  "h2h.note": "任選兩家逐項比較。長條以兩家中較大的值為滿格，亮起的一側在該指標表現較好（負債比率越低越好）；標示「中性」的指標（機隊規模、機齡）不分勝負。季度資料為 {q}，年度資料為 {y}。",
+  "chart.scrub": "選擇比較期間", "chart.play": "播放", "chart.pause": "暫停",
+  "st.none": "沒有符合條件的事件。",
+  "keys.title": "鍵盤快捷鍵", "keys.next": "下降至下一層", "keys.prev": "回到上一層", "keys.glossary": "開啟名詞解釋", "keys.theme": "切換日航／夜航", "keys.lang": "切換中文／English", "keys.help": "顯示這份說明", "keys.top": "回到深空（頁首）",
+  "term.more": "在名詞解釋中查看", "foot.keys": "按 ? 查看鍵盤快捷鍵",
+});
+Object.assign(window.I18N.en, {
+  "dec.normalise": "Rescale to 100%", "dec.breakdown": "Dimension scores (0–100)",
+  "h2h.title": "Head-to-head", "h2h.left": "Left airline", "h2h.right": "Right airline", "h2h.swap": "Swap", "h2h.neutral": "neutral", "h2h.wins": "metrics won",
+  "h2h.note": "Pick any two airlines and compare them line by line. Each bar is scaled to the larger of the two values; the lit side is better on that metric (a lower debt ratio is better). Metrics marked neutral (fleet size, fleet age) have no winner. Quarterly data: {q}; annual data: {y}.",
+  "chart.scrub": "Choose the comparison period", "chart.play": "Play", "chart.pause": "Pause",
+  "st.none": "No events match these filters.",
+  "keys.title": "Keyboard shortcuts", "keys.next": "Descend to the next layer", "keys.prev": "Climb to the previous layer", "keys.glossary": "Open the glossary", "keys.theme": "Switch day / night", "keys.lang": "Switch 中文 / English", "keys.help": "Show this help", "keys.top": "Back to deep space (top)",
+  "term.more": "Open in glossary", "foot.keys": "Press ? for keyboard shortcuts",
+});
