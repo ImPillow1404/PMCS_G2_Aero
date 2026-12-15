@@ -345,7 +345,7 @@
     root.append(el("h2", {}, t("ov.team")));
     root.append(el("div", { class: "grid g3" },
       el("div", { class: "card" }, el("h3", {}, t("ov.instructor")), el("p", {}, "駱世民 教授 · Prof. Shihmin Lo"), el("p", { class: "small muted" }, t("ov.course"))),
-      ...D.team.members.map((m) => el("div", { class: "card" }, el("h3", {}, (m.zh || t("ov.tbd")) + (m.en ? " · " + m.en : "")), m.dept || m.year ? el("p", { class: "small muted" }, [m.dept, m.year].filter(Boolean).join(" · ")) : null, m.role ? el("p", {}, L(m.role)) : null))));
+      ...D.team.members.map((m) => el("div", { class: "card" + (m.zh ? "" : " tbd") }, el("h3", {}, (m.zh || t("ov.tbd")) + (m.en ? " · " + m.en : "")), m.dept || m.year ? el("p", { class: "small muted" }, [m.dept, m.year].filter(Boolean).join(" · ")) : null, m.role ? el("p", {}, L(m.role)) : null))));
   }
 
   /* ---------- 02 Dashboard ---------- */
@@ -362,7 +362,7 @@
     metricSel.addEventListener("change", () => { state.metric = metricSel.value; renderTab("dashboard"); });
     const allQ = quarterRange("2020Q1", D.lastQ);
     const ctl = el("div", { class: "controls" },
-      companyChecks(renderDashboard, { prefix: "d" }),
+      companyChecks(() => renderTab("dashboard"), { prefix: "d" }),
       el("label", { class: "field", for: "sel-metric" }, el("span", {}, t("ctl.metric")), metricSel),
       selectEl(t("ctl.freq"), [["Q", t("freq.Q")], ["TTM", t("freq.TTM")], ["A", t("freq.A")]], state.freq, (v) => { state.freq = v; renderTab("dashboard"); }, "sel-freq"),
       state.freq !== "A" ? selectEl(t("ctl.start"), allQ.map((p) => [p, p]), state.start, (v) => { state.start = v; if (qIndex(v) > qIndex(state.end)) state.end = v; renderTab("dashboard"); }, "sel-start") : null,
@@ -398,25 +398,60 @@
     const tbl = tableFor(rows, [{ h: t("period"), get: (r) => r.p }, ...state.companies.map((tk) => ({ h: coName(tk), num: true, get: (r) => fmt(r.vals[tk].v, m.unit === "%" ? "%" : ""), why: (r) => r.vals[tk].why }))]);
     tbl.hidden = true; lineCard.append(tbl);
 
-    // latest comparable period
+    // latest comparable period; a scrubber (with play) walks the comparison through every period in the range
     const lastP = [...periods].reverse().find((p) => state.companies.some((tk) => rows.find((r) => r.p === p).vals[tk].v != null)) || periods[periods.length - 1];
-    const lastRow = rows.find((r) => r.p === lastP);
+    let pi = periods.indexOf(lastP);
+    const barTitle = el("h3", {});
+    const barTable = el("div");
+    const scrub = el("input", { type: "range", min: 0, max: periods.length - 1, step: 1, value: pi, id: "bar-scrub", "aria-label": t("chart.scrub") });
+    const scrubOut = el("output", { for: "bar-scrub", class: "mono" });
+    const playBtn = el("button", { class: "btn play", type: "button", "aria-pressed": "false" });
     const barCard = el("div", { class: "card chart-card" },
-      el("div", { class: "chart-head" }, el("h3", {}, t("chart.compare") + " · " + lastP)),
+      el("div", { class: "chart-head" }, barTitle),
       el("div", { class: "chart-box" }, el("canvas", { id: "c-bar", role: "img", "aria-label": t("chart.compare") })),
-      tableFor(state.companies.map((tk) => ({ tk, ...lastRow.vals[tk] })), [
-        { h: t("company"), get: (r) => coName(r.tk) },
-        { h: t("m." + m.id) + " (" + m.unit + ")", num: true, get: (r) => fmt(r.v, m.unit === "%" ? "%" : ""), why: (r) => r.why },
-        { h: t("sources"), get: (r) => (m.src ? sourceLinks([m.src]) : null), why: () => t("gap.source_pending") }]));
+      el("div", { class: "scrubber" }, playBtn, scrub, scrubOut),
+      barTable);
     root.append(el("div", { class: "grid g2" }, lineCard, barCard));
 
     destroy("line"); destroy("bar");
-    charts.line = new Chart($("#c-line"), { type: "line", data: { labels: periods, datasets }, options: baseOpts(m.unit) });
+    // the line chart marks the period the comparison card is showing
+    const periodMark = { id: "periodMark", afterDatasetsDraw(c) {
+      if (c.$pi == null) return; const x = c.scales.x.getPixelForValue(c.$pi), { top, bottom } = c.chartArea, g = c.ctx;
+      g.save(); g.strokeStyle = cssVar("--beacon"); g.lineWidth = 1.5; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(x, top); g.lineTo(x, bottom); g.stroke(); g.restore();
+    } };
+    charts.line = new Chart($("#c-line"), { type: "line", data: { labels: periods, datasets }, options: baseOpts(m.unit), plugins: [periodMark] });
     charts.bar = new Chart($("#c-bar"), {
       type: "bar",
-      data: { labels: state.companies.map(coName), datasets: [{ label: t("m." + m.id), data: state.companies.map((tk) => lastRow.vals[tk].v), backgroundColor: state.companies.map(color), borderRadius: 4, maxBarThickness: 56 }] },
+      data: { labels: state.companies.map(coName), datasets: [{ label: t("m." + m.id), data: state.companies.map((tk) => rows[pi].vals[tk].v), backgroundColor: state.companies.map(color), borderRadius: 4, maxBarThickness: 56 }] },
       options: baseOpts(m.unit, { plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => (c.raw == null ? t("na") : fmt(c.raw, m.unit === "%" ? "%" : "") + " " + (m.unit === "%" ? "" : m.unit)) } } }, interaction: { mode: "nearest", intersect: true } }),
     });
+    // fix the value axis across the whole range so bars visibly grow and shrink while scrubbing
+    const allVals = rows.flatMap((r) => state.companies.map((tk) => r.vals[tk].v)).filter((v) => v != null);
+    if (allVals.length) { charts.bar.options.scales.y.suggestedMin = Math.min(0, ...allVals); charts.bar.options.scales.y.suggestedMax = Math.max(0, ...allVals); }
+    const showP = (i, animate) => {
+      pi = i; const row = rows[i];
+      barTitle.textContent = t("chart.compare") + " · " + row.p;
+      scrub.value = i; scrubOut.textContent = row.p; scrub.style.setProperty("--fill", (periods.length > 1 ? (i / (periods.length - 1)) * 100 : 100) + "%");
+      charts.bar.data.datasets[0].data = state.companies.map((tk) => row.vals[tk].v);
+      charts.bar.update(animate ? undefined : "none");
+      charts.line.$pi = i; charts.line.draw();
+      barTable.replaceChildren(tableFor(state.companies.map((tk) => ({ tk, ...row.vals[tk] })), [
+        { h: t("company"), get: (r) => coName(r.tk) },
+        { h: t("m." + m.id) + " (" + m.unit + ")", num: true, get: (r) => fmt(r.v, m.unit === "%" ? "%" : ""), why: (r) => r.why },
+        { h: t("sources"), get: () => (m.src ? sourceLinks([m.src]) : null), why: () => t("gap.source_pending") }]));
+    };
+    let timer = 0;
+    const setPlay = (on) => {
+      clearInterval(timer); timer = 0;
+      playBtn.setAttribute("aria-pressed", String(on)); playBtn.replaceChildren(icon(on ? "pause" : "play"), el("span", { class: "label" }, t(on ? "chart.pause" : "chart.play")));
+      if (!on) return;
+      if (pi >= periods.length - 1) showP(0, true);
+      timer = setInterval(() => { if (!document.body.contains(scrub)) return setPlay(false); if (pi >= periods.length - 1) return setPlay(false); showP(pi + 1, true); }, 650);
+    };
+    playBtn.addEventListener("click", () => setPlay(!timer));
+    scrub.addEventListener("input", () => { setPlay(false); showP(+scrub.value, true); });
+    setPlay(false); showP(pi, false);
+    if (periods.length < 2) playBtn.disabled = true;
 
     // full financial detail table for latest quarter
     root.append(el("h2", {}, t("dash.detail") + " · " + latestQ()));
@@ -497,9 +532,59 @@
         scales: { x: { title: { display: true, text: "ASK (bn seat-km, TTM)", color: cssVar("--ink-2") }, ticks: { color: cssVar("--ink-2") }, grid: { color: cssVar("--line") } }, y: { title: { display: true, text: t("m.load_factor") + " (%)", color: cssVar("--ink-2") }, ticks: { color: cssVar("--ink-2") }, grid: { color: cssVar("--line") } } } }),
     });
 
+    root.append(el("h2", {}, t("h2h.title")));
+    root.append(headToHead());
+
     root.append(el("h2", {}, t("comp.sw")));
     root.append(el("div", { class: "grid g4" }, ORDER.map((tk) => { const s = (a.strengths_weaknesses || {})[tk] || { s: [], w: [] }; return el("div", { class: "card co-card", style: `--c:${color(tk)}` },
       el("h3", {}, coName(tk)), el("p", { class: "small", style: "font-weight:600;margin:0" }, t("comp.s")), ...s.s.map(claimEl), el("p", { class: "small", style: "font-weight:600;margin:8px 0 0" }, t("comp.w")), ...s.w.map(claimEl)); })));
+  }
+
+  // Head-to-head: pick any two airlines and compare them metric by metric on mirrored bars.
+  // Each bar is scaled to the larger of the two values; the better side (by the metric's own direction) is lit.
+  const H2H = [["revenue", "TTM"], ["operating_margin", "TTM"], ["roe", "TTM"], ["debt_ratio", "Q"], ["cfo_margin", "TTM"],
+    ["passengers", "TTM"], ["load_factor", "TTM"], ["on_time", "A"], ["intl_share", "A"], ["aircraft", "A"], ["avg_age", "A"]];
+  function headToHead() {
+    const q = latestQ(), yr = "2025";
+    if (!state.h2h) state.h2h = ["2646", "2618"];
+    const card = el("div", { class: "card h2h" });
+    const pick = (side) => {
+      const s = el("select", { id: "h2h-" + side, "aria-label": t(side === 0 ? "h2h.left" : "h2h.right") });
+      for (const tk of ORDER) s.append(el("option", { value: tk, selected: state.h2h[side] === tk }, coName(tk)));
+      s.addEventListener("change", () => { const o = 1 - side; if (s.value === state.h2h[o]) state.h2h[o] = state.h2h[side]; state.h2h[side] = s.value; draw(true); });
+      return s;
+    };
+    const selA = pick(0), selB = pick(1);
+    const swap = el("button", { class: "btn swap", type: "button", "aria-label": t("h2h.swap"), title: t("h2h.swap"), onclick: () => { state.h2h.reverse(); draw(true); } }, icon("swap"), el("span", { class: "label" }, t("h2h.swap")));
+    const body = el("div", { class: "h2h-body" });
+    const score = el("p", { class: "h2h-score" });
+    card.append(el("div", { class: "h2h-head" }, el("div", { class: "side a" }, selA), swap, el("div", { class: "side b" }, selB)), score, body,
+      el("p", { class: "chart-note" }, t("h2h.note").replace("{q}", q).replace("{y}", yr)));
+    function draw(anim) {
+      const [A, B] = state.h2h; selA.value = A; selB.value = B;
+      card.style.setProperty("--ca", color(A)); card.style.setProperty("--cb", color(B));
+      let wa = 0, wb = 0;
+      const rows = H2H.map(([mid, freq]) => {
+        const m = metric(mid), per = freq === "A" ? yr : q;
+        const va = value(A, m, freq, per).v, vb = value(B, m, freq, per).v;
+        const mx = Math.max(Math.abs(va || 0), Math.abs(vb || 0)) || 1;
+        let win = 0;
+        if (m.better && va != null && vb != null && va !== vb) win = (m.better === "high" ? va > vb : va < vb) ? -1 : 1;
+        if (win < 0) wa++; else if (win > 0) wb++;
+        const unit = m.unit === "%" ? "%" : "";
+        const num = (v) => (v == null ? naSpan(t("gap.missing_input")) : fmt(v, unit, m.unit === "%" ? 1 : undefined));
+        const bar = (v, side) => el("span", { class: "h2h-bar " + side + (v != null && v < 0 ? " neg" : "") }, el("i", { style: `transform:scaleX(${v == null ? 0 : Math.max(0.015, Math.abs(v) / mx)})` }));
+        return el("div", { class: "h2h-row" + (win < 0 ? " win-a" : win > 0 ? " win-b" : "") },
+          el("span", { class: "v a mono" }, num(va)), bar(va, "a"),
+          el("span", { class: "lbl" }, t("m." + mid), el("small", {}, (freq === "TTM" ? "TTM " + q : freq === "Q" ? q : yr) + (m.unit && m.unit !== "%" ? " · " + m.unit : "") + (m.better ? "" : " · " + t("h2h.neutral")))),
+          bar(vb, "b"), el("span", { class: "v b mono" }, num(vb)));
+      });
+      body.replaceChildren(...rows);
+      score.replaceChildren(el("span", { class: "a" }, el("b", {}, String(wa)), " ", coName(A)), el("span", { class: "vs" }, t("h2h.wins")), el("span", { class: "b" }, coName(B), " ", el("b", {}, String(wb))));
+      if (anim && !reduceMotion) body.querySelectorAll(".h2h-bar i").forEach((n, i) => n.animate([{ transform: "scaleX(0)" }, { transform: n.style.transform }], { duration: 420, delay: Math.floor(i / 2) * 25, easing: "cubic-bezier(.23, 1, .32, 1)", fill: "backwards" }));
+    }
+    draw(false);
+    return card;
   }
 
   /* ---------- 06 Strategy ---------- */
@@ -510,16 +595,29 @@
     const cats = [...new Set(ev.map((e) => e.category))];
     let fCo = "all", fCat = "all";
     const list = el("ol", { class: "timeline" });
-    const draw = () => {
-      list.replaceChildren(...ev.filter((e) => (fCo === "all" || e.company === fCo) && (fCat === "all" || e.category === fCat)).map((e) => el("li", { style: `--c:${color(e.company)}` },
+    const match = (e, co, cat) => (co === "all" || e.company === co) && (cat === "all" || e.category === cat);
+    // filter chips with live counts: each chip says how many events it would show given the other filter
+    const coChips = el("div", { class: "chips", role: "group", "aria-label": t("company") });
+    const catChips = el("div", { class: "chips", role: "group", "aria-label": t("st.category") });
+    const chip = (group, v, label, dotColor) => el("button", { type: "button", class: "chip-btn", "data-v": v, "aria-pressed": "false",
+      onclick: () => { if (group === "co") fCo = v; else fCat = v; draw(true); } }, dotColor ? el("span", { class: "dot", style: `background:${dotColor}` }) : null, label, el("span", { class: "n mono" }));
+    coChips.append(chip("co", "all", t("all")), ...ORDER.map((tk) => chip("co", tk, coName(tk), color(tk))));
+    catChips.append(chip("cat", "all", t("all")), ...cats.map((c) => chip("cat", c, t("scat." + c))));
+    const draw = (anim) => {
+      coChips.querySelectorAll("button").forEach((b) => { const n = ev.filter((e) => match(e, b.dataset.v, fCat)).length; b.setAttribute("aria-pressed", String(b.dataset.v === fCo)); b.querySelector(".n").textContent = n; b.disabled = !n && b.dataset.v !== fCo; });
+      catChips.querySelectorAll("button").forEach((b) => { const n = ev.filter((e) => match(e, fCo, b.dataset.v)).length; b.setAttribute("aria-pressed", String(b.dataset.v === fCat)); b.querySelector(".n").textContent = n; b.disabled = !n && b.dataset.v !== fCat; });
+      const shown = ev.filter((e) => match(e, fCo, fCat));
+      list.replaceChildren(...shown.map((e) => el("li", { style: `--c:${color(e.company)}` },
         el("div", { class: "when" }, e.date + " · " + coName(e.company) + " · ", el("span", { class: "status" }, t("status." + e.status)), " · " + t("scat." + e.category)),
         el("p", { style: "margin:4px 0" }, L(e)), e.impact ? el("p", { class: "small muted", style: "margin:0" }, tagEl("ai_inference"), " ", L(e.impact)) : null,
         el("div", { class: "srcs small" }, tagEl(e.tag || "document_fact"), " ", sourceLinks(e.sources)))));
+      if (!shown.length) list.append(el("li", { class: "muted" }, t("st.none")));
+      if (anim && !reduceMotion) [...list.children].slice(0, 8).forEach((li, i) => li.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 260, delay: i * 40, easing: "cubic-bezier(.23, 1, .32, 1)", fill: "backwards" }));
     };
-    root.append(el("div", { class: "controls" },
-      selectEl(t("company"), [["all", t("all")], ...ORDER.map((tk) => [tk, coName(tk)])], "all", (v) => { fCo = v; draw(); }, "st-co"),
-      selectEl(t("st.category"), [["all", t("all")], ...cats.map((c) => [c, t("scat." + c)])], "all", (v) => { fCat = v; draw(); }, "st-cat")));
-    draw();
+    root.append(el("div", { class: "controls filter-bar" },
+      el("div", { class: "field" }, el("span", {}, t("company")), coChips),
+      el("div", { class: "field" }, el("span", {}, t("st.category")), catChips)));
+    draw(false);
     root.append(el("div", { class: "grid g2" }, el("div", { class: "card" }, list),
       el("div", { class: "card" }, el("h3", {}, t("st.matrix")), tableFor((D.analysis.strategy_matrix || []), [
         { h: t("st.dimension"), get: (r) => L(r.name) }, ...ORDER.map((tk) => ({ h: coName(tk), get: (r) => L(r[tk]) }))]), el("p", { class: "chart-note" }, tagEl("ai_inference"), " ", t("st.matrix.note")))));
@@ -609,64 +707,109 @@
     lcc.addEventListener("change", () => { state.includeLcc = lcc.checked; renderTab("decision"); });
     const prx = el("input", { type: "checkbox", id: "dec-proxy", checked: state.includeProxy });
     prx.addEventListener("change", () => { state.includeProxy = prx.checked; renderTab("decision"); });
+    // scenario presets as a segmented control: one tap applies a preset, a slider move switches to "custom"
+    const scen = el("div", { class: "seg", role: "radiogroup", "aria-label": t("dec.scenario") });
+    const paintScen = () => scen.querySelectorAll("button").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.v === state.scenario)));
+    for (const s of [...Object.keys(SCEN), "custom"]) {
+      scen.append(el("button", { type: "button", role: "radio", "data-v": s, disabled: s === "custom" ? true : null,
+        onclick: () => { state.scenario = s; Object.assign(W, SCEN[s]); paintScen(); syncSliders(); update(); } }, t("scen." + s)));
+    }
     root.append(el("div", { class: "controls" },
-      selectEl(t("dec.scenario"), Object.keys(SCEN).map((s) => [s, t("scen." + s)]), state.scenario, (v) => { state.scenario = v; state.weights = { ...SCEN[v] }; renderTab("decision"); }, "dec-scen"),
+      el("div", { class: "field" }, el("span", {}, t("dec.scenario")), scen),
       el("label", { class: "check", for: "dec-lcc" }, lcc, t("dec.lcc")),
       el("label", { class: "check", for: "dec-proxy" }, prx, t("dec.proxy"))));
 
     // raw values; benefit min-max, cost inverted; ties -> 50
     const valFor = (tk, mid) => { const m = metric(mid); return m.native === "A" ? value(tk, m, "A", yr).v : value(tk, m, "TTM", q).v; };
-    const dimScores = {}; const used = {};
-    for (const [d, spec] of Object.entries(DIMS)) {
-      const ok = spec.metrics.length && (!spec.proxy || state.includeProxy) && W[d] > 0;
-      const ms = ok ? spec.metrics.filter((mid) => universe.every((tk) => valFor(tk, mid) != null)) : [];
-      used[d] = ms;
-      if (!ms.length) continue;
-      dimScores[d] = {};
-      for (const tk of universe) {
-        const parts = ms.map((mid) => {
-          const vals = universe.map((x) => valFor(x, mid)); const mn = Math.min(...vals), mx = Math.max(...vals), v = valFor(tk, mid);
-          if (mx === mn) return 50;
-          const s = (100 * (v - mn)) / (mx - mn);
-          return metric(mid).better === "low" ? 100 - s : s;
-        });
-        dimScores[d][tk] = parts.reduce((a, b) => a + b, 0) / parts.length;
+    const compute = () => {
+      const dimScores = {}, used = {};
+      for (const [d, spec] of Object.entries(DIMS)) {
+        const ok = spec.metrics.length && (!spec.proxy || state.includeProxy) && W[d] > 0;
+        const ms = ok ? spec.metrics.filter((mid) => universe.every((tk) => valFor(tk, mid) != null)) : [];
+        used[d] = ms;
+        if (!ms.length) continue;
+        dimScores[d] = {};
+        for (const tk of universe) {
+          const parts = ms.map((mid) => {
+            const vals = universe.map((x) => valFor(x, mid)); const mn = Math.min(...vals), mx = Math.max(...vals), v = valFor(tk, mid);
+            if (mx === mn) return 50;
+            const s = (100 * (v - mn)) / (mx - mn);
+            return metric(mid).better === "low" ? 100 - s : s;
+          });
+          dimScores[d][tk] = parts.reduce((a, b) => a + b, 0) / parts.length;
+        }
       }
-    }
-    const total = Object.values(W).reduce((a, b) => a + b, 0);
-    const covered = Object.keys(dimScores).reduce((a, d) => a + W[d], 0);
-    const coverage = total ? covered / total : 0;
-    const showRank = coverage >= 0.7 && Object.keys(dimScores).length >= 2 && universe.length >= 2;
+      const total = Object.values(W).reduce((a, b) => a + b, 0);
+      const covered = Object.keys(dimScores).reduce((a, d) => a + W[d], 0);
+      const coverage = total ? covered / total : 0;
+      const showRank = coverage >= 0.7 && Object.keys(dimScores).length >= 2 && universe.length >= 2;
+      const scores = universe.map((tk) => ({ tk, s: covered ? Object.keys(dimScores).reduce((a, d) => a + dimScores[d][tk] * W[d], 0) / covered : null }));
+      return { dimScores, used, total, coverage, showRank, scores };
+    };
 
-    const sliders = el("div", { class: "weights" });
+    // Sliders stay mounted while they move: only the numbers and the result card update, so focus and drag survive.
+    const sliders = el("div", { class: "weights" }), outs = {}, ranges = {}, excl = {};
     for (const d of Object.keys(DIMS)) {
       const r = el("input", { type: "range", min: 0, max: 50, step: 5, value: W[d], id: "w-" + d, "aria-label": t("dim." + d) });
       const out = el("output", { for: "w-" + d, class: "mono" }, W[d] + "%");
-      r.addEventListener("input", () => { out.textContent = r.value + "%"; });
-      r.addEventListener("change", () => { W[d] = +r.value; state.scenario = "custom"; renderTab("decision"); });
-      sliders.append(el("div", { class: "weight-row" }, el("label", { for: "w-" + d }, t("dim." + d), used[d] && used[d].length ? null : el("div", { class: "small muted" }, t("dec.excluded"))), r, out));
+      ranges[d] = r; outs[d] = out; excl[d] = el("div", { class: "small muted" }, t("dec.excluded"));
+      r.style.setProperty("--fill", (W[d] / 50) * 100 + "%");
+      r.addEventListener("input", () => { W[d] = +r.value; state.scenario = "custom"; paintScen(); update(); });
+      sliders.append(el("div", { class: "weight-row" }, el("label", { for: "w-" + d }, t("dim." + d), excl[d]), r, out));
     }
-    const sumOk = total === 100;
+    const syncSliders = () => { for (const d of Object.keys(DIMS)) { ranges[d].value = W[d]; } };
+    const sumP = el("p", { class: "small" }), covP = el("p", { class: "small muted" });
+    const norm = el("button", { class: "btn", type: "button", onclick: () => {
+      const tot = Object.values(W).reduce((a, b) => a + b, 0); if (!tot) return;
+      const keys = Object.keys(W); let acc = 0;
+      keys.forEach((k, i) => { W[k] = i === keys.length - 1 ? Math.max(0, 100 - acc) : Math.round((W[k] / tot) * 100); acc += W[k]; });
+      state.scenario = "custom"; paintScen(); syncSliders(); update();
+    } }, t("dec.normalise"));
     const left = el("div", { class: "card" }, el("h3", {}, t("dec.weights")), sliders,
-      el("p", { class: "small " + (sumOk ? "muted" : "") }, t("dec.sum") + " " + total + "%" + (sumOk ? "" : " — " + t("dec.sum.warn"))),
-      el("p", { class: "small muted" }, t("dec.coverage") + " " + Math.round(coverage * 100) + "%（" + t("dec.threshold") + "）"),
-      el("p", { class: "small muted" }, t("dec.fleet.note")));
-
-    const scores = universe.map((tk) => ({ tk, s: covered ? Object.keys(dimScores).reduce((a, d) => a + dimScores[d][tk] * W[d], 0) / covered : null }));
-    const right = el("div", { class: "card" }, el("h3", {}, t("dec.result")));
-    if (!showRank) right.append(el("div", { class: "warn" }, t("dec.suppressed")));
-    right.append(tableFor(showRank ? scores.slice().sort((a, b) => b.s - a.s) : scores, [
-      { h: t("company"), get: (r) => [el("span", { class: "dot", style: `background:${color(r.tk)}` }), " ", coName(r.tk)] },
-      ...Object.keys(dimScores).map((d) => ({ h: t("dim." + d), num: true, get: (r) => fmt(dimScores[d][r.tk], "", 0) })),
-      { h: t("dec.score"), get: (r) => (showRank && r.s != null ? el("div", { class: "bar-cell" }, el("span", { class: "bar", style: `width:${Math.max(2, r.s)}px;--c:${color(r.tk)}` }), el("strong", {}, fmt(r.s, "", 1))) : null), why: () => t("dec.suppressed.short") },
-    ]));
-    right.append(el("p", { class: "chart-note" }, t("dec.method")));
-    right.append(el("h3", { style: "margin-top:16px" }, t("dec.inputs")));
-    right.append(tableFor(Object.entries(used).flatMap(([d, ms]) => ms.map((mid) => ({ d, mid }))), [
-      { h: t("dim"), get: (r) => t("dim." + r.d) }, { h: t("ctl.metric"), get: (r) => t("m." + r.mid) + (metric(r.mid).native === "A" ? " (" + yr + ")" : " (TTM " + q + ")") },
-      ...universe.map((tk) => ({ h: coName(tk), num: true, get: (r) => fmt(valFor(tk, r.mid), metric(r.mid).unit === "%" ? "%" : "") }))]));
+      el("div", { class: "sum-row" }, sumP, norm), covP, el("p", { class: "small muted" }, t("dec.fleet.note")));
+    const right = el("div", { class: "card", "aria-live": "polite" });
     root.append(el("div", { class: "grid g2" }, left, right));
     root.append(el("p", { class: "warn", style: "margin-top:16px" }, t("dec.disclaimer")));
+
+    let prevOrder = null;
+    function update() {
+      const R = compute();
+      for (const d of Object.keys(DIMS)) {
+        outs[d].textContent = W[d] + "%"; ranges[d].style.setProperty("--fill", (W[d] / 50) * 100 + "%");
+        excl[d].hidden = !!(R.used[d] && R.used[d].length);
+      }
+      const sumOk = R.total === 100;
+      sumP.className = "small " + (sumOk ? "muted" : "sum-warn");
+      sumP.textContent = t("dec.sum") + " " + R.total + "%" + (sumOk ? "" : " — " + t("dec.sum.warn"));
+      norm.hidden = sumOk || !R.total;
+      covP.textContent = t("dec.coverage") + " " + Math.round(R.coverage * 100) + "%（" + t("dec.threshold") + "）";
+      // result: a ranked leaderboard whose rows glide to their new place when the weights change (FLIP)
+      const before = {}; right.querySelectorAll(".lb-row").forEach((n) => { before[n.dataset.tk] = n.getBoundingClientRect().top; });
+      const list = R.showRank ? R.scores.slice().sort((a, b) => b.s - a.s) : R.scores;
+      const lb = el("ol", { class: "leaderboard" + (R.showRank ? "" : " unranked") }, list.map((r, i) => el("li", { class: "lb-row", "data-tk": r.tk, style: `--c:${color(r.tk)}` },
+        el("span", { class: "lb-rank mono" }, R.showRank ? String(i + 1).padStart(2, "0") : "—"),
+        el("span", { class: "lb-name" }, el("span", { class: "dot", style: `background:${color(r.tk)}` }), coName(r.tk)),
+        el("span", { class: "lb-bar", "aria-hidden": "true" }, el("i", { style: `transform:scaleX(${R.showRank && r.s != null ? Math.max(0.02, r.s / 100) : 0})` })),
+        el("strong", { class: "lb-score mono" }, R.showRank && r.s != null ? fmt(r.s, "", 1) : t("dec.suppressed.short")))));
+      right.replaceChildren(el("h3", {}, t("dec.result")));
+      if (!R.showRank) right.append(el("div", { class: "warn" }, t("dec.suppressed")));
+      right.append(lb);
+      const order = list.map((r) => r.tk).join();
+      if (prevOrder && !reduceMotion) lb.querySelectorAll(".lb-row").forEach((n) => {
+        const b = before[n.dataset.tk]; if (b == null) return; const dy = b - n.getBoundingClientRect().top;
+        if (dy) n.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration: 320, easing: "cubic-bezier(.23, 1, .32, 1)" });
+      });
+      prevOrder = order;
+      right.append(el("details", { class: "dims" }, el("summary", {}, t("dec.breakdown")), tableFor(list, [
+        { h: t("company"), get: (r) => [el("span", { class: "dot", style: `background:${color(r.tk)}` }), " ", coName(r.tk)] },
+        ...Object.keys(R.dimScores).map((d) => ({ h: t("dim." + d), num: true, get: (r) => fmt(R.dimScores[d][r.tk], "", 0) }))])));
+      right.append(el("p", { class: "chart-note" }, t("dec.method")));
+      right.append(el("h3", { style: "margin-top:16px" }, t("dec.inputs")));
+      right.append(tableFor(Object.entries(R.used).flatMap(([d, ms]) => ms.map((mid) => ({ d, mid }))), [
+        { h: t("dim"), get: (r) => t("dim." + r.d) }, { h: t("ctl.metric"), get: (r) => t("m." + r.mid) + (metric(r.mid).native === "A" ? " (" + yr + ")" : " (TTM " + q + ")") },
+        ...universe.map((tk) => ({ h: coName(tk), num: true, get: (r) => fmt(valFor(tk, r.mid), metric(r.mid).unit === "%" ? "%" : "") }))]));
+    }
+    paintScen(); update();
   }
 
   /* ---------- 09 Methodology ---------- */
@@ -799,7 +942,8 @@
     $("#footer").replaceChildren(
       el("div", {}, el("p", { class: "disclaimer" }, t("foot.disclaimer")), el("p", {}, el("strong", {}, t("foot.course")), "：NCNU 1151 PMCS-EMI（", t("foot.course.name"), "）"),
         el("p", {}, el("strong", {}, t("foot.group")), "：G2 · ", el("strong", {}, t("foot.instructor")), "：駱世民 Prof. Shihmin Lo"),
-        el("p", { class: "small" }, t("foot.data") + " " + D.metrics.generated + " · " + t("foot.copyright"))),
+        el("p", { class: "small" }, t("foot.data") + " " + D.metrics.generated + " · " + t("foot.copyright")),
+        matchMedia("(hover: none)").matches ? null : el("p", { class: "small" }, el("button", { type: "button", class: "linklike", onclick: () => keysDialog().showModal() }, el("kbd", {}, "?"), " ", t("foot.keys")))),
       el("div", {}, el("p", {}, el("a", { href: "#overview" }, t("foot.home"))), el("p", {}, el("a", { href: "#methodology" }, t("tab.methodology"))), el("p", {}, el("a", { href: "https://novoicefire.github.io/1151_TP_rundown/pmcs-emi/", target: "_blank", rel: "noopener noreferrer" }, t("foot.spec")))));
   }
   const RENDER = { overview: renderOverview, dashboard: renderDashboard, macro: renderMacro, "business-model": renderBMC, competition: renderCompetition, strategy: renderStrategy, jobs: renderJobs, decision: renderDecision, methodology: renderMethod };
@@ -807,7 +951,7 @@
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   function renderTab(tab) {
     const i = layerIdx(tab), sec = $("#" + tab);
-    RENDER[tab](); const c = climb(tab); if (c) sec.append(c); buildToc(tab);
+    RENDER[tab](); const c = climb(tab); if (c) sec.append(c); buildToc(tab); annotateTerms(sec);
     sec.style.setProperty("--tabn", JSON.stringify(TABS[i].n));
     sec.dataset.alt = "ALT " + LAYERS[i].alt + " · " + TABS[i].n + " " + t("layer." + i);
   }
@@ -859,6 +1003,7 @@
   function onScroll() {
     const A = flight.anchors; if (!A.length) return;
     const y = scrollY; let i = 0;
+    document.body.classList.toggle("scrolled", y > 24);
     while (i < A.length - 1 && y >= A[i + 1]) i++;
     flight.pos = i >= A.length - 1 ? A.length - 1 : i + Math.min(1, Math.max(0, (y - A[i]) / Math.max(1, A[i + 1] - A[i])));
     if (window.Sky) { Sky.layer = TABS.length - 1; Sky.scroll(flight.pos, 1); }
@@ -923,6 +1068,115 @@
       gsap.to(o, { v: end, duration: 1.4, delay: 0.5 + i * 0.12, ease: "power3.out", onUpdate: () => { dd.textContent = o.v.toFixed(dec) + m[2]; } });
     });
   }
+  /* ---------- glossary terms inline ---------- */
+  // The first mention of each glossary term in a layer becomes a dotted-underline button. Hover or focus shows the
+  // definition in a small popover (short delay on the first one, instant while moving between terms); click opens the glossary.
+  let TERM_RE = null;
+  const termMap = {};
+  function termRegex() {
+    if (TERM_RE) return TERM_RE;
+    const keys = [];
+    for (const g of D.glossary) {
+      termMap[g.term.toLowerCase()] = g; keys.push(g.term);
+      if (g.zh) { termMap[g.zh] = g; keys.push(g.zh); }
+    }
+    keys.sort((a, b) => b.length - a.length);
+    const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    TERM_RE = new RegExp(keys.map((k) => (/^[\x00-\x7f]+$/.test(k) ? "(?<![A-Za-z])" + esc(k) + "(?![A-Za-z])" : esc(k))).join("|"), "g");
+    return TERM_RE;
+  }
+  const TERM_SEL = ".claim > p, .layer-head .lede, .layer-head .metaphor, .def-line, .panel > .chart-note, .chart-card .chart-note, .timeline p, .bmc td, .pestel .claim p";
+  function annotateTerms(root) {
+    if (!D.glossary || !D.glossary.length) return;
+    const re = termRegex(), seen = new Set();
+    root.querySelectorAll(TERM_SEL).forEach((block) => {
+      const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.parentElement.closest("a, button, .tag, .term, .srcs") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
+      const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+      for (const n of nodes) {
+        const text = n.textContent; re.lastIndex = 0; let m, last = 0; const out = [];
+        while ((m = re.exec(text))) {
+          const g = termMap[m[0]] || termMap[m[0].toLowerCase()]; if (!g || seen.has(g.term)) continue;
+          seen.add(g.term);
+          out.push(text.slice(last, m.index), el("button", { type: "button", class: "term", "data-term": g.term, "aria-describedby": "term-pop" }, m[0]));
+          last = m.index + m[0].length;
+        }
+        if (out.length) { out.push(text.slice(last)); n.replaceWith(...out.filter((x) => x !== "")); }
+      }
+    });
+  }
+  const pop = { el: null, timer: 0, hideTimer: 0, open: false, anchor: null };
+  function termPopover() {
+    if (pop.el) return pop.el;
+    pop.el = el("div", { class: "term-pop", id: "term-pop", role: "tooltip", hidden: true });
+    pop.el.addEventListener("pointerenter", () => clearTimeout(pop.hideTimer));
+    pop.el.addEventListener("pointerleave", () => hideTerm());
+    document.body.append(pop.el);
+    return pop.el;
+  }
+  function showTerm(btn, instant) {
+    const g = D.glossary.find((x) => x.term === btn.dataset.term); if (!g) return;
+    const p = termPopover(); clearTimeout(pop.hideTimer); clearTimeout(pop.timer);
+    const go = () => {
+      p.replaceChildren(el("strong", {}, g.term + (g.zh ? "｜" + g.zh : "")), el("p", {}, L(g.def)), el("span", { class: "more" }, t("term.more") + " ↗"));
+      p.hidden = false; pop.anchor = btn;
+      const r = btn.getBoundingClientRect(), w = p.offsetWidth, h = p.offsetHeight;
+      const left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2));
+      const below = r.top - h - 10 < 70; // not enough room above (under the top bar): open below
+      const top = below ? r.bottom + 8 : r.top - h - 8;
+      p.style.left = left + "px"; p.style.top = top + "px";
+      p.style.setProperty("--ox", (r.left + r.width / 2 - left) + "px"); p.dataset.side = below ? "below" : "above";
+      p.classList.toggle("instant", !!(instant || pop.open)); pop.open = true;
+      requestAnimationFrame(() => p.classList.add("in"));
+    };
+    if (instant || pop.open) go(); else pop.timer = setTimeout(go, 280);
+  }
+  function hideTerm(now) {
+    clearTimeout(pop.timer); clearTimeout(pop.hideTimer);
+    const done = () => { if (!pop.el) return; pop.el.classList.remove("in"); pop.el.hidden = true; pop.open = false; pop.anchor = null; };
+    if (now) done(); else pop.hideTimer = setTimeout(done, 160);
+  }
+  function initTerms() {
+    document.addEventListener("pointerover", (e) => { const b = e.target.closest && e.target.closest(".term"); if (b && e.pointerType !== "touch") showTerm(b); });
+    document.addEventListener("pointerout", (e) => { const b = e.target.closest && e.target.closest(".term"); if (b && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest(".term-pop"))) hideTerm(); });
+    document.addEventListener("focusin", (e) => { if (e.target.classList && e.target.classList.contains("term")) showTerm(e.target, true); });
+    document.addEventListener("focusout", (e) => { if (e.target.classList && e.target.classList.contains("term")) hideTerm(); });
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest && e.target.closest(".term, .term-pop"); if (!b) return;
+      const term = b.classList.contains("term") ? b.dataset.term : pop.anchor && pop.anchor.dataset.term;
+      hideTerm(true); if (!term) return;
+      $("#glossary-q").value = term; toggleGlossary(true);
+    });
+    addEventListener("scroll", () => { if (pop.open) hideTerm(true); }, { passive: true });
+  }
+
+  /* ---------- keyboard shortcuts ---------- */
+  // Single keys, no modifiers, ignored while typing. Navigation reuses the descent glide; the help dialog opens without animation.
+  function keysDialog() {
+    let d = $("#keys-dialog");
+    const row = (k, label) => el("div", { class: "key-row" }, el("span", {}, ...k.map((x) => el("kbd", {}, x))), el("span", {}, t(label)));
+    if (!d) { d = el("dialog", { id: "keys-dialog", class: "keys-dialog", "aria-labelledby": "keys-title" }); d.addEventListener("click", (e) => { if (e.target === d) d.close(); }); document.body.append(d); }
+    d.replaceChildren(el("header", {}, el("h2", { id: "keys-title" }, t("keys.title")), el("button", { class: "btn", type: "button", onclick: () => d.close() }, t("close"))),
+      row(["J"], "keys.next"), row(["K"], "keys.prev"), row(["H"], "keys.top"), row(["G"], "keys.glossary"), row(["T"], "keys.theme"), row(["L"], "keys.lang"), row(["?"], "keys.help"));
+    return d;
+  }
+  function initKeys() {
+    document.addEventListener("keydown", (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return;
+      const tg = e.target; if (tg.closest && tg.closest("input, select, textarea, [contenteditable], dialog[open]")) return;
+      if ($("#glossary").classList.contains("open")) return;
+      const k = e.key.toLowerCase(), go = (i) => { const x = TABS[Math.max(0, Math.min(TABS.length - 1, i))]; flyTo($("#" + x.id)); };
+      if (k === "j") go(flight.cur + 1);
+      else if (k === "k") go(flight.cur - 1);
+      else if (k === "h") go(0);
+      else if (k === "g") toggleGlossary(true);
+      else if (k === "t") $("#btn-theme").click();
+      else if (k === "l") $("#btn-lang").click();
+      else if (e.key === "?") keysDialog().showModal();
+      else return;
+      e.preventDefault();
+    });
+  }
+
   function renderAll() {
     if (window.Chart) Chart.defaults.font.size = Math.round(parseFloat(getComputedStyle(document.documentElement).fontSize) * .78);
     renderChrome();
@@ -964,7 +1218,7 @@
     if (window.Sky) { Sky.layer = TABS.length - 1; Sky.drift = 0; Sky.night = isDark() ? 1 : 0; Sky.reduce = reduceMotion; }
     addEventListener("scroll", () => { if (!flight.raf) flight.raf = requestAnimationFrame(() => { flight.raf = 0; onScroll(); }); }, { passive: true });
     if (window.FX) FX.init($("#fx"));
-    initPointerFx();
+    initPointerFx(); initTerms(); initKeys();
     let lenis = null;
     if (!reduceMotion && window.Lenis) { lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 1 }); window.__lenis = lenis; const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
     // in-page links glide to their target instead of jumping
