@@ -346,9 +346,14 @@
     root.append(el("div", { class: "grid team-grid" },
       el("div", { class: "card member instructor" }, el("p", { class: "eyebrow" }, t("ov.instructor")), el("h3", {}, "駱世民 · Prof. Shihmin Lo"), el("p", { class: "small muted" }, t("ov.course")), el("p", { class: "small muted" }, t("foot.group") + " " + (D.team.group || "G2") + " · " + t("ov.size").replace("{n}", D.team.members.length))),
       ...D.team.members.map((m) => el("div", { class: "card member" + (m.zh ? "" : " tbd") },
-        el("h3", {}, state.lang === "en" && m.en ? m.en : m.zh || t("ov.tbd"), m.en && m.zh ? el("span", { class: "alt-name" }, state.lang === "en" ? m.zh : m.en) : null),
+        el("h3", {}, nameLink(m, state.lang === "en" && m.en ? m.en : m.zh || t("ov.tbd")), m.en && m.zh ? el("span", { class: "alt-name" }, state.lang === "en" ? m.zh : m.en) : null),
         m.dept || m.year ? el("p", { class: "small muted" }, [L(m.dept), L(m.year)].filter(Boolean).join(" · ")) : null,
         m.tasks && m.tasks.length ? el("ul", { class: "tasks" }, m.tasks.map((x) => el("li", {}, L(x)))) : null))));
+  }
+
+  /* member name -> quiet link to their self-introduction video (team.json "video") */
+  function nameLink(m, text) {
+    return m.video ? el("a", { class: "name-link", href: m.video, target: "_blank", rel: "noopener noreferrer" }, text) : text;
   }
 
   /* ---------- 02 Dashboard ---------- */
@@ -1042,7 +1047,7 @@
     $("#footer").replaceChildren(
       el("div", {}, el("p", { class: "disclaimer" }, t("foot.disclaimer")), el("p", {}, el("strong", {}, t("foot.course")), "：NCNU 1151 PMCS-EMI（", t("foot.course.name"), "）"),
         el("p", {}, el("strong", {}, t("foot.group")), "：" + (D.team.group || "G2") + " · ", el("strong", {}, t("foot.instructor")), "：駱世民 Prof. Shihmin Lo"),
-        el("p", { class: "small" }, el("strong", {}, t("foot.members")), "：" + D.team.members.filter((m) => m.zh).map((m) => state.lang === "en" ? m.en : m.zh + " " + m.en).join(state.lang === "en" ? ", " : "、")),
+        el("p", { class: "small" }, el("strong", {}, t("foot.members")), "：", ...D.team.members.filter((m) => m.zh).flatMap((m, i) => [i ? (state.lang === "en" ? ", " : "、") : null, nameLink(m, state.lang === "en" ? m.en : m.zh + " " + m.en)])),
         el("p", { class: "small" }, t("foot.data") + " " + D.metrics.generated + " · " + t("foot.copyright")),
         matchMedia("(hover: none)").matches ? null : el("p", { class: "small" }, el("button", { type: "button", class: "linklike", onclick: () => keysDialog().showModal() }, el("kbd", {}, "?"), " ", t("foot.keys")))),
       el("div", {}, el("p", {}, el("a", { href: "#overview" }, t("foot.home"))), el("p", {}, el("a", { href: "#methodology" }, t("tab.methodology"))), el("p", {}, el("a", { href: "https://novoicefire.github.io/1151_TP_rundown/pmcs-emi/", target: "_blank", rel: "noopener noreferrer" }, t("foot.spec")))));

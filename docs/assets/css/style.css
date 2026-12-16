@@ -642,3 +642,5 @@ kbd { font-family: var(--mono); font-size: .75em; min-width: 1.7em; display: inl
 .card.member .tasks li { position: relative; padding-left: 1em; }
 .card.member .tasks li::before { content: ""; position: absolute; left: 0; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: var(--ink-3); }
 .card.member.instructor { border-style: dashed; }
+a.name-link, a.name-link:visited { color: inherit; text-decoration: none; cursor: pointer; }
+a.name-link:hover, a.name-link:focus-visible { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
