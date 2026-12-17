@@ -1,16 +1,17 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW" data-theme="light">
+<html lang="en-GB" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aero Intelligence｜航空產業企業分析與 PM／PjM 職涯探索</title>
+<title>Aero Intelligence | Airline industry analysis and PM/PjM careers</title>
 <meta name="description" content="NCNU 1151 PMCS-EMI G2 final project: STARLUX Airlines vs EVA Air, China Airlines and Tigerair Taiwan. Educational use only.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%231d4e89' d='M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z'/></svg>">
-<link rel="stylesheet" href="assets/css/style.css?v=20261216a">
+<link rel="stylesheet" href="assets/css/style.css?v=20261217a">
 <script>
-  // Apply saved theme before paint to avoid a flash.
+  // Apply saved theme and language before paint to avoid a flash. English is the default.
   (function () {
     try {
+      if (localStorage.getItem("aero.lang") === '"zh"') document.documentElement.lang = "zh-Hant-TW";
       var t = localStorage.getItem("aero.theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
       document.documentElement.setAttribute("data-theme", t);
     } catch (e) {}
@@ -18,20 +19,20 @@
 </script>
 </head>
 <body>
-<a class="skip" href="#main" data-i18n="skip">跳到主要內容</a>
+<a class="skip" href="#main" data-i18n="skip">Skip to main content</a>
 <div class="sky-fallback" aria-hidden="true"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <header class="topbar">
   <a class="brand" href="#overview" aria-label="Aero Intelligence — home / 首頁">
     <span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span>
-    <span><b>Aero Intelligence</b><small data-i18n="brand.sub">航空產業分析 × PM/PjM 職涯</small></span>
+    <span><b>Aero Intelligence</b><small data-i18n="brand.sub">Airline analytics × PM/PjM careers</small></span>
   </a>
   <div class="tools">
-    <button class="btn" id="btn-audio" type="button" aria-pressed="false"><span class="ic" data-icon="audio"></span><span class="label" data-i18n="tool.audio">語音導覽</span></button>
-    <button class="btn" id="btn-glossary" type="button" aria-controls="glossary" aria-expanded="false"><span class="ic" data-icon="book"></span><span class="label" data-i18n="tool.glossary">名詞解釋</span></button>
-    <button class="btn" id="btn-theme" type="button"><span class="ic" data-icon="moon"></span><span class="label" data-i18n="tool.theme">夜航</span></button>
-    <button class="btn" id="btn-lang" type="button" aria-label="切換語言 / Switch language"><span class="ic" data-icon="lang"></span><span class="lang-label">EN</span></button>
+    <button class="btn" id="btn-audio" type="button" aria-pressed="false"><span class="ic" data-icon="audio"></span><span class="label" data-i18n="tool.audio">Audio guide</span></button>
+    <button class="btn" id="btn-glossary" type="button" aria-controls="glossary" aria-expanded="false"><span class="ic" data-icon="book"></span><span class="label" data-i18n="tool.glossary">Glossary</span></button>
+    <button class="btn" id="btn-theme" type="button"><span class="ic" data-icon="moon"></span><span class="label" data-i18n="tool.theme">Night</span></button>
+    <button class="btn" id="btn-lang" type="button" aria-label="切換語言 / Switch language"><span class="ic" data-icon="lang"></span><span class="lang-label">中文</span></button>
   </div>
 </header>
 
@@ -52,11 +53,11 @@
 
 <aside class="drawer" id="glossary" aria-labelledby="glossary-title" aria-hidden="true" inert>
   <header>
-    <h2 id="glossary-title" data-i18n="tool.glossary">名詞解釋</h2>
-    <button class="btn" type="button" id="glossary-close" data-i18n="close">關閉</button>
+    <h2 id="glossary-title" data-i18n="tool.glossary">Glossary</h2>
+    <button class="btn" type="button" id="glossary-close" data-i18n="close">Close</button>
   </header>
   <div class="body">
-    <label class="field"><span data-i18n="glossary.search">搜尋名詞</span><input type="search" id="glossary-q"></label>
+    <label class="field"><span data-i18n="glossary.search">Search terms</span><input type="search" id="glossary-q"></label>
     <dl id="glossary-list"></dl>
   </div>
 </aside>
@@ -64,7 +65,7 @@
 
 <div class="audio-bar" id="audio-bar" hidden role="status" aria-live="polite">
   <span class="wave" aria-hidden="true"><i></i><i></i><i></i></span><span id="audio-text"></span>
-  <button class="btn" type="button" id="audio-stop" data-i18n="audio.stop">停止</button>
+  <button class="btn" type="button" id="audio-stop" data-i18n="audio.stop">Stop</button>
 </div>
 
 <footer>
@@ -74,11 +75,11 @@
 <script src="assets/vendor/chart.umd.min.js"></script>
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/lenis.min.js"></script>
-<script src="assets/js/icons.js?v=20261216a"></script>
-<script src="assets/js/sky.js?v=20261216a"></script>
-<script src="assets/js/land-dots.js?v=20261216a"></script>
-<script src="assets/js/fx.js?v=20261216a"></script>
-<script src="assets/js/i18n.js?v=20261216a"></script>
-<script src="assets/js/app.js?v=20261216a"></script>
+<script src="assets/js/icons.js?v=20261217a"></script>
+<script src="assets/js/sky.js?v=20261217a"></script>
+<script src="assets/js/land-dots.js?v=20261217a"></script>
+<script src="assets/js/fx.js?v=20261217a"></script>
+<script src="assets/js/i18n.js?v=20261217a"></script>
+<script src="assets/js/app.js?v=20261217a"></script>
 </body>
 </html>

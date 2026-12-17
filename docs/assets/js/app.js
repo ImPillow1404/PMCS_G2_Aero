@@ -30,7 +30,7 @@
   };
 
   const state = {
-    lang: store.get("lang", "zh"),
+    lang: store.get("lang", "en"),
     tab: "overview",
     companies: store.get("companies", ["2646", "2618", "2610"]),
     freq: "Q",
